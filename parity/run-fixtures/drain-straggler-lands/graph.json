@@ -1,0 +1,30 @@
+{
+ "item_concurrency": 1,
+ "name": "drain-straggler-lands",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "do {item}",
+    "items": [
+     "p",
+     "q",
+     "r",
+     "s"
+    ],
+    "quorum": 2,
+    "quorum_drain_s": 5
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

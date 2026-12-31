@@ -1,0 +1,32 @@
+{
+ "name": "gate-script-release",
+ "nodes": [
+  {
+   "goal": "a",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "context": "parity gate",
+   "id": "g",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "proceed?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "g"
+   ],
+   "goal": "b",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

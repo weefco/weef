@@ -1,0 +1,10 @@
+node_modules
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.lock*
+scratch/
+logs/
+.tear-failures/
+__pycache__/
+

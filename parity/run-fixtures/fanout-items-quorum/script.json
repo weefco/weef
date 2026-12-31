@@ -1,0 +1,28 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "fan#0": {
+   "answer": {
+    "item": "p"
+   },
+   "sleep_before": 2
+  },
+  "fan#1": {
+   "answer": {
+    "item": "q"
+   },
+   "sleep_before": 6
+  },
+  "fan#2": {
+   "answer": {
+    "item": "r"
+   },
+   "sleep_before": 1
+  }
+ },
+ "node_timeout": 20
+}

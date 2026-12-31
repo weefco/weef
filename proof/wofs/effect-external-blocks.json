@@ -1,0 +1,100 @@
+{
+  "name": "effect-external-blocks",
+  "grammar": "wf/1",
+  "description": "an external effect row with no readback closes the run blocked by effect receipt, though its author is banked done; the node whose answer carries the equal readback is not named",
+  "concurrency": 4,
+  "item_concurrency": 2,
+  "nodes": [
+    {
+      "id": "act",
+      "type": "agent",
+      "goal": "Use no tool and write no file. Your reply is exactly this fenced block, and nothing else:\n```json\n{\"did\":\"closed\"}\n```",
+      "timeout": 120,
+      "max_turns": 6,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "did": {
+            "type": "string",
+            "enum": [
+              "closed"
+            ]
+          }
+        },
+        "required": [
+          "did"
+        ]
+      },
+      "effects": [
+        {
+          "target": "bead:123",
+          "expected-readback": "closed"
+        }
+      ]
+    },
+    {
+      "id": "act2",
+      "type": "agent",
+      "goal": "Do not write, create or modify any file. Answer with exactly these two keys: \"did\" holding the word closed, and \"effect_receipts\" holding exactly one row with \"target\" holding \"bead:124\", \"expected-readback\" holding \"closed\", \"actual-readback\" holding \"closed\", and \"verdict\" holding true.",
+      "timeout": 120,
+      "max_turns": 6,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "did": {
+            "type": "string",
+            "enum": [
+              "closed"
+            ]
+          },
+          "effect_receipts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "bead:124"
+                  ]
+                },
+                "expected-readback": {
+                  "type": "string",
+                  "enum": [
+                    "closed"
+                  ]
+                },
+                "actual-readback": {
+                  "type": "string",
+                  "enum": [
+                    "closed"
+                  ]
+                },
+                "verdict": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "target",
+                "expected-readback",
+                "actual-readback",
+                "verdict"
+              ]
+            }
+          }
+        },
+        "required": [
+          "did",
+          "effect_receipts"
+        ]
+      },
+      "effects": [
+        {
+          "target": "bead:124",
+          "expected-readback": "closed"
+        }
+      ]
+    }
+  ],
+  "result": "act2"
+}

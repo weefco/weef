@@ -1,0 +1,24 @@
+{
+ "name": "answer-file-mirror",
+ "nodes": [
+  {
+   "goal": "fresh",
+   "id": "fresh",
+   "schema": {"properties": {"ok": {"type": "boolean"}}, "required": ["ok"], "type": "object"},
+   "type": "agent"
+  },
+  {
+   "goal": "stale",
+   "id": "stale",
+   "schema": {"properties": {"ok": {"type": "boolean"}}, "required": ["ok"], "type": "object"},
+   "type": "agent"
+  },
+  {
+   "goal": "wrongshape",
+   "id": "wrongshape",
+   "schema": {"properties": {"ok": {"type": "boolean"}}, "required": ["ok"], "type": "object"},
+   "type": "agent"
+  }
+ ],
+ "result": "fresh"
+}

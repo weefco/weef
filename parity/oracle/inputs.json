@@ -1,0 +1,761 @@
+{
+ "cases": {
+  "agent-timeout": {
+   "after_t": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "after_th": {
+    "error": null,
+    "section": "## Inputs\n\nth\n```json\n{\n  \"n\": \"th\"\n}\n```"
+   },
+   "t": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "th": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-bare-object": {
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-bare-object-died": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "d": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-broken-fence-object": {
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-fence-last-wins": {
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-file-mirror": {
+   "fresh": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "stale": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "wrongshape": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-prose-around-object": {
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-prose-fallback": {
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "answer-prose-fallback-schema": {
+   "n": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "branch-prune-pass": {
+   "ag_pass": {
+    "error": null,
+    "section": "## Inputs\n\njudge\n```json\n{\n  \"verdict\": \"ship\"\n}\n```"
+   },
+   "ag_prune": {
+    "error": null,
+    "section": "## Inputs\n\njudge\n```json\n{\n  \"verdict\": \"ship\"\n}\n```"
+   },
+   "deep": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "escalate": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "judge": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "pass_arm": {
+    "error": null,
+    "section": "## Inputs\n\npassg\n```json\n{\n  \"gate\": \"skipped\",\n  \"when\": \"out.judge.verdict == 'nope'\"\n}\n```"
+   },
+   "ship_it": {
+    "error": null,
+    "section": "## Inputs\n\ngo\n```json\n{\n  \"_machine\": true,\n  \"answer\": \"timer\"\n}\n```"
+   }
+  },
+  "consolidate-batch-failed": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tal": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"a\",\n      \"output\": {\n        \"item\": \"a\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"b\",\n      \"output\": {\n        \"item\": \"b\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 0\n}\n```"
+   }
+  },
+  "consolidate-batch-member-failed": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tal": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"a\",\n      \"output\": {\n        \"item\": \"a\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"child exited rc=3: item died\",\n      \"error_class\": \"unknown\",\n      \"item\": \"b\",\n      \"status\": \"failed\"\n    },\n    {\n      \"item\": \"c\",\n      \"output\": {\n        \"item\": \"c\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 1\n}\n```"
+   }
+  },
+  "consolidate-batch-one": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tal": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"a\",\n      \"output\": {\n        \"item\": \"a\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"b\",\n      \"output\": {\n        \"item\": \"b\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 0\n}\n```"
+   }
+  },
+  "consolidate-batch-tail-flush": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tal": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"a\",\n      \"output\": {\n        \"item\": \"a\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"b\",\n      \"output\": {\n        \"item\": \"b\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"stopped before launch\",\n      \"error_class\": \"cancelled\",\n      \"item\": \"c\",\n      \"status\": \"failed\"\n    }\n  ],\n  \"cancelled_items\": 1,\n  \"failed_items\": 0\n}\n```"
+   }
+  },
+  "consolidate-fan-failed": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tal": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "dead-end-fork-close": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\na\n```json\n{\n  \"items\": [\n    \"i0\",\n    \"i1\"\n  ],\n  \"n\": \"a\",\n  \"verdict\": \"ship\"\n}\n```"
+   },
+   "c": {
+    "error": null,
+    "section": "## Inputs\n\na\n```json\n{\n  \"items\": [\n    \"i0\",\n    \"i1\"\n  ],\n  \"n\": \"a\",\n  \"verdict\": \"ship\"\n}\n```"
+   }
+  },
+  "death-fence-schema-declined": {
+   "bad": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "good": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "drain-straggler-cancelled": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"p\",\n      \"output\": {\n        \"item\": \"p\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"q\",\n      \"output\": {\n        \"item\": \"q\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"cancel_evidence\": {\n        \"agent_visible_output\": false,\n        \"log_bytes\": 0,\n        \"work_files\": 0\n      },\n      \"error\": \"cancelled: quorum already met — no output on disk at quorum moment\",\n      \"error_class\": \"cancelled\",\n      \"item\": \"r\",\n      \"status\": \"failed\"\n    }\n  ],\n  \"cancelled_items\": 1,\n  \"failed_items\": 0\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "drain-straggler-lands": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"p\",\n      \"output\": {\n        \"item\": \"p\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"q\",\n      \"output\": {\n        \"item\": \"q\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"r\",\n      \"output\": {\n        \"item\": \"r\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"s\",\n      \"output\": {\n        \"item\": \"s\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 0\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "drain-straggler-output": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "echo-chain": {
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\ne1\n```json\n{\n  \"k\": [\n    1,\n    2\n  ],\n  \"s\": \"hi\"\n}\n```"
+   }
+  },
+  "effect-external-blocks": {
+   "act": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "effect-receipt-missing": {
+   "writer": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "effect-receipt-proven": {
+   "writer": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-drain-item-schema": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"p\",\n      \"output\": {\n        \"bytes\": 1,\n        \"word\": \"p\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"Your previous answer failed schema validation: [\\\"$: missing required 'bytes' (the object has {'word'})\\\"]\",\n      \"error_class\": \"schema\",\n      \"item\": \"q\",\n      \"output\": {\n        \"word\": \"q\"\n      },\n      \"status\": \"failed\"\n    },\n    {\n      \"item\": \"r\",\n      \"output\": {\n        \"bytes\": 3,\n        \"word\": \"r\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"cancel_evidence\": {\n        \"agent_visible_output\": false,\n        \"log_bytes\": 0,\n        \"work_files\": 0\n      },\n      \"error\": \"cancelled: quorum already met — no output on disk at quorum moment\",\n      \"error_class\": \"cancelled\",\n      \"item\": \"s\",\n      \"status\": \"failed\"\n    }\n  ],\n  \"cancelled_items\": 1,\n  \"failed_items\": 1\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-effect-unproven": {
+   "e": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-empty-abort": {
+   "d": {
+    "error": null,
+    "section": "## Inputs\n\ng (ancestor gate answer)\n```json\n{\n  \"answer\": \"ok\",\n  \"answer_detail\": null,\n  \"answer_raw\": \"ok\"\n}\n```"
+   },
+   "f": {
+    "error": null,
+    "section": "## Inputs\n\ng\n```json\n{\n  \"answer\": \"ok\",\n  \"answer_detail\": null,\n  \"answer_raw\": \"ok\"\n}\n```"
+   }
+  },
+  "fanout-empty-join-failed": {
+   "f": {
+    "error": null,
+    "section": "## Inputs\n\ng\n```json\n{\n  \"answer\": \"ok\",\n  \"answer_detail\": null,\n  \"answer_raw\": \"ok\"\n}\n```"
+   }
+  },
+  "fanout-goal-drift": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": {\n        \"goal\": \"ship gamma\",\n        \"lane\": \"beta\"\n      },\n      \"output\": {\n        \"n\": \"beta\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": {\n        \"lane\": \"gamma\"\n      },\n      \"output\": {\n        \"n\": \"gamma\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": {\n        \"goal\": \"carry delta\",\n        \"lane\": \"delta\"\n      },\n      \"output\": {\n        \"n\": \"delta\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 0\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-item-schema": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": {\n        \"word\": \"alpha\"\n      },\n      \"output\": {\n        \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n        \"word\": \"alpha\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"Your previous answer failed schema validation: [\\\"$: missing required 'sha256' (the object has {'word'})\\\"]\",\n      \"error_class\": \"schema\",\n      \"item\": {\n        \"word\": \"beta\"\n      },\n      \"output\": {\n        \"word\": \"beta\"\n      },\n      \"status\": \"failed\"\n    },\n    {\n      \"item\": {\n        \"word\": \"gamma\"\n      },\n      \"output\": {\n        \"sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\",\n        \"word\": \"gamma\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 1\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\nup\n```json\n{\n  \"list\": [\n    {\n      \"word\": \"alpha\"\n    },\n    {\n      \"word\": \"beta\"\n    },\n    {\n      \"word\": \"gamma\"\n    }\n  ]\n}\n```"
+   },
+   "up": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-item-schema-bytes": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"p\",\n      \"output\": {\n        \"bytes\": 1,\n        \"word\": \"p\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"Your previous answer failed schema validation: [\\\"$: missing required 'bytes' (the object has {'word'})\\\"]\",\n      \"error_class\": \"schema\",\n      \"item\": \"q\",\n      \"output\": {\n        \"word\": \"q\"\n      },\n      \"status\": \"failed\"\n    },\n    {\n      \"item\": \"r\",\n      \"output\": {\n        \"bytes\": 3,\n        \"word\": \"r\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"stopped before launch\",\n      \"error_class\": \"cancelled\",\n      \"item\": \"s\",\n      \"status\": \"failed\"\n    }\n  ],\n  \"cancelled_items\": 1,\n  \"failed_items\": 1\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-items-from-noquorum": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"i0\",\n      \"output\": {\n        \"item\": \"i0\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"child exited rc=7: item 1 died\",\n      \"error_class\": \"unknown\",\n      \"item\": \"i1\",\n      \"status\": \"failed\"\n    },\n    {\n      \"item\": \"i2\",\n      \"output\": {\n        \"item\": \"i2\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 1\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\nup\n```json\n{\n  \"list\": [\n    \"i0\",\n    \"i1\",\n    \"i2\"\n  ]\n}\n```"
+   },
+   "up": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-items-from-quorum": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"i0\",\n      \"output\": {\n        \"item\": \"i0\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"child exited rc=7: item 1 died\",\n      \"error_class\": \"unknown\",\n      \"item\": \"i1\",\n      \"status\": \"failed\"\n    },\n    {\n      \"item\": \"i2\",\n      \"output\": {\n        \"item\": \"i2\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 1\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\nup\n```json\n{\n  \"list\": [\n    \"i0\",\n    \"i1\",\n    \"i2\"\n  ]\n}\n```"
+   },
+   "up": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-items-quorum": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"p\",\n      \"output\": {\n        \"item\": \"p\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"q\",\n      \"output\": {\n        \"item\": \"q\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"error\": \"stopped before launch\",\n      \"error_class\": \"cancelled\",\n      \"item\": \"r\",\n      \"status\": \"failed\"\n    }\n  ],\n  \"cancelled_items\": 1,\n  \"failed_items\": 0\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-quorum-miss": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "fanout-quorum-partial-not-served": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"error\": \"child exited rc=1 (answer harvested from stdout)\",\n      \"error_class\": \"unknown\",\n      \"item\": \"p\",\n      \"output\": {\n        \"item\": \"p\"\n      },\n      \"remaining\": [],\n      \"status\": \"partial\"\n    },\n    {\n      \"error\": \"child exited rc=1 (answer harvested from stdout)\",\n      \"error_class\": \"unknown\",\n      \"item\": \"q\",\n      \"output\": {\n        \"item\": \"q\"\n      },\n      \"remaining\": [],\n      \"status\": \"partial\"\n    },\n    {\n      \"item\": \"r\",\n      \"output\": {\n        \"item\": \"r\"\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"s\",\n      \"output\": {\n        \"item\": \"s\"\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 0\n}\n```"
+   },
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "gate-hold-no-default": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "gate-hold-timeout": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\ng\n```json\n{\n  \"_machine\": \"auto_release\",\n  \"answer\": \"no\"\n}\n```"
+   }
+  },
+  "gate-script-release": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\ng\n```json\n{\n  \"answer\": \"yes\",\n  \"answer_detail\": null,\n  \"answer_raw\": \"yes\"\n}\n```"
+   }
+  },
+  "inputs-order-only": {
+   "dead": {
+    "error": null,
+    "section": "## Inputs\n\nseed\n```json\n{\n  \"n\": \"seed\"\n}\n```"
+   },
+   "past": {
+    "error": null,
+    "section": "## Inputs\n\nseed\n```json\n{\n  \"n\": \"seed\"\n}\n```"
+   },
+   "seed": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "inputs-refs": {
+   "deep": {
+    "error": null,
+    "section": "## Inputs\n\ngate\n```json\n{\n  \"answer\": \"yes\"\n}\n```"
+   },
+   "mid": {
+    "error": null,
+    "section": "## Inputs\n\nsrc\n```json\n{\n  \"n\": 7,\n  \"nullfield\": null\n}\n```"
+   },
+   "src": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tgt": {
+    "error": "inputs: src.nope.deep not resolvable",
+    "section": ""
+   }
+  },
+  "inputs-skip-sentinel": {
+   "dead": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tgt": {
+    "error": null,
+    "section": "## Inputs\n\ndead.n (skipped: on_fail)\n```json\n{\n  \"skipped\": \"on_fail\",\n  \"caught_error\": \"boom\",\n  \"caught_error_class\": \"unknown\"\n}\n```"
+   }
+  },
+  "inputs-truncate": {
+   "fat": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tgt": {
+    "error": null,
+    "section": "## Inputs\n\nfat\n```json\n{\n  \"blob\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n…[truncated 1016 chars; full record at nodes/fat.json]\n```\n[truncated: read nodes/fat.json for the full record before deciding coverage]"
+   }
+  },
+  "inputs-unresolvable": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tgt": {
+    "error": "inputs: nope.path not resolvable",
+    "section": ""
+   }
+  },
+  "join-terminal-vs-any": {
+   "x1": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "x2": {
+    "error": null,
+    "section": "## Inputs\n\nx1\n```json\n{\n  \"n\": \"x1\"\n}\n```"
+   }
+  },
+  "ledger-accept": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\nseed\n```json\n{\n  \"m\": 2,\n  \"n\": 1\n}\n```"
+   },
+   "seed": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tail": {
+    "error": null,
+    "section": "## Inputs\n\nfan\n```json\n{\n  \"all_results\": [\n    {\n      \"item\": \"one\",\n      \"output\": {\n        \"ok\": true\n      },\n      \"status\": \"done\"\n    },\n    {\n      \"item\": \"two\",\n      \"output\": {\n        \"ok\": true\n      },\n      \"status\": \"done\"\n    }\n  ],\n  \"cancelled_items\": null,\n  \"failed_items\": 0\n}\n```"
+   }
+  },
+  "ledger-refuse-digest": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "seed": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tail": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "ledger-refuse-missing": {
+   "fan": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "seed": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "tail": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "linear-chain": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\na\n```json\n{\n  \"n\": \"a\"\n}\n```"
+   },
+   "c": {
+    "error": null,
+    "section": "## Inputs\n\nb\n```json\n{\n  \"n\": \"b\"\n}\n```"
+   }
+  },
+  "no-parse-correction": {
+   "n": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "on-fail-abort": {
+   "first": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "never": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "second": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "on-fail-fallback": {
+   "bad": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "fb": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "next": {
+    "error": null,
+    "section": "## Inputs\n\nfb\n```json\n{\n  \"n\": \"fb\"\n}\n```"
+   }
+  },
+  "on-fail-skip": {
+   "bad": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "next": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "side": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "on-fail-wall": {
+   "cap": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "dep": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "fb": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "next": {
+    "error": null,
+    "section": "## Inputs\n\nfb\n```json\n{\n  \"n\": \"fb\"\n}\n```"
+   },
+   "post": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "wall": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "order-only-splice": {
+   "data": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "dead": {
+    "error": null,
+    "section": "## Inputs\n\nseed\n```json\n{\n  \"n\": \"seed\"\n}\n```"
+   },
+   "past": {
+    "error": null,
+    "section": "## Inputs\n\nseed\n```json\n{\n  \"n\": \"seed\"\n}\n```"
+   },
+   "seed": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "partial-after-partial": {
+   "d": {
+    "error": null,
+    "section": "## Inputs\n\np\n```json\n{\n  \"n\": \"p\"\n}\n```"
+   },
+   "dd": {
+    "error": null,
+    "section": "## Inputs\n\nd\n```json\n{\n  \"n\": \"d\"\n}\n```"
+   },
+   "p": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "partial-blocks-descendant": {
+   "d": {
+    "error": null,
+    "section": "## Inputs\n\np\n```json\n{\n  \"n\": \"p\"\n}\n```"
+   },
+   "dd": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "p": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "partial-shape-releases": {
+   "d": {
+    "error": null,
+    "section": "## Inputs\n\np\n```json\n{\n  \"n\": \"p\"\n}\n```"
+   },
+   "p": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "partial-shape-repo-blocks": {
+   "d": {
+    "error": null,
+    "section": "## Inputs\n\np\n```json\n{\n  \"n\": \"p\"\n}\n```"
+   },
+   "p": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "publisher-proved": {
+   "proved": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "pub": {
+    "error": null,
+    "section": "## Inputs\n\nproved\n```json\n{\n  \"n\": \"proved\"\n}\n```"
+   }
+  },
+  "publisher-ungated": {
+   "note": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "pub": {
+    "error": null,
+    "section": "## Inputs\n\nnote\n```json\n{\n  \"n\": \"note\"\n}\n```"
+   }
+  },
+  "requires-unmet": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\na\n```json\n{\n  \"n\": \"a\"\n}\n```"
+   }
+  },
+  "result-and-on-exit": {
+   "boom": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "cleanup": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "ok": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "sum": {
+    "error": null,
+    "section": "## Inputs\n\nok\n```json\n{\n  \"n\": \"ok\"\n}\n```"
+   }
+  },
+  "retry-no-evidence": {
+   "once": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "schema-refused": {
+   "after": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "n": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   }
+  },
+  "wait-check-timeout": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\nready\n```json\n{\n  \"_machine\": true,\n  \"answer\": \"check\",\n  \"last_exit\": 0,\n  \"stderr_tail\": \"\",\n  \"stdout_tail\": \"\"\n}\n```"
+   }
+  },
+  "wait-gate-timer": {
+   "a": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "b": {
+    "error": null,
+    "section": "## Inputs\n\nw\n```json\n{\n  \"_machine\": true,\n  \"answer\": \"timer\"\n}\n```"
+   }
+  },
+  "when-gate-hold": {
+   "hold_it": {
+    "error": null,
+    "section": "## Inputs\n\nhold\n```json\n{\n  \"gate\": \"skipped\",\n  \"when\": \"out.judge.verdict != 'ship'\"\n}\n```"
+   },
+   "judge": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "nope_it": {
+    "error": null,
+    "section": "## Inputs\n\n"
+   },
+   "ship_it": {
+    "error": null,
+    "section": "## Inputs\n\ngo\n```json\n{\n  \"_machine\": \"auto_release\",\n  \"answer\": \"yes\"\n}\n```"
+   }
+  }
+ },
+ "ref_commit": "74a5e0bbfce3fa44aff38b706e6f0f7a7c723d9b"
+}

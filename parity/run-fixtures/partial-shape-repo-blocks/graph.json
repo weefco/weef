@@ -1,0 +1,21 @@
+{
+ "name": "partial-shape-repo-blocks",
+ "nodes": [
+  {
+   "goal": "p",
+   "id": "p",
+   "repo": "weef/core",
+   "shape": "review",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "p"
+   ],
+   "goal": "d",
+   "id": "d",
+   "type": "agent"
+  }
+ ],
+ "result": "d"
+}

@@ -1,0 +1,18 @@
+{
+ "name": "death-fence-schema-declined",
+ "nodes": [
+  {
+   "goal": "bad",
+   "id": "bad",
+   "schema": {"properties": {"code": {"type": "integer"}}, "required": ["code"], "type": "object"},
+   "type": "agent"
+  },
+  {
+   "goal": "good",
+   "id": "good",
+   "schema": {"properties": {"code": {"type": "integer"}}, "required": ["code"], "type": "object"},
+   "type": "agent"
+  }
+ ],
+ "result": "good"
+}

@@ -1,0 +1,1 @@
+{"name":"prev","nodes":[{"goal":"OK","id":"a","type":"agent"},{"after":["a"],"goal":"OK","id":"b","type":"agent"},{"after":["b"],"id":"g","question":"ship?","type":"gate"},{"after":["g"],"goal":"OK","id":"c","type":"agent"},{"goal":"OK","id":"d","type":"agent"}]}

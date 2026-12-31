@@ -1,0 +1,9 @@
+{"type":"thread.started","thread_id":"01a2badc-df48-7540-8f3c-3ed655e6be2f"}
+{"type":"turn.started"}
+{"type":"error","message":"Reconnecting... 1/5 (unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses)"}
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses)"}
+{"type":"error","message":"Reconnecting... 3/5 (unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses)"}
+{"type":"error","message":"Reconnecting... 4/5 (unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses)"}
+{"type":"error","message":"Reconnecting... 5/5 (unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses)"}
+{"type":"error","message":"unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses"}
+{"type":"turn.failed","error":{"message":"unexpected status 404 Not Found: The model does not exist, url: http://127.0.0.1:8080/v1/responses"}}

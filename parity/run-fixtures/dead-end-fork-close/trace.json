@@ -1,0 +1,36 @@
+{
+ "events_order": [
+  "node.finished a",
+  "agent.skipped b",
+  "agent.skipped c",
+  "run.blocked"
+ ],
+ "nodes": {
+  "a": {
+   "output": {
+    "items": [
+     "i0",
+     "i1"
+    ],
+    "n": "a",
+    "verdict": "ship"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "b": {
+   "status": "skipped",
+   "type": "agent"
+  },
+  "c": {
+   "status": "skipped",
+   "type": "agent"
+  }
+ },
+ "runner_exit": "blocked by failed dead_end at a",
+ "skipped": [
+  "b",
+  "c"
+ ],
+ "verdict": "failed"
+}

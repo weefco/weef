@@ -1,0 +1,1 @@
+{"name":"bad-join","nodes":[{"goal":"LIST: go","id":"a","type":"agent"},{"after":["a"],"id":"j","keys":{"x":"a.result"},"output":1,"type":"join"}]}

@@ -1,0 +1,18 @@
+{
+ "agents": {
+  "fan#0": {
+   "exit": 3,
+   "stderr": "a died"
+  },
+  "fan#1": {
+   "exit": 3,
+   "stderr": "b died"
+  },
+  "tal": {
+   "answer": {
+    "folded": true
+   }
+  }
+ },
+ "node_timeout": 20
+}

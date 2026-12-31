@@ -1,0 +1,28 @@
+{
+  "name": "@weefco/weef-hermes",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The adapter by which weef runs agents on Hermes Agent",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weefco/weef.git",
+    "directory": "adapters/hermes"
+  },
+  "homepage": "https://github.com/weefco/weef#readme",
+  "bugs": "https://github.com/weefco/weef/issues",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./reading": "./src/reading.ts"
+  },
+  "peerDependencies": {
+    "weef": "0.0.0"
+  }
+}

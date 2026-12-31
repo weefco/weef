@@ -1,0 +1,24 @@
+{
+ "agents": {
+  "data": {
+   "answer": {
+    "n": "data"
+   }
+  },
+  "dead": {
+   "exit": 3,
+   "stderr": "dead lane"
+  },
+  "past": {
+   "answer": {
+    "n": "past"
+   }
+  },
+  "seed": {
+   "answer": {
+    "n": "seed"
+   }
+  }
+ },
+ "node_timeout": 20
+}

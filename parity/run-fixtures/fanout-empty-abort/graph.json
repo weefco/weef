@@ -1,0 +1,33 @@
+{
+ "name": "fanout-empty-abort",
+ "nodes": [
+  {
+   "id": "g",
+   "options": [
+    "ok"
+   ],
+   "question": "go?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "g"
+   ],
+   "fanout": {
+    "goal": "do {item}",
+    "items_from": "g.items"
+   },
+   "goal": "fan",
+   "id": "f",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "f"
+   ],
+   "goal": "after",
+   "id": "d",
+   "type": "agent"
+  }
+ ]
+}

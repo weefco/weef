@@ -1,0 +1,1 @@
+{"name":"t1i","nodes":[{"by":{"v":{"a":{"bogus_field":1}}},"goal":"{run.v}","id":"a"}],"params":{"v":{"domain":["a"],"kind":"tune"}}}

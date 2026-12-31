@@ -1,0 +1,1 @@
+{"name":"cron-probe","nodes":[{"goal":"x","id":"a","model":"m-1","provider":"openai","type":"agent"}]}

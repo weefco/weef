@@ -1,0 +1,97 @@
+name: nightly
+on:
+  schedule:
+    - cron: "0 7 * * *" # daily 07:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# The daily deep sweep, cut into independent jobs so that none comes near a runner's six-hour
+# limit. The seed is the UTC date, computed once and the same for every job. Nothing blocks on this
+# workflow: its run history is the report. Forks do not run it.
+jobs:
+  seed:
+    if: ${{ github.event.repository.fork == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      date: ${{ steps.date.outputs.date }}
+    steps:
+      - id: date
+        run: echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+
+  tear:
+    needs: seed
+    if: ${{ github.event.repository.fork == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: the tear model tests, on the dated seed
+        env:
+          SEED: ${{ needs.seed.outputs.date }}
+        run: bun run tear -- --runs 20000 --seed "$SEED"
+
+  system:
+    needs: seed
+    if: ${{ github.event.repository.fork == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # tear:system needs user namespaces, which Ubuntu's AppArmor policy blocks by default.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: the operator's commands over one store, in any order, on the dated seed
+        env:
+          SEED: ${{ needs.seed.outputs.date }}
+        run: bun run tear:system -- --runs 1000 --time 30m --seed "$SEED"
+
+  deep:
+    needs: seed
+    if: ${{ github.event.repository.fork == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: hermes-workflows v2.9.4 (public), which the fuzz tests compare with
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/ref.tgz https://github.com/atbrace/hermes-workflows/archive/08e9e3c026fd0825a17e0b218b27692466c83243.tar.gz
+          echo "299ef2dd229d400deaf61e0c008e10c929088909b2b5599a85dd41c922c3ef57  /tmp/ref.tgz" | sha256sum -c -
+          ref=/tmp/corpus/ref/v2.9.4 # two levels down, because the harvest oracle makes its env/ beside ref/
+          mkdir -p "$ref" && tar -xzf /tmp/ref.tgz -C "$ref" --strip-components=1
+      # One file at a time: the timing tests measure real waits, and the crash sweep fills the cores.
+      - name: the whole suite with the deep tests on, on the dated seed
+        shell: bash
+        env:
+          SEED: ${{ needs.seed.outputs.date }}
+          WEEF_REF: /tmp/corpus/ref/v2.9.4
+        run: |
+          shopt -s globstar nullglob
+          failed=()
+          for file in packages/*/test/**/*.test.ts adapters/*/test/**/*.test.ts; do
+            GAUNTLET_DEEP=1 GAUNTLET_SEED="$SEED" bun test --timeout 300000 "$file" || failed+=("$file")
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            printf 'failed files:\n'
+            printf '  %s\n' "${failed[@]}"
+            exit 1
+          fi

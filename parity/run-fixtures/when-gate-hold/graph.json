@@ -1,0 +1,94 @@
+{
+ "name": "when-gate-hold",
+ "nodes": [
+  {
+   "goal": "judge",
+   "id": "judge",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "default_option": "yes",
+   "hold_timeout": 2,
+   "id": "go",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "ship?",
+   "type": "gate",
+   "when": "out.judge.verdict == 'ship'"
+  },
+  {
+   "after": [
+    "go"
+   ],
+   "goal": "ship_it",
+   "id": "ship_it",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "default_option": "no",
+   "hold_timeout": 2,
+   "id": "nope",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "nope?",
+   "type": "gate",
+   "when": "out.judge.verdict != 'ship'"
+  },
+  {
+   "after": [
+    "nope"
+   ],
+   "goal": "nope_it",
+   "id": "nope_it",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "default_option": "no",
+   "hold_timeout": 2,
+   "id": "hold",
+   "on_skip": "pass",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "hold?",
+   "type": "gate",
+   "when": "out.judge.verdict != 'ship'"
+  },
+  {
+   "after": [
+    "hold"
+   ],
+   "goal": "hold_it",
+   "id": "hold_it",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "ship_it",
+    "nope_it",
+    "hold_it"
+   ],
+   "id": "tail",
+   "keys": {
+    "hold": "hold_it.n",
+    "ship": "ship_it.n"
+   },
+   "type": "join"
+  }
+ ],
+ "result": "tail"
+}

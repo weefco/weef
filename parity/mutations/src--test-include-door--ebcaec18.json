@@ -1,0 +1,1 @@
+{"name":"d19-plain","nodes":[{"id":"g","options":["yes {run.NOTHING}","no"],"question":"q {run.NOTHING}","type":"gate"}]}

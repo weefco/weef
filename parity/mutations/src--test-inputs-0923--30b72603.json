@@ -1,0 +1,1 @@
+{"name":"truncauto","nodes":[{"goal":"unused (seeded)","id":"pbig","type":"agent"},{"after":["pbig"],"goal":"DOWN","id":"down","type":"agent"}]}

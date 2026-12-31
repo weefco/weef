@@ -1,0 +1,1 @@
+{"name":"a1","nodes":[{"goal":"produce something","id":"parent","type":"agent"},{"after":["parent"],"goal":"consume it","id":"child","type":"agent"}]}

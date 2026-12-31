@@ -1,0 +1,5 @@
+{"type":"session","id":"rec-turn-limit"}
+{"type":"turn","role":"assistant","parts":[{"kind":"toolCall"}],"answered":true,"provider":"openai-compatible","modelId":"test"}
+{"type":"total","input":100,"all":110}
+{"type":"turn","role":"tool","parts":[{"kind":"text","text":"hi\n"}],"answered":true}
+{"type":"end","end":{"kind":"turn-limit","turns":1}}

@@ -1,0 +1,24 @@
+{
+ "agents": {
+  "after_t": {
+   "answer": {
+    "n": "after_t"
+   }
+  },
+  "after_th": {
+   "answer": {
+    "n": "after_th"
+   }
+  },
+  "t": {
+   "sleep_before": 30
+  },
+  "th": {
+   "answer": {
+    "n": "th"
+   },
+   "sleep_after": 30
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,1 @@
+{"nodes":[{"goal":"work","id":"a","type":"agent"},{"after":["a"],"id":"e","output":"verdict {run.note}","type":"echo"}],"params":{"note":{"kind":"pin"}}}

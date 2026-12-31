@@ -1,0 +1,44 @@
+{
+ "item_concurrency": 1,
+ "name": "fanout-item-schema-bytes",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "do {item}",
+    "items": [
+     "p",
+     "q",
+     "r",
+     "s"
+    ],
+    "quorum": 2,
+    "schema": {
+     "properties": {
+      "bytes": {
+       "type": "integer"
+      },
+      "word": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "word",
+      "bytes"
+     ],
+     "type": "object"
+    }
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

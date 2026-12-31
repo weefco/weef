@@ -1,0 +1,1 @@
+{"name":"fan","nodes":[{"fanout":{"goal":"audit {item}","items":["alpha","beta"]},"id":"recon","type":"agent"}]}

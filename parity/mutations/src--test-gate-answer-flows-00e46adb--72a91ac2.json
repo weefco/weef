@@ -1,0 +1,1 @@
+{"nodes":[{"goal":"JSON:{\"go\":false}","id":"a","type":"agent"},{"after":["a"],"id":"g","on_skip":"pass","options":["yes"],"question":"Continue?","type":"gate","when":"out.a.go == True"},{"after":["g"],"goal":"downstream of a skipped gate","id":"b","type":"agent"}]}

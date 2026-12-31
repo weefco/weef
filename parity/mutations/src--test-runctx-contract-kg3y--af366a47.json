@@ -1,0 +1,1 @@
+{"name":"bare","nodes":[{"goal":"run {run.SUITE}","id":"a","shape":"recon","type":"agent"}]}

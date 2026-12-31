@@ -1,0 +1,1 @@
+{"name":"tmo","nodes":[{"goal":"OK","id":"a","type":"agent"},{"after":["a"],"id":"never","type":"gate","wait":{"every_s":0.3,"timeout_s":1.5,"until_argv":["false"]}},{"after":["never"],"goal":"OK","id":"b","type":"agent"}]}

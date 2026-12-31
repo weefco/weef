@@ -1,0 +1,47 @@
+{
+ "events_order": [
+  "node.failed bad",
+  "node.finished side",
+  "node.on_fail bad",
+  "node.skipped next",
+  "run.done"
+ ],
+ "nodes": {
+  "bad": {
+   "output": {
+    "caught_error": "child exited rc=3: boom",
+    "caught_error_class": "unknown",
+    "skipped": "on_fail"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "next": {
+   "output": {
+    "skipped": "all deps pruned"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "side": {
+   "output": {
+    "n": "side"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "side",
+  "output": {
+   "n": "side"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [
+  "bad",
+  "next"
+ ],
+ "verdict": "done"
+}

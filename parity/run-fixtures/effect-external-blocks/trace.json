@@ -1,0 +1,25 @@
+{
+ "events_order": [
+  "node.finished act",
+  "run.blocked"
+ ],
+ "nodes": {
+  "act": {
+   "output": {
+    "n": "act"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "act",
+  "output": {
+   "n": "act"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by effect receipt act",
+ "skipped": [],
+ "verdict": "failed"
+}

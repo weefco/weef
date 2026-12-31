@@ -1,0 +1,1 @@
+{"name":"encoded-map","nodes":[{"goal":"Symptom: {run.symptom}. Artifact: {run.artifact}.","id":"first","type":"agent"}]}

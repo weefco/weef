@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"fanout":{"goal":5,"items":["x"]},"goal":"g","id":"a","type":"agent"}]}

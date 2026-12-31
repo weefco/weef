@@ -1,0 +1,8 @@
+{
+ "agents": {
+  "n": {
+   "reply": "Nothing here fits a shape, so the answer is the text itself.\n"
+  }
+ },
+ "node_timeout": 20
+}

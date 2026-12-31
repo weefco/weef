@@ -1,0 +1,11 @@
+{
+ "name": "answer-prose-fallback",
+ "nodes": [
+  {
+   "goal": "B",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

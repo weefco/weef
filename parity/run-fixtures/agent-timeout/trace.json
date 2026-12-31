@@ -1,0 +1,44 @@
+{
+ "events_order": [
+  "node.failed t",
+  "node.finished th",
+  "node.finished after_th",
+  "run.blocked"
+ ],
+ "nodes": {
+  "after_t": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "after_th": {
+   "output": {
+    "n": "after_th"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "t": {
+   "error": "timeout after 2s (declared 2s, died at effective 2s)",
+   "error_class": "timeout",
+   "status": "failed",
+   "type": "agent"
+  },
+  "th": {
+   "error": "timeout after 2s (declared 2s, died at effective 2s; answer harvested from stdout before the kill)",
+   "error_class": "timeout",
+   "output": {
+    "n": "th"
+   },
+   "status": "partial",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "t",
+  "output": null,
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed t",
+ "skipped": [],
+ "verdict": "failed"
+}

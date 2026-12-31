@@ -1,0 +1,1 @@
+{"name":"trunc","nodes":[{"goal":"unused (seeded)","id":"big","type":"agent"},{"after":["big"],"goal":"DOWN","id":"down","inputs":["big"],"type":"agent"}]}

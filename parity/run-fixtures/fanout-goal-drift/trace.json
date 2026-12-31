@@ -1,0 +1,69 @@
+{
+ "events_order": [
+  "item.goal_drift fan#0",
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "item.finished fan#2",
+  "node.finished fan",
+  "node.finished after",
+  "run.done"
+ ],
+ "nodes": {
+  "after": {
+   "output": {
+    "n": "after"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": {
+       "goal": "ship gamma",
+       "lane": "beta"
+      },
+      "output": {
+       "n": "beta"
+      },
+      "status": "done"
+     },
+     {
+      "item": {
+       "lane": "gamma"
+      },
+      "output": {
+       "n": "gamma"
+      },
+      "status": "done"
+     },
+     {
+      "item": {
+       "goal": "carry delta",
+       "lane": "delta"
+      },
+      "output": {
+       "n": "delta"
+      },
+      "status": "done"
+     }
+    ],
+    "cancelled_items": null,
+    "failed_items": 0
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "after",
+  "output": {
+   "n": "after"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

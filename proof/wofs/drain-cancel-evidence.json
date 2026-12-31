@@ -1,0 +1,71 @@
+{
+  "name": "drain-cancel-evidence",
+  "grammar": "wf/1",
+  "description": "quorum 2 of 3, serial dispatch, drain window 5s: the straggler's cancelled row carries cancel_evidence, not an assertion",
+  "concurrency": 4,
+  "item_concurrency": 1,
+  "nodes": [
+    {
+      "id": "fan",
+      "type": "agent",
+      "timeout": 300,
+      "max_turns": 6,
+      "fanout": {
+        "goal": "If {word} starts with 'slow', FIRST use your bash tool to run the command `sleep 30` and wait for it to finish. Use your write tool to create {word}.txt in your working directory holding exactly item-{word} and nothing else. Then answer with the JSON object {\"word\": \"{word}\", \"bytes\": N} where N is the number of bytes the file holds. The word key must hold exactly the literal word, never the file text.",
+        "items": [
+          {
+            "word": "fast-a"
+          },
+          {
+            "word": "fast-b"
+          },
+          {
+            "word": "slow-c"
+          }
+        ],
+        "quorum": 2,
+        "quorum_drain_s": 5,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "word": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "word",
+            "bytes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "after",
+      "type": "agent",
+      "goal": "Answer with the word ok.",
+      "timeout": 90,
+      "max_turns": 3,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "after": [
+        "fan"
+      ]
+    }
+  ],
+  "result": "after"
+}

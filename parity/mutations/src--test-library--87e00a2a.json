@@ -1,0 +1,1 @@
+{"name":"Lib Demo","nodes":[{"goal":"LIST: go","id":"a","type":"agent"},{"after":["a"],"fanout":{"goal":"item {item}","items_from":"a.result"},"id":"fan","type":"agent"},{"after":["fan"],"id":"g","options":["y","n"],"question":"ok?","type":"gate"}]}

@@ -1,0 +1,25 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "fan#0": {
+   "answer": {
+    "n": "beta"
+   }
+  },
+  "fan#1": {
+   "answer": {
+    "n": "gamma"
+   }
+  },
+  "fan#2": {
+   "answer": {
+    "n": "delta"
+   }
+  }
+ },
+ "node_timeout": 20
+}

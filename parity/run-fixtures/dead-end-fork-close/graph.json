@@ -1,0 +1,28 @@
+{
+ "name": "minimal",
+ "nodes": [
+  {
+   "id": "a",
+   "type": "agent",
+   "goal": "goal of a"
+  },
+  {
+   "id": "b",
+   "type": "agent",
+   "goal": "goal of b",
+   "after": [
+    "a"
+   ],
+   "when": "out.a.verdict == 'no'"
+  },
+  {
+   "id": "c",
+   "type": "agent",
+   "goal": "goal of c",
+   "after": [
+    "a"
+   ],
+   "when": "out.a.verdict == 'no2'"
+  }
+ ]
+}

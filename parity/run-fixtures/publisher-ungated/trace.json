@@ -1,0 +1,39 @@
+{
+ "events_order": [
+  "node.finished note",
+  "node.failed pub",
+  "run.blocked"
+ ],
+ "nodes": {
+  "note": {
+   "output": {
+    "n": "note"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "pub": {
+   "error": "precondition unmet: publisher_ungated: pub declares publication side effects and requires a verified suite proof token; missing proof from: no suite_proof node in this node's after-ancestry (a node earns the token only by declaring suite_proof: true and committing done)",
+   "error_class": "precondition",
+   "output": {
+    "missing": [
+     "publisher_ungated: pub declares publication side effects and requires a verified suite proof token; missing proof from: no suite_proof node in this node's after-ancestry (a node earns the token only by declaring suite_proof: true and committing done)"
+    ]
+   },
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "pub",
+  "output": {
+   "missing": [
+    "publisher_ungated: pub declares publication side effects and requires a verified suite proof token; missing proof from: no suite_proof node in this node's after-ancestry (a node earns the token only by declaring suite_proof: true and committing done)"
+   ]
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed pub",
+ "skipped": [],
+ "verdict": "failed"
+}

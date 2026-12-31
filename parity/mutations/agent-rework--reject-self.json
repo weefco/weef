@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"},{"after":["a"],"goal":"g","id":"b","rework":{"to":"b"},"type":"agent"}]}

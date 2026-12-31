@@ -1,0 +1,1 @@
+{"nodes":[{"by":{"verb":{"fix":{"goal":"FIX {run.sneaky}"}}},"goal":"plain {run.verb}","id":"a","type":"agent"}],"params":{"verb":{"domain":["triage","fix"],"kind":"tune"}}}

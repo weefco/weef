@@ -1,0 +1,1 @@
+{"name":"asks166-stale","nodes":[{"goal":"GO asks166-stale","id":"a","type":"agent"}],"requires_plugin":"99.0.0"}

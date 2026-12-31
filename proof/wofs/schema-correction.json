@@ -1,0 +1,77 @@
+{
+ "concurrency": 2,
+ "description": "an answer that misses a required key and gets exactly one correction",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "schema-correction",
+ "nodes": [
+  {
+   "goal": "Your FIRST and only answer attempt is the fenced json block {\"note\":\"first\",\"code\":2}. Copy those bytes exactly, and do not repair anything in it: the run exists to see that answer refused. If and only if the runner tells you the answer was rejected, use your write tool to create correction-seen.txt holding exactly 'corrected' and answer again with the note value that refusal names as allowed, keeping `code` as it was.",
+   "id": "n",
+   "max_turns": 6,
+   "schema": {
+    "properties": {
+     "code": {
+      "description": "the answer code",
+      "type": "integer"
+     },
+     "lane": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "mark": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "note": {
+      "description": "the fixed marker",
+      "enum": [
+       "corrected"
+      ],
+      "type": "string"
+     },
+     "probe": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "seen": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "turn": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "w1": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "w2": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "w3": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "w4": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     },
+     "w5": {
+      "description": "an unused witness key, present only to keep this schema's compact JSON wider than the answer-shape note's own width cap, so the agent running this node is never shown the rule that will refuse its first answer and must read the refusal it is sent to learn it — the reference slims the note to key names past that width, and reading the refusal is the round this WOF exists to prove",
+      "type": "string"
+     }
+    },
+    "required": [
+     "note",
+     "code"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  }
+ ],
+ "result": "n"
+}

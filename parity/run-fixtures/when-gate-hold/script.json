@@ -1,0 +1,25 @@
+{
+ "agents": {
+  "hold_it": {
+   "answer": {
+    "n": "hold_it"
+   }
+  },
+  "judge": {
+   "answer": {
+    "verdict": "ship"
+   }
+  },
+  "nope_it": {
+   "answer": {
+    "n": "nope_it"
+   }
+  },
+  "ship_it": {
+   "answer": {
+    "n": "ship_it"
+   }
+  }
+ },
+ "node_timeout": 20
+}

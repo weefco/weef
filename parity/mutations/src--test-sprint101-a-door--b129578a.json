@@ -1,0 +1,1 @@
+{"name":"bad","nodes":[{"goal":"x","id":"a","type":"agent"},{"after":["a"],"every_s":60,"id":"g","question":"q","type":"gate"}]}

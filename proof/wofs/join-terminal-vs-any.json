@@ -1,0 +1,119 @@
+{
+  "concurrency": 2,
+  "description": "terminal and any joins over one good parent and one that fails",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "join-terminal-vs-any",
+  "nodes": [
+    {
+      "goal": "Use your write tool to create good.txt holding exactly 'GOODJOB' (no trailing newline) and nothing else. Then answer {\"good\":\"good\"}.",
+      "id": "good",
+      "max_turns": 4,
+      "schema": {
+        "properties": {
+          "good": {
+            "enum": [
+              "good"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "good"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "goal": "Do this in two steps, each a bash command of its own. First run `date +%s` and read the number it prints. Then run `sleep 5 && echo N`, with that number plus one in place of N. Only after the second command has finished, answer with the word ok.",
+      "id": "boom",
+      "max_turns": 1,
+      "retry": {
+        "bounded": 0
+      },
+      "schema": {
+        "properties": {
+          "ok": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "good",
+        "boom"
+      ],
+      "id": "jt",
+      "keys": {
+        "boom": "boom.ok",
+        "good": "good.good"
+      },
+      "type": "join",
+      "wait": "terminal"
+    },
+    {
+      "after": [
+        "good",
+        "boom"
+      ],
+      "id": "ja",
+      "keys": {
+        "boom": "boom.ok",
+        "good": "good.good"
+      },
+      "type": "join",
+      "wait": "any"
+    },
+    {
+      "id": "e",
+      "output": {
+        "joined": [
+          "good",
+          "boom"
+        ],
+        "note": "verbatim"
+      },
+      "type": "echo"
+    },
+    {
+      "after": [],
+      "goal": "Restate the run facts you were given, in your answer alone: the run status in `run_status` and the ids of the nodes that failed in `failed`. Do not use any tool and do not read any file: the facts are already in your instructions.",
+      "id": "post",
+      "max_turns": 5,
+      "schema": {
+        "properties": {
+          "failed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "run_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_status",
+          "failed"
+        ],
+        "type": "object"
+      },
+      "timeout": 90,
+      "type": "agent"
+    }
+  ],
+  "on_exit": "post",
+  "result": "ja"
+}

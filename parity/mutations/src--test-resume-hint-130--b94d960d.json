@@ -1,0 +1,1 @@
+{"name":"rh130-legacy","nodes":[{"goal":"g","id":"a","max_turns":20,"type":"agent"},{"after":["a"],"goal":"g2","id":"b","type":"agent"}]}

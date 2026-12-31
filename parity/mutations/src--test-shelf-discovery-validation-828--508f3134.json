@@ -1,0 +1,1 @@
+{"name":"enumfix","nodes":[{"goal":"verdict","id":"a","schema":{"properties":{"status":{"enum":["done","blocked"],"type":"string"}},"required":["status"],"type":"object"},"type":"agent"}]}

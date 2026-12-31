@@ -1,0 +1,104 @@
+{
+ "concurrency": 2,
+ "description": "a timer gate, a check gate polling for whatever file another node writes, and a check that times out",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "wait-timer-argv",
+ "nodes": [
+  {
+   "goal": "Use your write tool to create ready.txt holding exactly the text READY, then answer with the file's name in the ready field.",
+   "id": "writer",
+   "max_turns": 5,
+   "schema": {
+    "properties": {
+     "ready": {
+      "enum": [
+       "ready.txt"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "ready"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  },
+  {
+   "id": "timer",
+   "type": "gate",
+   "wait": {
+    "wait_s": 2
+   }
+  },
+  {
+   "id": "check",
+   "type": "gate",
+   "wait": {
+    "every_s": 1,
+    "timeout_s": 90,
+    "until_argv": [
+     "/usr/bin/grep",
+     "-rqs",
+     ".",
+     "work/writer"
+    ]
+   }
+  },
+  {
+   "id": "never",
+   "type": "gate",
+   "wait": {
+    "every_s": 1,
+    "timeout_s": 1,
+    "until_argv": [
+     "/usr/bin/grep",
+     "-q",
+     "READY",
+     "no-such-lane/ready.txt"
+    ]
+   }
+  },
+  {
+   "after": [
+    "writer",
+    "timer",
+    "check"
+   ],
+   "id": "join",
+   "keys": {
+    "check": "check.answer",
+    "ready": "writer.ready",
+    "timer": "timer.answer"
+   },
+   "type": "join"
+  },
+  {
+   "after": [
+    "join"
+   ],
+   "goal": "Answer with the word told.",
+   "id": "tell",
+   "max_turns": 3,
+   "schema": {
+    "properties": {
+     "told": {
+      "enum": [
+       "told"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "told"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  }
+ ],
+ "result": "tell"
+}

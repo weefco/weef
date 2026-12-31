@@ -1,0 +1,59 @@
+{
+ "events_order": [
+  "node.finished a",
+  "gate.released ready",
+  "gate.released ready",
+  "node.finished b",
+  "run.blocked"
+ ],
+ "nodes": {
+  "a": {
+   "output": {
+    "n": "a"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "b": {
+   "output": {
+    "n": "b"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "never": {
+   "error": "wait: timed out after 3s (check, attempt 1)",
+   "output": {
+    "answer": null,
+    "kind": "check",
+    "last_exit": 1,
+    "stderr_tail": "",
+    "stdout_tail": "",
+    "wait": "timeout"
+   },
+   "status": "failed",
+   "type": "gate"
+  },
+  "ready": {
+   "output": {
+    "_machine": true,
+    "answer": "check",
+    "last_exit": 0,
+    "stderr_tail": "",
+    "stdout_tail": ""
+   },
+   "status": "done",
+   "type": "gate"
+  }
+ },
+ "result": {
+  "node": "b",
+  "output": {
+   "n": "b"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by failed never",
+ "skipped": [],
+ "verdict": "failed"
+}

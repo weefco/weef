@@ -1,0 +1,76 @@
+{
+ "events_order": [
+  "node.failed cap",
+  "node.failed wall",
+  "node.on_fail cap",
+  "node.on_fail wall",
+  "node.skipped dep",
+  "node.finished fb",
+  "node.finished next",
+  "run.done",
+  "on_exit.finished post"
+ ],
+ "nodes": {
+  "cap": {
+   "output": {
+    "caught_error": "child exited rc=3: over_token_budget",
+    "caught_error_class": "unknown",
+    "skipped": "on_fail"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "dep": {
+   "output": {
+    "skipped": "all deps pruned"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "fb": {
+   "output": {
+    "n": "fb"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "next": {
+   "output": {
+    "n": "next"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "post": {
+   "on_exit": true,
+   "output": {
+    "run_status": "done"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "wall": {
+   "output": {
+    "caught_error": "timeout after 2s (declared 2s, died at effective 2s)",
+    "caught_error_class": "timeout",
+    "skipped": "on_fail"
+   },
+   "status": "skipped",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "next",
+  "output": {
+   "n": "next"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [
+  "cap",
+  "dep",
+  "wall"
+ ],
+ "verdict": "done"
+}

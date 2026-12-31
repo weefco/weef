@@ -1,0 +1,1 @@
+{"name":"daemonize8-slow","nodes":[{"goal":"SLEEP 4 cook the report","id":"slow","type":"agent"}]}

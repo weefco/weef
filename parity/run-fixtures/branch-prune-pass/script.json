@@ -1,0 +1,40 @@
+{
+ "agents": {
+  "ag_pass": {
+   "answer": {
+    "n": "ag_pass"
+   }
+  },
+  "ag_prune": {
+   "answer": {
+    "n": "ag_prune"
+   }
+  },
+  "deep": {
+   "answer": {
+    "n": "deep"
+   }
+  },
+  "escalate": {
+   "answer": {
+    "n": "escalate"
+   }
+  },
+  "judge": {
+   "answer": {
+    "verdict": "ship"
+   }
+  },
+  "pass_arm": {
+   "answer": {
+    "n": "pass_arm"
+   }
+  },
+  "ship_it": {
+   "answer": {
+    "n": "ship"
+   }
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"by":{"d":{"a":{"bogus":1}}},"goal":"{run.d}","id":"a","type":"agent"}],"params":{"d":{"domain":["a"],"kind":"tune"}}}

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "description": "The first graph: one agent, one answer, nothing to give and nothing to answer. Done in a few seconds on any harness.",
+    "tags": [
+      "starter",
+      "first",
+      "hello"
+    ]
+  },
+  "graph": {
+    "grammar": "wf/1",
+    "name": "hello",
+    "description": "The first graph of the shelf: one agent says hello and answers what it did. Nothing to give and no gate to answer. LAUNCH: weef run --from general/hello. NODE MAP: greet (one agent that answers with one fenced json block naming what it did). Every agent rides the seat default - no model, provider or tier pin.",
+    "defaults": {
+      "timeout": 300,
+      "max_turns": 5,
+      "context": "You are one lane of a small hello graph. Do the one thing you are asked, and reply with ONLY one fenced json block as your final message."
+    },
+    "nodes": [
+      {
+        "id": "greet",
+        "type": "agent",
+        "shape": "build",
+        "schema": {
+          "type": "object",
+          "required": [
+            "said"
+          ],
+          "properties": {
+            "said": {
+              "type": "string"
+            }
+          }
+        },
+        "goal": "Say hello in one short sentence, then answer with ONLY fenced json {\"said\": \"<the sentence you said>\"}."
+      }
+    ]
+  }
+}

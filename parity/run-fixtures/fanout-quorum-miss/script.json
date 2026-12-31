@@ -1,0 +1,24 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "fan#0": {
+   "answer": {
+    "item": "a"
+   }
+  },
+  "fan#1": {
+   "answer": {
+    "item": "b"
+   }
+  },
+  "fan#2": {
+   "exit": 7,
+   "stderr": "item c died"
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,15 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "d": {
+   "exit": 3,
+   "reply": "{\"n\": \"d\"}\n",
+   "stderr": "boom"
+  }
+ },
+ "node_timeout": 20
+}

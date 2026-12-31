@@ -1,0 +1,6 @@
+⚠ A previous `hermes update` pulled new code but did not restart running gateways.
+  Gateways may still be serving pre-update modules (mixed sys.modules).
+  Run `hermes update` or `hermes gateway restart`.
+Session: local-5b4f74fcfcb193a8a7018f5dd650a27acf7c6cd009a0a1294262e4e357a1ce30
+
+session_id: local-5b4f74fcfcb193a8a7018f5dd650a27acf7c6cd009a0a1294262e4e357a1ce30

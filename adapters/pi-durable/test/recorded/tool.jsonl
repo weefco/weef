@@ -1,0 +1,7 @@
+{"type":"session","id":"rec-tool"}
+{"type":"turn","role":"assistant","parts":[{"kind":"toolCall"}],"answered":true,"provider":"openai-compatible","modelId":"test"}
+{"type":"total","input":100,"all":110}
+{"type":"turn","role":"tool","parts":[{"kind":"text","text":"hi\n"}],"answered":true}
+{"type":"turn","role":"assistant","parts":[{"kind":"text","text":"{\"n\":2}"}],"answered":true,"provider":"openai-compatible","modelId":"test"}
+{"type":"total","input":200,"all":220}
+{"type":"end","end":"complete"}

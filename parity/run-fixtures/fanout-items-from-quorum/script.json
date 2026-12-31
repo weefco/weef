@@ -1,0 +1,35 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "fan#0": {
+   "answer": {
+    "item": "i0"
+   },
+   "sleep_before": 2
+  },
+  "fan#1": {
+   "exit": 7,
+   "stderr": "item 1 died"
+  },
+  "fan#2": {
+   "answer": {
+    "item": "i2"
+   },
+   "sleep_before": 8
+  },
+  "up": {
+   "answer": {
+    "list": [
+     "i0",
+     "i1",
+     "i2"
+    ]
+   }
+  }
+ },
+ "node_timeout": 20
+}

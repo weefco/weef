@@ -1,0 +1,41 @@
+{
+ "events_order": [
+  "node.finished fresh",
+  "node.failed stale",
+  "node.failed wrongshape",
+  "run.blocked"
+ ],
+ "nodes": {
+  "fresh": {
+   "error": "child exited rc=3 (answer harvested from workdir)",
+   "error_class": "unknown",
+   "output": {
+    "ok": true
+   },
+   "status": "partial",
+   "type": "agent"
+  },
+  "stale": {
+   "error": "child exited rc=3: boom",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  },
+  "wrongshape": {
+   "error": "child exited rc=3: boom",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "fresh",
+  "output": {
+   "ok": true
+  },
+  "status": "partial"
+ },
+ "runner_exit": "blocked by failed stale,wrongshape",
+ "skipped": [],
+ "verdict": "failed"
+}

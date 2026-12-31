@@ -1,0 +1,1 @@
+{"include":[{"as":"rev","seeds":{"VERDICT":"ship"},"use":"revlib"},{"as":"scr","seeds":{"VERDICT":"x"},"use":"scratchlib"}],"name":"d8","nodes":[{"goal":"stage at /tmp/wf-inc-shared","id":"prep","type":"agent"},{"after":["rev__v","scr__work"],"goal":"j","id":"join","type":"agent"}]}

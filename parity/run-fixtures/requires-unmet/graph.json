@@ -1,0 +1,40 @@
+{
+ "name": "requires-unmet",
+ "nodes": [
+  {
+   "goal": "a",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "goal": "b",
+   "id": "b",
+   "requires": {
+    "a": [
+     "nope"
+    ]
+   },
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "id": "g",
+   "options": [
+    "yes"
+   ],
+   "question": "g?",
+   "requires": {
+    "a": [
+     "nope"
+    ]
+   },
+   "type": "gate"
+  }
+ ],
+ "result": "b"
+}

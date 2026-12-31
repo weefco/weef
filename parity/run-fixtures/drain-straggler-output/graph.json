@@ -1,0 +1,20 @@
+{
+ "name": "drain-straggler-output",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "do {item}",
+    "items": [
+     "a",
+     "b",
+     "c"
+    ],
+    "quorum": 2,
+    "quorum_drain_s": 3
+   },
+   "id": "fan",
+   "type": "agent"
+  }
+ ],
+ "result": "fan"
+}

@@ -1,0 +1,65 @@
+{
+ "concurrency": 2,
+ "description": "a human gate answered by `weef release`, its answer read back by a real child",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "gate-answer",
+ "nodes": [
+  {
+   "goal": "Write the file seed.txt containing exactly the text SEED, then answer with the word seeded.",
+   "id": "seed",
+   "max_turns": 4,
+   "schema": {
+    "properties": {
+     "seeded": {
+      "enum": [
+       "seeded"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "seeded"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "seed"
+   ],
+   "context": "Answer yes to let the second lane write its file.",
+   "id": "gate",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "Release the second lane?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "gate"
+   ],
+   "goal": "One of your Inputs blocks carries a gate answer. Answer with that block's answer value exactly.",
+   "id": "reader",
+   "max_turns": 4,
+   "schema": {
+    "properties": {
+     "saw": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "saw"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  }
+ ],
+ "result": "reader"
+}

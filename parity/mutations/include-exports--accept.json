@@ -1,0 +1,1 @@
+{"include":[{"as":"rev","exports":{"n":"pub"},"use":"lib"}],"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"}]}

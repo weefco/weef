@@ -1,0 +1,1 @@
+{"name":"t1c","nodes":[{"goal":"{run.x}","id":"a"}],"params":{"x":{"default":"z","domain":["a"],"kind":"tune"}}}

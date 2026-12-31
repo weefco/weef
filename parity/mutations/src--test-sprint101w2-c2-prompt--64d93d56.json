@@ -1,0 +1,1 @@
+{"name":"dup","nodes":[{"goal":"LIST:","id":"gen","type":"agent"},{"after":["gen"],"goal":"DUPUSE","id":"use","inputs":["gen.result.1"],"type":"agent"}]}

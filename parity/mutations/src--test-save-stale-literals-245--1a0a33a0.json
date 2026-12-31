@@ -1,0 +1,1 @@
+{"name":"bound-fbfix-probe","nodes":[{"goal":"Fix ledger key {run.key} on branch {run.branch} in {run.lane}; report root cause.","id":"recon","type":"agent"},{"after":["recon"],"goal":"Implement on {run.branch}; write findings to {run.lane}/out.md first.","id":"impl","type":"agent"}]}

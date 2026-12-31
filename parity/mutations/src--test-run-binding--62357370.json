@@ -1,0 +1,1 @@
+{"name":"brace-item","nodes":[{"fanout":{"goal":"g","items":[{"goal":"i {run.tok} {item}","item":"one"}]},"id":"f","type":"agent"}]}

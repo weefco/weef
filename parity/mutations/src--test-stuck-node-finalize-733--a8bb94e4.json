@@ -1,0 +1,1 @@
+{"name":"synthetic-fo","nodes":[{"fanout":{"goal":"audit {item}","items":["a","b"]},"goal":"audit","id":"lanes","type":"agent"}]}

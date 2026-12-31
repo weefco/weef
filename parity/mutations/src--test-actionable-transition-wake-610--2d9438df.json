@@ -1,0 +1,1 @@
+{"name":"two-branches","nodes":[{"goal":"LATCH-FAIL","id":"failure","type":"agent"},{"goal":"LATCH-SIBLING","id":"sibling","type":"agent"},{"after":["sibling"],"goal":"LATCH-NEXT","id":"next","type":"agent"}]}

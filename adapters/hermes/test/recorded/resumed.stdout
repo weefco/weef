@@ -1,0 +1,4 @@
+{"type": "system", "subtype": "init", "model": "", "session_id": "", "timestamp": 1798405369483}
+{"type": "text", "text": "pe", "timestamp": 1798405371242}
+{"type": "text", "text": "ar", "timestamp": 1798405371242}
+{"type": "result", "session_id": "local-5b4f74fcfcb193a8a7018f5dd650a27acf7c6cd009a0a1294262e4e357a1ce30", "exit_code": 0, "text": "pear", "tokens": {"input": 47281, "output": 81, "total": 47362, "cache_read": 31486, "cache_write": 0}, "duration_ms": 2084, "timestamp": 1798405371568}

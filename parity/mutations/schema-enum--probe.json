@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","schema":{"enum":[1],"type":"number"},"type":"agent"}]}

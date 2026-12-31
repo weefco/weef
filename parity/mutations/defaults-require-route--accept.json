@@ -1,0 +1,1 @@
+{"defaults":{"require_route":true},"name":"t","nodes":[{"goal":"g","id":"a","model":"anthropic/claude-x","type":"agent"}]}

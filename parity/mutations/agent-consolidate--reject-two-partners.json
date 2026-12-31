@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"},{"after":["a"],"fanout":{"goal":"g","items":["x"]},"goal":"g","id":"f","type":"agent"},{"after":["f"],"consolidate":{"batch":1,"from":"f"},"goal":"g","id":"c","type":"agent"},{"after":["f"],"consolidate":{"batch":1,"from":"f"},"goal":"g","id":"d","type":"agent"}]}

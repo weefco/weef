@@ -1,0 +1,116 @@
+{
+  "concurrency": 2,
+  "description": "requires met and unmet against a real answer, plus the gate form",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "requires-unmet",
+  "nodes": [
+    {
+      "goal": "Answer with present set to yes, and no other key.",
+      "id": "a",
+      "max_turns": 3,
+      "schema": {
+        "properties": {
+          "present": {
+            "enum": [
+              "yes"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "present"
+        ],
+        "type": "object"
+      },
+      "timeout": 90,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "a"
+      ],
+      "goal": "Write the file never.txt containing exactly the text NEVER.",
+      "id": "b",
+      "max_turns": 3,
+      "requires": {
+        "a": [
+          "absent"
+        ]
+      },
+      "timeout": 90,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "a"
+      ],
+      "id": "g",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "question": "Should never be asked?",
+      "requires": {
+        "a": [
+          "absent"
+        ]
+      },
+      "type": "gate"
+    },
+    {
+      "after": [
+        "a"
+      ],
+      "goal": "Use your write tool to create met.txt holding exactly 'MET' (no trailing newline) and nothing else. Then answer {\"met\":\"met\"}.",
+      "id": "c",
+      "max_turns": 4,
+      "requires": {
+        "a": [
+          "present"
+        ]
+      },
+      "schema": {
+        "properties": {
+          "met": {
+            "enum": [
+              "met"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "met"
+        ],
+        "type": "object"
+      },
+      "timeout": 90,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "c"
+      ],
+      "goal": "Answer with the word tail.",
+      "id": "tail",
+      "max_turns": 3,
+      "schema": {
+        "properties": {
+          "tail": {
+            "enum": [
+              "tail"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "tail"
+        ],
+        "type": "object"
+      },
+      "timeout": 90,
+      "type": "agent"
+    }
+  ],
+  "result": "tail"
+}

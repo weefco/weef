@@ -1,0 +1,1 @@
+{"name":"live","nodes":[{"goal":"OK","id":"a","type":"agent"},{"after":["a"],"id":"hold","type":"gate","wait":{"every_s":0.3,"timeout_s":20,"until_argv":["false"]}},{"after":["hold"],"goal":"OK","id":"b","type":"agent"},{"after":["b"],"goal":"OK","id":"c","type":"agent"}]}

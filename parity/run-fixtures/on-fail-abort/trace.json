@@ -1,0 +1,35 @@
+{
+ "events_order": [
+  "node.failed first",
+  "node.failed second",
+  "node.on_fail first",
+  "node.on_fail second",
+  "run.blocked"
+ ],
+ "nodes": {
+  "first": {
+   "error": "child exited rc=3: first died",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  },
+  "never": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "second": {
+   "error": "child exited rc=3: second died",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "never",
+  "output": null,
+  "status": "pending"
+ },
+ "runner_exit": "aborted by first",
+ "skipped": [],
+ "verdict": "failed"
+}

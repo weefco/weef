@@ -1,0 +1,49 @@
+{
+ "name": "ledger-refuse-missing",
+ "nodes": [
+  {
+   "goal": "seed two files",
+   "id": "seed",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "seed"
+   ],
+   "fanout": {
+    "goal": "consume {item}",
+    "items": [
+     "one",
+     "two"
+    ],
+    "ledger": [
+     {
+      "artifact": {
+       "file": "artifacts/one.json",
+       "sha256": "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+      },
+      "source": "seed.n"
+     },
+     {
+      "artifact": {
+       "file": "artifacts/two.json",
+       "sha256": "27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a"
+      },
+      "source": "seed.m"
+     }
+    ]
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after the fan",
+   "id": "tail",
+   "type": "agent"
+  }
+ ],
+ "result": "tail"
+}

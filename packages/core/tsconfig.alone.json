@@ -1,0 +1,11 @@
+{
+  // Core's sources alone, with no package to import: every bare import resolves to an empty module, and a
+  // file outside src/ is an error. Node's own modules are ambient, so they still resolve. It is not named
+  // tsconfig.json because Biome reads `paths` from a file of that name, and then sees no import as a package.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "paths": { "*": ["./no-packages.d.ts"] }
+  },
+  "include": ["src"]
+}

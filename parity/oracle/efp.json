@@ -1,0 +1,1031 @@
+{
+ "nodes": {
+  "agent-timeout": {
+   "after_t": {
+    "def_hash": "804ef5f334c4f8aa",
+    "efp": "c8b2643cf9c965ba",
+    "efp_legacy": "5ac653cf3704a673"
+   },
+   "after_th": {
+    "def_hash": "d6fd5d8aae32d084",
+    "efp": "95a59fec07f6dfcc",
+    "efp_legacy": "f0a519a04f11751f"
+   },
+   "t": {
+    "def_hash": "e06eec635561b438",
+    "efp": "7b1d4ddc811e458f",
+    "efp_legacy": "21188703352ff69f"
+   },
+   "th": {
+    "def_hash": "dda6125bad4db01f",
+    "efp": "7d34be0f7de36468",
+    "efp_legacy": "0be898c3b3e71ba3"
+   }
+  },
+  "answer-bare-object": {
+   "b": {
+    "def_hash": "253939c65e1b8926",
+    "efp": "aca975fa6bae38f8",
+    "efp_legacy": "aca975fa6bae38f8"
+   }
+  },
+  "answer-bare-object-died": {
+   "after": {
+    "def_hash": "79678fc1bb1fe948",
+    "efp": "62f18956e8ed9389",
+    "efp_legacy": "62f18956e8ed9389"
+   },
+   "d": {
+    "def_hash": "2b746a517f626536",
+    "efp": "f54eca635327b9de",
+    "efp_legacy": "f54eca635327b9de"
+   }
+  },
+  "answer-broken-fence-object": {
+   "b": {
+    "def_hash": "253939c65e1b8926",
+    "efp": "aca975fa6bae38f8",
+    "efp_legacy": "aca975fa6bae38f8"
+   }
+  },
+  "answer-fence-last-wins": {
+   "b": {
+    "def_hash": "253939c65e1b8926",
+    "efp": "aca975fa6bae38f8",
+    "efp_legacy": "aca975fa6bae38f8"
+   }
+  },
+  "answer-file-mirror": {
+   "fresh": {
+    "def_hash": "0280be31c467dede",
+    "efp": "438314a862dbf5ba",
+    "efp_legacy": "438314a862dbf5ba"
+   },
+   "stale": {
+    "def_hash": "819323d4b822a125",
+    "efp": "a7624558a70c2142",
+    "efp_legacy": "a7624558a70c2142"
+   },
+   "wrongshape": {
+    "def_hash": "1586b21df6b1e0e8",
+    "efp": "7a555088b6c2b323",
+    "efp_legacy": "7a555088b6c2b323"
+   }
+  },
+  "answer-prose-around-object": {
+   "b": {
+    "def_hash": "253939c65e1b8926",
+    "efp": "aca975fa6bae38f8",
+    "efp_legacy": "aca975fa6bae38f8"
+   }
+  },
+  "answer-prose-fallback": {
+   "b": {
+    "def_hash": "253939c65e1b8926",
+    "efp": "aca975fa6bae38f8",
+    "efp_legacy": "aca975fa6bae38f8"
+   }
+  },
+  "answer-prose-fallback-schema": {
+   "n": {
+    "def_hash": "35dc152db6c67af1",
+    "efp": "72c1d02e18d2326b",
+    "efp_legacy": "72c1d02e18d2326b"
+   }
+  },
+  "branch-prune-pass": {
+   "ag_pass": {
+    "def_hash": "24d6b00edd02e9af",
+    "efp": "e1dcbe6806491e73",
+    "efp_legacy": "e1dcbe6806491e73"
+   },
+   "ag_prune": {
+    "def_hash": "6af091cf301ba8fe",
+    "efp": "36531aa36e1a33f3",
+    "efp_legacy": "36531aa36e1a33f3"
+   },
+   "deep": {
+    "def_hash": "e52268972835d18e",
+    "efp": "1ac50455236ba0d5",
+    "efp_legacy": "1ac50455236ba0d5"
+   },
+   "escalate": {
+    "def_hash": "8ea1df9603633c69",
+    "efp": "bc0603115b3c1d75",
+    "efp_legacy": "bc0603115b3c1d75"
+   },
+   "go": {
+    "def_hash": "abcaab6e1bf584d3",
+    "efp": "be0502260f730474",
+    "efp_legacy": "be0502260f730474"
+   },
+   "hold": {
+    "def_hash": "4b5869890be9d09e",
+    "efp": "e2ae5a17a4ed416a",
+    "efp_legacy": "e2ae5a17a4ed416a"
+   },
+   "join": {
+    "def_hash": "700762544584d28a",
+    "efp": "8f03226a39c0a7f6",
+    "efp_legacy": "8f03226a39c0a7f6"
+   },
+   "judge": {
+    "def_hash": "e0a6a986f4172eb7",
+    "efp": "83cb23fb9c958668",
+    "efp_legacy": "83cb23fb9c958668"
+   },
+   "pass_arm": {
+    "def_hash": "52f8b5fd6ca9182e",
+    "efp": "abd138a967aabdf3",
+    "efp_legacy": "abd138a967aabdf3"
+   },
+   "passg": {
+    "def_hash": "db0fa358c6c872f3",
+    "efp": "09f3e0f5635fcd67",
+    "efp_legacy": "09f3e0f5635fcd67"
+   },
+   "ship_it": {
+    "def_hash": "ec05fea8aa143d13",
+    "efp": "12d5c28fe8146ffe",
+    "efp_legacy": "12d5c28fe8146ffe"
+   }
+  },
+  "consolidate-batch-failed": {
+   "fan": {
+    "def_hash": "189df766c866a78c",
+    "efp": "5922755060eebdfa",
+    "efp_legacy": "5922755060eebdfa"
+   },
+   "tal": {
+    "def_hash": "5799aabdd6ded614",
+    "efp": "e438dab4fe0d5759",
+    "efp_legacy": "e438dab4fe0d5759"
+   }
+  },
+  "consolidate-batch-member-failed": {
+   "fan": {
+    "def_hash": "c3efa5bcbae0bf88",
+    "efp": "63d974308c1c2b76",
+    "efp_legacy": "63d974308c1c2b76"
+   },
+   "tal": {
+    "def_hash": "5799aabdd6ded614",
+    "efp": "bc97d42ea92f5cec",
+    "efp_legacy": "bc97d42ea92f5cec"
+   }
+  },
+  "consolidate-batch-one": {
+   "fan": {
+    "def_hash": "189df766c866a78c",
+    "efp": "5922755060eebdfa",
+    "efp_legacy": "5922755060eebdfa"
+   },
+   "tal": {
+    "def_hash": "5799aabdd6ded614",
+    "efp": "e438dab4fe0d5759",
+    "efp_legacy": "e438dab4fe0d5759"
+   }
+  },
+  "consolidate-batch-tail-flush": {
+   "fan": {
+    "def_hash": "c3efa5bcbae0bf88",
+    "efp": "63d974308c1c2b76",
+    "efp_legacy": "63d974308c1c2b76"
+   },
+   "tal": {
+    "def_hash": "5799aabdd6ded614",
+    "efp": "bc97d42ea92f5cec",
+    "efp_legacy": "bc97d42ea92f5cec"
+   }
+  },
+  "consolidate-fan-failed": {
+   "fan": {
+    "def_hash": "189df766c866a78c",
+    "efp": "5922755060eebdfa",
+    "efp_legacy": "5922755060eebdfa"
+   },
+   "tal": {
+    "def_hash": "5799aabdd6ded614",
+    "efp": "e438dab4fe0d5759",
+    "efp_legacy": "e438dab4fe0d5759"
+   }
+  },
+  "dead-end-fork-close": {
+   "a": {
+    "def_hash": "f3d9c4ce6092eb14",
+    "efp": "cd0d23b6289b5d84",
+    "efp_legacy": "cd0d23b6289b5d84"
+   },
+   "b": {
+    "def_hash": "5f0cf7e138925b5c",
+    "efp": "f5a645ffe73ea8e8",
+    "efp_legacy": "f5a645ffe73ea8e8"
+   },
+   "c": {
+    "def_hash": "a3cb478147204f68",
+    "efp": "e5c6ab6e0bb15fd8",
+    "efp_legacy": "e5c6ab6e0bb15fd8"
+   }
+  },
+  "death-fence-schema-declined": {
+   "bad": {
+    "def_hash": "5757d1ea78fbb0d5",
+    "efp": "57df94c07b4cbbb9",
+    "efp_legacy": "57df94c07b4cbbb9"
+   },
+   "good": {
+    "def_hash": "63c81c259ae3dadd",
+    "efp": "459af9769483e8a9",
+    "efp_legacy": "459af9769483e8a9"
+   }
+  },
+  "drain-straggler-cancelled": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "a032a1c8e100f46e",
+    "efp_legacy": "a032a1c8e100f46e"
+   },
+   "fan": {
+    "def_hash": "a84e727d68b98d6b",
+    "efp": "934fd5125c277bd9",
+    "efp_legacy": "934fd5125c277bd9"
+   }
+  },
+  "drain-straggler-lands": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "769ff89710c43b1a",
+    "efp_legacy": "769ff89710c43b1a"
+   },
+   "fan": {
+    "def_hash": "c116be1c7d7d20b0",
+    "efp": "5cc1211bd003b011",
+    "efp_legacy": "5cc1211bd003b011"
+   }
+  },
+  "drain-straggler-output": {
+   "fan": {
+    "def_hash": "251c25629f805093",
+    "efp": "8a2be2ece0bcf918",
+    "efp_legacy": "8a2be2ece0bcf918"
+   }
+  },
+  "echo-chain": {
+   "b": {
+    "def_hash": "869fcacf139fff64",
+    "efp": "4836d14b7a30cb3c",
+    "efp_legacy": "4836d14b7a30cb3c"
+   },
+   "e1": {
+    "def_hash": "9b7210d334a91d2c",
+    "efp": "ef506cf4dce485b3",
+    "efp_legacy": "ef506cf4dce485b3"
+   },
+   "e2": {
+    "def_hash": "86823760cb47157d",
+    "efp": "f5135ec64f62203d",
+    "efp_legacy": "f5135ec64f62203d"
+   }
+  },
+  "effect-external-blocks": {
+   "act": {
+    "def_hash": "19052467995e2c21",
+    "efp": "ebe53006d1d93622",
+    "efp_legacy": "ebe53006d1d93622"
+   }
+  },
+  "effect-receipt-missing": {
+   "writer": {
+    "def_hash": "7d8949b4b481c401",
+    "efp": "d40e35534f9ed939",
+    "efp_legacy": "d40e35534f9ed939"
+   }
+  },
+  "effect-receipt-proven": {
+   "writer": {
+    "def_hash": "6d191096aa4d5fd1",
+    "efp": "dd8f41c47fa5f4c8",
+    "efp_legacy": "dd8f41c47fa5f4c8"
+   }
+  },
+  "fanout-drain-item-schema": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "76460ff29ec8d8e9",
+    "efp_legacy": "76460ff29ec8d8e9"
+   },
+   "fan": {
+    "def_hash": "3d4c53e2eb6158ca",
+    "efp": "a6b72f8c46244009",
+    "efp_legacy": "a6b72f8c46244009"
+   }
+  },
+  "fanout-effect-unproven": {
+   "e": {
+    "def_hash": "9fcff5b76e79650f",
+    "efp": "93941511e8b7fefb",
+    "efp_legacy": "93941511e8b7fefb"
+   }
+  },
+  "fanout-empty-abort": {
+   "d": {
+    "def_hash": "4c977a8072774602",
+    "efp": "2792dc09c31eb2ac",
+    "efp_legacy": "2792dc09c31eb2ac"
+   },
+   "f": {
+    "def_hash": "d7392469217aaead",
+    "efp": "d1f70a636360e56d",
+    "efp_legacy": "d1f70a636360e56d"
+   },
+   "g": {
+    "def_hash": "9621be5f0d4e00da",
+    "efp": "b9603244d9c19e72",
+    "efp_legacy": "b9603244d9c19e72"
+   }
+  },
+  "fanout-empty-join-failed": {
+   "f": {
+    "def_hash": "d7392469217aaead",
+    "efp": "d1f70a636360e56d",
+    "efp_legacy": "d1f70a636360e56d"
+   },
+   "g": {
+    "def_hash": "9621be5f0d4e00da",
+    "efp": "b9603244d9c19e72",
+    "efp_legacy": "b9603244d9c19e72"
+   },
+   "j": {
+    "def_hash": "4060df81d4cca83e",
+    "efp": "595b10a78e900400",
+    "efp_legacy": "595b10a78e900400"
+   }
+  },
+  "fanout-goal-drift": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "530098d82105c116",
+    "efp_legacy": "530098d82105c116"
+   },
+   "fan": {
+    "def_hash": "cf8ed786ebe876b8",
+    "efp": "a414a60afd447d53",
+    "efp_legacy": "a414a60afd447d53"
+   }
+  },
+  "fanout-item-schema": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "2157bfa27116d898",
+    "efp_legacy": "2157bfa27116d898"
+   },
+   "fan": {
+    "def_hash": "a14d08cf4e01ee45",
+    "efp": "dbd883dd390d6fd8",
+    "efp_legacy": "dbd883dd390d6fd8"
+   },
+   "up": {
+    "def_hash": "4f79007b44aaf03c",
+    "efp": "38ad60c693434b98",
+    "efp_legacy": "38ad60c693434b98"
+   }
+  },
+  "fanout-item-schema-bytes": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "ffe3386534be8286",
+    "efp_legacy": "ffe3386534be8286"
+   },
+   "fan": {
+    "def_hash": "af1b306b35b51fc8",
+    "efp": "c7f0b42dc418d778",
+    "efp_legacy": "c7f0b42dc418d778"
+   }
+  },
+  "fanout-items-from-noquorum": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "6493696bcc01a1f0",
+    "efp_legacy": "6493696bcc01a1f0"
+   },
+   "fan": {
+    "def_hash": "6cb33a25f8b084e0",
+    "efp": "2c7dbb0fbbbb445a",
+    "efp_legacy": "2c7dbb0fbbbb445a"
+   },
+   "up": {
+    "def_hash": "4f79007b44aaf03c",
+    "efp": "38ad60c693434b98",
+    "efp_legacy": "38ad60c693434b98"
+   }
+  },
+  "fanout-items-from-quorum": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "415c62783a8ac0a9",
+    "efp_legacy": "415c62783a8ac0a9"
+   },
+   "fan": {
+    "def_hash": "054c1929dfedab71",
+    "efp": "c784d6fc8385537f",
+    "efp_legacy": "c784d6fc8385537f"
+   },
+   "up": {
+    "def_hash": "4f79007b44aaf03c",
+    "efp": "38ad60c693434b98",
+    "efp_legacy": "38ad60c693434b98"
+   }
+  },
+  "fanout-items-quorum": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "0f054a30fae01fbf",
+    "efp_legacy": "0f054a30fae01fbf"
+   },
+   "fan": {
+    "def_hash": "4957142bbffe2753",
+    "efp": "fed50753cf8edabc",
+    "efp_legacy": "fed50753cf8edabc"
+   }
+  },
+  "fanout-quorum-miss": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "274d779037146758",
+    "efp_legacy": "274d779037146758"
+   },
+   "fan": {
+    "def_hash": "fd2a71840d67917e",
+    "efp": "03d44fe9333cade6",
+    "efp_legacy": "03d44fe9333cade6"
+   }
+  },
+  "fanout-quorum-partial-not-served": {
+   "after": {
+    "def_hash": "9b3677f3bedf628f",
+    "efp": "6be25aa747d33fb4",
+    "efp_legacy": "6be25aa747d33fb4"
+   },
+   "fan": {
+    "def_hash": "f5ec8b94ba0a78c5",
+    "efp": "2cb9f0014ffbd1b3",
+    "efp_legacy": "2cb9f0014ffbd1b3"
+   }
+  },
+  "gate-hold-no-default": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "b": {
+    "def_hash": "50c89b9d755dfe41",
+    "efp": "b956b1a9577c7942",
+    "efp_legacy": "b956b1a9577c7942"
+   },
+   "g": {
+    "def_hash": "85636239762e7c82",
+    "efp": "b3285efc4545a649",
+    "efp_legacy": "b3285efc4545a649"
+   }
+  },
+  "gate-hold-timeout": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "b": {
+    "def_hash": "50c89b9d755dfe41",
+    "efp": "f11d2fbd723ec568",
+    "efp_legacy": "f11d2fbd723ec568"
+   },
+   "g": {
+    "def_hash": "5ab47f1440ea3fce",
+    "efp": "e1378de0c1f64fa2",
+    "efp_legacy": "e1378de0c1f64fa2"
+   }
+  },
+  "gate-script-release": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "b": {
+    "def_hash": "50c89b9d755dfe41",
+    "efp": "5088383db5774826",
+    "efp_legacy": "5088383db5774826"
+   },
+   "g": {
+    "def_hash": "54662b78f8405629",
+    "efp": "1231e111d531be04",
+    "efp_legacy": "1231e111d531be04"
+   }
+  },
+  "inputs-order-only": {
+   "dead": {
+    "def_hash": "ef9da51222fe8893",
+    "efp": "6b0c2ed40e64b37b",
+    "efp_legacy": "6b0c2ed40e64b37b"
+   },
+   "past": {
+    "def_hash": "fb5e347b21018e24",
+    "efp": "b1f30a23d8e19a14",
+    "efp_legacy": "b1f30a23d8e19a14"
+   },
+   "seed": {
+    "def_hash": "7a39ea2bbb75b484",
+    "efp": "7588f66fb83dc3bf",
+    "efp_legacy": "7588f66fb83dc3bf"
+   }
+  },
+  "inputs-refs": {
+   "deep": {
+    "def_hash": "47d1c446f3c9c8fa",
+    "efp": "ebaf8154ea754c28",
+    "efp_legacy": "ebaf8154ea754c28"
+   },
+   "gate": {
+    "def_hash": "25ed9a29fcf65b82",
+    "efp": "b9c25e3511fe996f",
+    "efp_legacy": "b9c25e3511fe996f"
+   },
+   "mid": {
+    "def_hash": "ead825fd38ce5209",
+    "efp": "036e96bf22dcd49d",
+    "efp_legacy": "036e96bf22dcd49d"
+   },
+   "src": {
+    "def_hash": "17f40e8576eb023a",
+    "efp": "97eccecf33c50f77",
+    "efp_legacy": "97eccecf33c50f77"
+   },
+   "tgt": {
+    "def_hash": "59d2440a10ac6ffe",
+    "efp": "5038c9e8699d3b61",
+    "efp_legacy": "5038c9e8699d3b61"
+   }
+  },
+  "inputs-skip-sentinel": {
+   "dead": {
+    "def_hash": "5b41ab8898b153fe",
+    "efp": "43edf45520984863",
+    "efp_legacy": "43edf45520984863"
+   },
+   "tgt": {
+    "def_hash": "d1b50720f2a48b4a",
+    "efp": "a15dba661dabe6f4",
+    "efp_legacy": "a15dba661dabe6f4"
+   }
+  },
+  "inputs-truncate": {
+   "fat": {
+    "def_hash": "d5392a94d1796ff5",
+    "efp": "5bd0ac5f48a7f98b",
+    "efp_legacy": "5bd0ac5f48a7f98b"
+   },
+   "tgt": {
+    "def_hash": "221da32a840e3eee",
+    "efp": "18453c4706edc25b",
+    "efp_legacy": "18453c4706edc25b"
+   }
+  },
+  "inputs-unresolvable": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "tgt": {
+    "def_hash": "4f43b2c308b4ec84",
+    "efp": "cc17098c41aa3a10",
+    "efp_legacy": "cc17098c41aa3a10"
+   }
+  },
+  "join-terminal-vs-any": {
+   "ja": {
+    "def_hash": "1134eb5d4b15e6e7",
+    "efp": "e24169bfb2afdce1",
+    "efp_legacy": "e24169bfb2afdce1"
+   },
+   "jt": {
+    "def_hash": "f5e65ef22e0c01de",
+    "efp": "878df9261c5a6d2f",
+    "efp_legacy": "878df9261c5a6d2f"
+   },
+   "x1": {
+    "def_hash": "426e913a6ae96fe6",
+    "efp": "90a938245f21d081",
+    "efp_legacy": "90a938245f21d081"
+   },
+   "x2": {
+    "def_hash": "81e3fd4cdc9d90f4",
+    "efp": "b5c535f3206deda2",
+    "efp_legacy": "b5c535f3206deda2"
+   }
+  },
+  "ledger-accept": {
+   "fan": {
+    "def_hash": "8179d9546cdd6caa",
+    "efp": "99d4c1eab970b105",
+    "efp_legacy": "99d4c1eab970b105"
+   },
+   "seed": {
+    "def_hash": "20c41c9f27cd0ce2",
+    "efp": "ff55310a71d7d308",
+    "efp_legacy": "ff55310a71d7d308"
+   },
+   "tail": {
+    "def_hash": "bb50c44ebe99d5f0",
+    "efp": "7527d44b820f3da0",
+    "efp_legacy": "7527d44b820f3da0"
+   }
+  },
+  "ledger-refuse-digest": {
+   "fan": {
+    "def_hash": "8179d9546cdd6caa",
+    "efp": "99d4c1eab970b105",
+    "efp_legacy": "99d4c1eab970b105"
+   },
+   "seed": {
+    "def_hash": "20c41c9f27cd0ce2",
+    "efp": "ff55310a71d7d308",
+    "efp_legacy": "ff55310a71d7d308"
+   },
+   "tail": {
+    "def_hash": "bb50c44ebe99d5f0",
+    "efp": "7527d44b820f3da0",
+    "efp_legacy": "7527d44b820f3da0"
+   }
+  },
+  "ledger-refuse-missing": {
+   "fan": {
+    "def_hash": "8179d9546cdd6caa",
+    "efp": "99d4c1eab970b105",
+    "efp_legacy": "99d4c1eab970b105"
+   },
+   "seed": {
+    "def_hash": "20c41c9f27cd0ce2",
+    "efp": "ff55310a71d7d308",
+    "efp_legacy": "ff55310a71d7d308"
+   },
+   "tail": {
+    "def_hash": "bb50c44ebe99d5f0",
+    "efp": "7527d44b820f3da0",
+    "efp_legacy": "7527d44b820f3da0"
+   }
+  },
+  "linear-chain": {
+   "a": {
+    "def_hash": "8981e0ee9c8eb952",
+    "efp": "5bc05a093d2e7171",
+    "efp_legacy": "5bc05a093d2e7171"
+   },
+   "b": {
+    "def_hash": "674906f2cb9e1f86",
+    "efp": "47214cc0cb0fd7d9",
+    "efp_legacy": "47214cc0cb0fd7d9"
+   },
+   "c": {
+    "def_hash": "8500d47c6060c11e",
+    "efp": "482f9d9085bebd99",
+    "efp_legacy": "482f9d9085bebd99"
+   }
+  },
+  "no-parse-correction": {
+   "n": {
+    "def_hash": "22cafc6ca56eba1e",
+    "efp": "6bfd133e8a602772",
+    "efp_legacy": "6bfd133e8a602772"
+   }
+  },
+  "on-fail-abort": {
+   "first": {
+    "def_hash": "d4388f8d3339ea65",
+    "efp": "04cb8d52b1e95140",
+    "efp_legacy": "04cb8d52b1e95140"
+   },
+   "never": {
+    "def_hash": "fd8d92a6c7fe846b",
+    "efp": "9816e548a7d1b520",
+    "efp_legacy": "9816e548a7d1b520"
+   },
+   "second": {
+    "def_hash": "222fe29a44b51c97",
+    "efp": "715e1c3f478bdadc",
+    "efp_legacy": "715e1c3f478bdadc"
+   }
+  },
+  "on-fail-fallback": {
+   "bad": {
+    "def_hash": "57cb6ddd0c47c5bb",
+    "efp": "2946348f7fa26b5e",
+    "efp_legacy": "2946348f7fa26b5e"
+   },
+   "fb": {
+    "def_hash": "80920aab754dbe33",
+    "efp": "dfea1dcaa71a6dd2",
+    "efp_legacy": "dfea1dcaa71a6dd2"
+   },
+   "next": {
+    "def_hash": "c70d6093d7823ca1",
+    "efp": "1cba29b306de4890",
+    "efp_legacy": "1cba29b306de4890"
+   }
+  },
+  "on-fail-skip": {
+   "bad": {
+    "def_hash": "eead97623236bb75",
+    "efp": "6732c1bf1973447e",
+    "efp_legacy": "6732c1bf1973447e"
+   },
+   "next": {
+    "def_hash": "a09755be74233be0",
+    "efp": "64b2960b644afa52",
+    "efp_legacy": "64b2960b644afa52"
+   },
+   "side": {
+    "def_hash": "2d4eaf5a047d4e3b",
+    "efp": "63e6b6dd2c58e930",
+    "efp_legacy": "63e6b6dd2c58e930"
+   }
+  },
+  "on-fail-wall": {
+   "cap": {
+    "def_hash": "29a80c00a8c56317",
+    "efp": "f4ca869b220151da",
+    "efp_legacy": "f4ca869b220151da"
+   },
+   "dep": {
+    "def_hash": "45fec0acd9faf5a7",
+    "efp": "c4958c6f44505bf5",
+    "efp_legacy": "c61954c7786738a1"
+   },
+   "fb": {
+    "def_hash": "81f57643e6c786bf",
+    "efp": "8cef24e21ef645ab",
+    "efp_legacy": "8cef24e21ef645ab"
+   },
+   "next": {
+    "def_hash": "c70d6093d7823ca1",
+    "efp": "8bf10266f5d736c5",
+    "efp_legacy": "8bf10266f5d736c5"
+   },
+   "post": {
+    "def_hash": "bd3dd20e03f89d68",
+    "efp": "55efb7b891fa5c90",
+    "efp_legacy": "55efb7b891fa5c90"
+   },
+   "wall": {
+    "def_hash": "18b1c759a0bc1e54",
+    "efp": "3e238443d87c5d10",
+    "efp_legacy": "04a42ee191d04f61"
+   }
+  },
+  "order-only-splice": {
+   "data": {
+    "def_hash": "2b4587c28e795d8e",
+    "efp": "5ae20df8218b206d",
+    "efp_legacy": "5ae20df8218b206d"
+   },
+   "dead": {
+    "def_hash": "4d52ecd31f8cb3df",
+    "efp": "925623a7aa842500",
+    "efp_legacy": "925623a7aa842500"
+   },
+   "past": {
+    "def_hash": "fb5e347b21018e24",
+    "efp": "c66b63542a1bc1e1",
+    "efp_legacy": "c66b63542a1bc1e1"
+   },
+   "seed": {
+    "def_hash": "7a39ea2bbb75b484",
+    "efp": "7588f66fb83dc3bf",
+    "efp_legacy": "7588f66fb83dc3bf"
+   }
+  },
+  "partial-after-partial": {
+   "d": {
+    "def_hash": "279d3b38834c376c",
+    "efp": "1e7c520ce175d6e7",
+    "efp_legacy": "1e7c520ce175d6e7"
+   },
+   "dd": {
+    "def_hash": "fd2d0390435c9ee4",
+    "efp": "038271217d8f6a51",
+    "efp_legacy": "038271217d8f6a51"
+   },
+   "p": {
+    "def_hash": "af08da92eeb9b0b5",
+    "efp": "e1d8b7136bf7ce75",
+    "efp_legacy": "e1d8b7136bf7ce75"
+   }
+  },
+  "partial-blocks-descendant": {
+   "d": {
+    "def_hash": "f321bdb2349ab72f",
+    "efp": "3a67e5cd4cbd56a3",
+    "efp_legacy": "3a67e5cd4cbd56a3"
+   },
+   "dd": {
+    "def_hash": "fd2d0390435c9ee4",
+    "efp": "70ecdd2d4501a86b",
+    "efp_legacy": "70ecdd2d4501a86b"
+   },
+   "p": {
+    "def_hash": "af08da92eeb9b0b5",
+    "efp": "e1d8b7136bf7ce75",
+    "efp_legacy": "e1d8b7136bf7ce75"
+   }
+  },
+  "partial-shape-releases": {
+   "d": {
+    "def_hash": "f321bdb2349ab72f",
+    "efp": "3a67e5cd4cbd56a3",
+    "efp_legacy": "5920b91a7600a4ce"
+   },
+   "p": {
+    "def_hash": "af08da92eeb9b0b5",
+    "efp": "e1d8b7136bf7ce75",
+    "efp_legacy": "660ed0fe1147ceea"
+   }
+  },
+  "partial-shape-repo-blocks": {
+   "d": {
+    "def_hash": "f321bdb2349ab72f",
+    "efp": "805eab0a6979e3ab",
+    "efp_legacy": "23af369610abe6d9"
+   },
+   "p": {
+    "def_hash": "d0eb437710cde82d",
+    "efp": "551a69cae3f811da",
+    "efp_legacy": "8860645590cdf8c2"
+   }
+  },
+  "publisher-proved": {
+   "proved": {
+    "def_hash": "a2e45671d31a3d1d",
+    "efp": "a57a536b3c1133b1",
+    "efp_legacy": "a57a536b3c1133b1"
+   },
+   "pub": {
+    "def_hash": "94633220bc8c276a",
+    "efp": "554339d73e986073",
+    "efp_legacy": "554339d73e986073"
+   }
+  },
+  "publisher-ungated": {
+   "note": {
+    "def_hash": "a12b0e3b719119cd",
+    "efp": "71552e1a562f0a24",
+    "efp_legacy": "71552e1a562f0a24"
+   },
+   "pub": {
+    "def_hash": "15c112ec02cb409e",
+    "efp": "1abb811008001ff4",
+    "efp_legacy": "1abb811008001ff4"
+   }
+  },
+  "requires-unmet": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "b": {
+    "def_hash": "5df14576e7d768b0",
+    "efp": "d56e589c28a5d9f9",
+    "efp_legacy": "d56e589c28a5d9f9"
+   },
+   "g": {
+    "def_hash": "18122ef436de56bd",
+    "efp": "c7b7bc4462769fcc",
+    "efp_legacy": "c7b7bc4462769fcc"
+   }
+  },
+  "result-and-on-exit": {
+   "boom": {
+    "def_hash": "5cd5807003df02ea",
+    "efp": "cd8d2e30641b12c1",
+    "efp_legacy": "cd8d2e30641b12c1"
+   },
+   "cleanup": {
+    "def_hash": "fd05705672b50ec9",
+    "efp": "e6f5e4f8195d1fc7",
+    "efp_legacy": "e6f5e4f8195d1fc7"
+   },
+   "ok": {
+    "def_hash": "716516eb920f4a2c",
+    "efp": "a3f9efc53e103181",
+    "efp_legacy": "a3f9efc53e103181"
+   },
+   "sum": {
+    "def_hash": "b63a39339ee9592b",
+    "efp": "c4ce89b53b54780e",
+    "efp_legacy": "c4ce89b53b54780e"
+   }
+  },
+  "retry-no-evidence": {
+   "once": {
+    "def_hash": "c30953f60ee6572e",
+    "efp": "5b8e984ad39a9535",
+    "efp_legacy": "5b8e984ad39a9535"
+   }
+  },
+  "schema-refused": {
+   "after": {
+    "def_hash": "75ca66f37d863314",
+    "efp": "173916ab9a536586",
+    "efp_legacy": "173916ab9a536586"
+   },
+   "n": {
+    "def_hash": "6c651b8145c42896",
+    "efp": "a62eaab9a31b2542",
+    "efp_legacy": "a62eaab9a31b2542"
+   }
+  },
+  "wait-check-timeout": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "b": {
+    "def_hash": "53bf657ae04d1bd1",
+    "efp": "d3147e8d5fe94aa7",
+    "efp_legacy": "d3147e8d5fe94aa7"
+   },
+   "never": {
+    "def_hash": "3efbb7ec06102b8b",
+    "efp": "73aac6cb98689480",
+    "efp_legacy": "73aac6cb98689480"
+   },
+   "ready": {
+    "def_hash": "4906da530c320b57",
+    "efp": "0257fd762eedf453",
+    "efp_legacy": "0257fd762eedf453"
+   }
+  },
+  "wait-gate-timer": {
+   "a": {
+    "def_hash": "5c94ac7700d62fc9",
+    "efp": "55a5fa04deece493",
+    "efp_legacy": "55a5fa04deece493"
+   },
+   "b": {
+    "def_hash": "aadbe835d76517ec",
+    "efp": "91cac0c07c3cf748",
+    "efp_legacy": "91cac0c07c3cf748"
+   },
+   "w": {
+    "def_hash": "4049db1c111a5bae",
+    "efp": "6befa96a4605dfda",
+    "efp_legacy": "6befa96a4605dfda"
+   }
+  },
+  "when-gate-hold": {
+   "go": {
+    "def_hash": "eec72428fa0ed3c7",
+    "efp": "fb0e52bb2fbbdabf",
+    "efp_legacy": "fb0e52bb2fbbdabf"
+   },
+   "hold": {
+    "def_hash": "e9aeeb4c224e3c7a",
+    "efp": "b7ae8a4f3b948d76",
+    "efp_legacy": "b7ae8a4f3b948d76"
+   },
+   "hold_it": {
+    "def_hash": "f2ab49827825a3ee",
+    "efp": "c029d110f780ee7b",
+    "efp_legacy": "c029d110f780ee7b"
+   },
+   "judge": {
+    "def_hash": "e0a6a986f4172eb7",
+    "efp": "83cb23fb9c958668",
+    "efp_legacy": "83cb23fb9c958668"
+   },
+   "nope": {
+    "def_hash": "8bee78c58ad1788a",
+    "efp": "09c0ca817c5ec7d3",
+    "efp_legacy": "09c0ca817c5ec7d3"
+   },
+   "nope_it": {
+    "def_hash": "35cba9d115c28ccb",
+    "efp": "1b6d9c4b07f16310",
+    "efp_legacy": "1b6d9c4b07f16310"
+   },
+   "ship_it": {
+    "def_hash": "e89243aa7abe484f",
+    "efp": "c1417738a264fe0a",
+    "efp_legacy": "c1417738a264fe0a"
+   },
+   "tail": {
+    "def_hash": "3470c8d851c9685a",
+    "efp": "bc14ae159e84ead9",
+    "efp_legacy": "bc14ae159e84ead9"
+   }
+  }
+ },
+ "ref_commit": "74a5e0bbfce3fa44aff38b706e6f0f7a7c723d9b"
+}

@@ -1,0 +1,49 @@
+{
+ "node_timeout": 30,
+ "backoff": [
+  0,
+  0
+ ],
+ "agents": {
+  "*": {
+   "answer": {
+    "verdict": "ship",
+    "items": [
+     "i0",
+     "i1"
+    ]
+   }
+  },
+  "a": {
+   "answer": {
+    "n": "a",
+    "verdict": "ship",
+    "items": [
+     "i0",
+     "i1"
+    ]
+   }
+  },
+  "b": {
+   "answer": {
+    "n": "b",
+    "verdict": "ship",
+    "items": [
+     "i0",
+     "i1"
+    ]
+   }
+  },
+  "c": {
+   "answer": {
+    "n": "c",
+    "verdict": "ship",
+    "items": [
+     "i0",
+     "i1"
+    ]
+   }
+  }
+ },
+ "gates": {}
+}

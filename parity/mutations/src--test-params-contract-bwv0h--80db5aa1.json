@@ -1,0 +1,1 @@
+{"nodes":[{"goal":"i","id":"intake","type":"agent"},{"goal":"d {run.depth}","id":"deep","type":"agent","where":{"in":["deep"],"param":"depth"}}],"params":{"depth":{"domain":["light","deep"],"kind":"tune"}},"result":"deep"}

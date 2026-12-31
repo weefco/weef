@@ -1,0 +1,35 @@
+{
+ "events_order": [
+  "node.failed writer",
+  "run.blocked"
+ ],
+ "nodes": {
+  "writer": {
+   "effect_receipts": [
+    {
+     "exists": false,
+     "file": "notes/a.md",
+     "ok": false,
+     "sha256": null
+    }
+   ],
+   "error": "effect_receipt_unproven: notes/a.md: missing under the run dir",
+   "error_class": "effect_receipt",
+   "output": {
+    "n": "writer"
+   },
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "writer",
+  "output": {
+   "n": "writer"
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed writer",
+ "skipped": [],
+ "verdict": "failed"
+}

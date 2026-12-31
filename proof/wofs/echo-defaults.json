@@ -1,0 +1,122 @@
+{
+ "concurrency": 2,
+ "defaults": {
+  "max_turns": 5,
+  "schema": {
+   "properties": {
+    "token": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "token"
+   ],
+   "type": "object"
+  },
+  "timeout": 120
+ },
+ "description": "defaults, shape, params and a where-clause applied to a real node",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "echo-defaults",
+ "nodes": [
+  {
+   "by": {
+    "size": {
+     "big": {
+      "goal": "Your goal names the repo {run.repo}. Answer with that repo name in the token field and the word big in the size field."
+     },
+     "small": {
+      "goal": "Your goal names the repo {run.repo}. Answer with that repo name in the token field and the word small in the size field."
+     }
+    }
+   },
+   "goal": "Your goal names the repo {run.repo}. Answer with that repo name in the token field and the word small in the size field.",
+   "id": "probe",
+   "schema": {
+    "properties": {
+     "size": {
+      "enum": [
+       "small",
+       "big"
+      ],
+      "type": "string"
+     },
+     "token": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "token",
+     "size"
+    ],
+    "type": "object"
+   },
+   "type": "agent"
+  },
+  {
+   "goal": "Write the file ghost.txt containing exactly the text GHOST.",
+   "id": "ghost",
+   "type": "agent",
+   "where": {
+    "in": [
+     "big"
+    ],
+    "param": "size"
+   }
+  },
+  {
+   "after": [
+    "ghost"
+   ],
+   "goal": "Answer with the word child.",
+   "id": "child",
+   "max_turns": 3,
+   "schema": {
+    "properties": {
+     "child": {
+      "enum": [
+       "child"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "child"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  },
+  {
+   "id": "e",
+   "output": {
+    "shape": "defaults"
+   },
+   "type": "echo"
+  },
+  {
+   "goal": "Answer with the word bare in the token field.",
+   "id": "bare",
+   "max_turns": 8,
+   "timeout": 110,
+   "type": "agent"
+  }
+ ],
+ "params": {
+  "repo": {
+   "desc": "the repo named in the goal",
+   "kind": "pin"
+  },
+  "size": {
+   "default": "small",
+   "domain": [
+    "small",
+    "big"
+   ],
+   "kind": "tune"
+  }
+ },
+ "result": "probe"
+}

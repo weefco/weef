@@ -1,0 +1,1 @@
+{"name":"wfpid-w2","nodes":[{"goal":"SLEEP 6 cook the report","id":"slow","type":"agent"}]}

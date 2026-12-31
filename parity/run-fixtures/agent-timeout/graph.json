@@ -1,0 +1,39 @@
+{
+ "name": "agent-timeout",
+ "nodes": [
+  {
+   "goal": "t",
+   "id": "t",
+   "retry": {
+    "bounded": 0
+   },
+   "timeout": 2,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "t"
+   ],
+   "goal": "after_t",
+   "id": "after_t",
+   "type": "agent"
+  },
+  {
+   "after_partial": true,
+   "goal": "th",
+   "id": "th",
+   "timeout": 2,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "th"
+   ],
+   "after_partial": true,
+   "goal": "after_th",
+   "id": "after_th",
+   "type": "agent"
+  }
+ ],
+ "result": "t"
+}

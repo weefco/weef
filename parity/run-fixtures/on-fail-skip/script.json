@@ -1,0 +1,14 @@
+{
+ "agents": {
+  "bad": {
+   "exit": 3,
+   "stderr": "boom"
+  },
+  "side": {
+   "answer": {
+    "n": "side"
+   }
+  }
+ },
+ "node_timeout": 20
+}

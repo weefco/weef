@@ -1,0 +1,36 @@
+{
+  "name": "weef",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "weef's host: keeps and drives runs on one machine for every harness that has an adapter, and the weef command",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weefco/weef.git",
+    "directory": "packages/host"
+  },
+  "homepage": "https://github.com/weefco/weef#readme",
+  "bugs": "https://github.com/weefco/weef/issues",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "files": [
+    "src",
+    "library",
+    "test/laws.ts"
+  ],
+  "bin": {
+    "weef": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/adapter.ts",
+    "./watch": "./src/watch.ts",
+    "./laws": "./test/laws.ts"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.2.1",
+    "@weefco/weef-core": "0.0.0",
+    "effect": "4.2.1"
+  }
+}

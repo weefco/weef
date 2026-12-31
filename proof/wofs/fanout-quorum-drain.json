@@ -1,0 +1,72 @@
+{
+ "concurrency": 2,
+ "description": "quorum 2 of 3 items, with a slow straggler and a drain window, and a node that reads the aggregate",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "fanout-quorum-drain",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "{wait}Use your write tool to create {word}.txt holding exactly 'item-{word}' and nothing else. Then answer with the word in `word`, the number of bytes the file holds in `bytes`, and one short line about the write in `result`.",
+    "items": [
+     {
+      "word": "fast-a",
+      "wait": ""
+     },
+     {
+      "word": "fast-b",
+      "wait": ""
+     },
+     {
+      "word": "slow-c",
+      "wait": "As your FIRST action run the bash command `sleep 30` and wait for it. "
+     }
+    ],
+    "quorum": 2,
+    "quorum_drain_s": 5,
+    "schema": {
+     "properties": {
+      "bytes": {
+       "type": "integer"
+      },
+      "word": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "word",
+      "bytes"
+     ],
+     "type": "object"
+    }
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "goal": "Answer with the word ok.",
+   "id": "after",
+   "max_turns": 3,
+   "schema": {
+    "properties": {
+     "ok": {
+      "enum": [
+       "ok"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "ok"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent",
+   "after": [
+    "fan"
+   ]
+  }
+ ],
+ "result": "after"
+}

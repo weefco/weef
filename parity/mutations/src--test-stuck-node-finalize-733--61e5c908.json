@@ -1,0 +1,1 @@
+{"name":"synthetic-stuck","nodes":[{"goal":"build it","id":"build","type":"agent"},{"after":["build"],"goal":"judge it","id":"adversary","type":"agent"}]}

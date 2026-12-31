@@ -1,0 +1,1 @@
+{"name":"probe2del","nodes":[{"id":"a","output":{"x":1},"type":"echo"},{"after":["a"],"id":"b","output":{"y":2},"type":"echo"},{"after":["b"],"id":"c","output":{"z":3},"type":"echo"}]}

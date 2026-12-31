@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"{run.k}","id":"a","type":"agent"}],"params":{"k":{"domain":["a"],"kind":"pin"}}}

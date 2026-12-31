@@ -1,0 +1,13 @@
+{
+ "agents": {
+  "once": {
+   "exit": 69,
+   "stderr": "transport died before the first call"
+  }
+ },
+ "backoff": [
+  0,
+  0
+ ],
+ "node_timeout": 20
+}

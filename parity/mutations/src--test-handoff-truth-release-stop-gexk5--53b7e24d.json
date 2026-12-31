@@ -1,0 +1,1 @@
+{"name":"probe","nodes":[{"goal":"g","id":"a","model":"manager","type":"agent"},{"after":["a"],"id":"g","options":["go","no"],"question":"?","type":"gate"}]}

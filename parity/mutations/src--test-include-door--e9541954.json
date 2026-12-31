@@ -1,0 +1,1 @@
+{"include":[{"as":"rev","seeds":{"VERDICT":"ship"},"use":"revlib"}],"name":"d6-composite","nodes":[{"after":["rev__v"],"goal":"join","id":"join","type":"agent"}]}

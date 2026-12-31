@@ -1,0 +1,1 @@
+{"name":"semwarn","nodes":[{"id":"w","type":"gate","wait":{"until_argv":["/nonexistent-hwudg/probe"]}}]}

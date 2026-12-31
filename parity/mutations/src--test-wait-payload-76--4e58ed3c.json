@@ -1,0 +1,1 @@
+{"name":"f76-payload","nodes":[{"goal":"SLEEP 1 task a","id":"a","type":"agent"},{"after":["a"],"goal":"SLEEP 6 task b","id":"b","type":"agent"}]}

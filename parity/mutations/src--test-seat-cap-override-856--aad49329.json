@@ -1,0 +1,1 @@
+{"name":"cap-856","nodes":[{"goal":"OK","id":"worker","type":"agent"},{"after":["worker"],"id":"next","output":{"reached":true},"type":"echo"}]}

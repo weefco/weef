@@ -1,0 +1,34 @@
+{
+ "events_order": [
+  "node.failed bad",
+  "node.finished good",
+  "run.blocked"
+ ],
+ "nodes": {
+  "bad": {
+   "error": "child exited rc=3: answer_schema_invalid — the capture carries a fenced json answer that parses but fails the node schema ($.code: expected number, got 'not-a-number'); verdict: ```json | {\"code\": \"not-a-number\"} | ``` | boom",
+   "error_class": "answer_schema_invalid",
+   "status": "failed",
+   "type": "agent"
+  },
+  "good": {
+   "error": "child exited rc=3 (answer harvested from stdout)",
+   "error_class": "unknown",
+   "output": {
+    "code": 7
+   },
+   "status": "partial",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "good",
+  "output": {
+   "code": 7
+  },
+  "status": "partial"
+ },
+ "runner_exit": "blocked by failed bad",
+ "skipped": [],
+ "verdict": "failed"
+}

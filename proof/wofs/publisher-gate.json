@@ -1,0 +1,92 @@
+{
+ "name": "publisher-gate",
+ "grammar": "wf/1",
+ "description": "publishes: true refuses typed without a done suite_proof ancestor; the same node runs when the token is minted",
+ "concurrency": 4,
+ "item_concurrency": 2,
+ "nodes": [
+  {
+   "id": "seed",
+   "type": "echo",
+   "output": {
+    "seed": "ok"
+   }
+  },
+  {
+   "id": "proved",
+   "type": "agent",
+   "goal": "Answer with the word proved.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "proved": {
+      "type": "string",
+      "enum": [
+       "proved"
+      ]
+     }
+    },
+    "required": [
+     "proved"
+    ]
+   },
+   "after": [
+    "seed"
+   ],
+   "suite_proof": true
+  },
+  {
+   "id": "pub-ok",
+   "type": "agent",
+   "goal": "Answer with the word published.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "published": {
+      "type": "string",
+      "enum": [
+       "published"
+      ]
+     }
+    },
+    "required": [
+     "published"
+    ]
+   },
+   "after": [
+    "proved"
+   ],
+   "publishes": true
+  },
+  {
+   "id": "pub-ungated",
+   "type": "agent",
+   "goal": "Answer with the word published.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "published": {
+      "type": "string",
+      "enum": [
+       "published"
+      ]
+     }
+    },
+    "required": [
+     "published"
+    ]
+   },
+   "after": [
+    "seed"
+   ],
+   "publishes": true
+  }
+ ],
+ "result": "pub-ok"
+}

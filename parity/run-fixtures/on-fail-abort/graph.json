@@ -1,0 +1,26 @@
+{
+ "name": "on-fail-abort",
+ "nodes": [
+  {
+   "goal": "die first",
+   "id": "first",
+   "on_fail": "abort",
+   "type": "agent"
+  },
+  {
+   "goal": "die second",
+   "id": "second",
+   "on_fail": "abort",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "first"
+   ],
+   "goal": "never runs",
+   "id": "never",
+   "type": "agent"
+  }
+ ],
+ "result": "never"
+}

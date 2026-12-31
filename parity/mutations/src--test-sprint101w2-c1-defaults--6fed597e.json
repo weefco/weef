@@ -1,0 +1,1 @@
+{"defaults":{"timeout":500},"name":"c1-amend","nodes":[{"goal":"LIST: go v2","id":"a","type":"agent"}]}

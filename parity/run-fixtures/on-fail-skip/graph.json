@@ -1,0 +1,25 @@
+{
+ "name": "on-fail-skip",
+ "nodes": [
+  {
+   "goal": "bad",
+   "id": "bad",
+   "on_fail": "skip",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "bad"
+   ],
+   "goal": "next",
+   "id": "next",
+   "type": "agent"
+  },
+  {
+   "goal": "side",
+   "id": "side",
+   "type": "agent"
+  }
+ ],
+ "result": "side"
+}

@@ -1,0 +1,1 @@
+{"name":"timer","nodes":[{"goal":"OK","id":"a","type":"agent"},{"after":["a"],"id":"bake","type":"gate","wait":{"wait_s":2}},{"after":["bake"],"goal":"OK","id":"b","type":"agent"}]}

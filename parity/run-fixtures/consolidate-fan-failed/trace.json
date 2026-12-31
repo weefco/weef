@@ -1,0 +1,55 @@
+{
+ "events_order": [
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "node.failed fan",
+  "node.failed tal",
+  "run.blocked"
+ ],
+ "nodes": {
+  "fan": {
+   "error": "2/2 items failed: [0] child exited rc=3: a died; [1] child exited rc=3: b died",
+   "output": {
+    "all_results": [
+     {
+      "error": "child exited rc=3: a died",
+      "error_class": "unknown",
+      "item": "a",
+      "status": "failed"
+     },
+     {
+      "error": "child exited rc=3: b died",
+      "error_class": "unknown",
+      "item": "b",
+      "status": "failed"
+     }
+    ]
+   },
+   "status": "failed",
+   "type": "agent"
+  },
+  "tal": {
+   "error": "consolidate source failed: fan-out fan failed",
+   "error_class": "precondition",
+   "output": {
+    "missing": [
+     "fan-out fan failed"
+    ]
+   },
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "tal",
+  "output": {
+   "missing": [
+    "fan-out fan failed"
+   ]
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed fan,tal",
+ "skipped": [],
+ "verdict": "failed"
+}

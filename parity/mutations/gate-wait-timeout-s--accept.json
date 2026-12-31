@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"id":"g","type":"gate","wait":{"timeout_s":3600,"until_argv":["/bin/true"]}}]}

@@ -1,0 +1,43 @@
+{
+ "events_order": [
+  "node.finished a",
+  "gate.released w",
+  "gate.released w",
+  "node.finished b",
+  "run.done"
+ ],
+ "nodes": {
+  "a": {
+   "output": {
+    "n": "a"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "b": {
+   "output": {
+    "n": "b"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "w": {
+   "output": {
+    "_machine": true,
+    "answer": "timer"
+   },
+   "status": "done",
+   "type": "gate"
+  }
+ },
+ "result": {
+  "node": "b",
+  "output": {
+   "n": "b"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

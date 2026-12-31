@@ -1,0 +1,27 @@
+{
+ "name": "fanout-quorum-miss",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "do {item}",
+    "items": [
+     "a",
+     "b",
+     "c"
+    ],
+    "quorum": 3
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "fan"
+}

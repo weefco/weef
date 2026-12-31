@@ -1,0 +1,33 @@
+{
+ "events_order": [
+  "node.finished proved",
+  "node.finished pub",
+  "run.done"
+ ],
+ "nodes": {
+  "proved": {
+   "output": {
+    "n": "proved"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "pub": {
+   "output": {
+    "n": "pub"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "pub",
+  "output": {
+   "n": "pub"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

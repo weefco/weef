@@ -1,0 +1,19 @@
+{
+ "agents": {
+  "*": {
+   "answer": {
+    "ok": true
+   }
+  },
+  "seed": {
+   "answer": {
+    "m": 2,
+    "n": 1
+   }
+  }
+ },
+ "files": {
+  "artifacts/one.json": "one"
+ },
+ "node_timeout": 20
+}

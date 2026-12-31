@@ -1,0 +1,24 @@
+{
+ "agents": {
+  "boom": {
+   "exit": 4,
+   "stderr": "boom"
+  },
+  "cleanup": {
+   "answer": {
+    "n": "cleanup"
+   }
+  },
+  "ok": {
+   "answer": {
+    "n": "ok"
+   }
+  },
+  "sum": {
+   "answer": {
+    "n": "sum"
+   }
+  }
+ },
+ "node_timeout": 20
+}

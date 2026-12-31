@@ -1,0 +1,92 @@
+{
+ "events_order": [
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "item.finished fan#2",
+  "node.finished fan",
+  "run.done"
+ ],
+ "nodes": {
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": "a",
+      "output": {
+       "item": "a"
+      },
+      "status": "done"
+     },
+     {
+      "item": "b",
+      "output": {
+       "item": "b"
+      },
+      "status": "done"
+     },
+     {
+      "cancel_evidence": {
+       "agent_visible_output": true,
+       "log_bytes": 26,
+       "work_files": 0
+      },
+      "error": "cancelled: quorum already met — had output at quorum moment (log 26 bytes, workdir 0 files)",
+      "error_class": "cancelled",
+      "item": "c",
+      "output": {
+       "item": "c"
+      },
+      "remaining": [],
+      "status": "failed"
+     }
+    ],
+    "cancelled_items": 1,
+    "failed_items": 0
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "fan",
+  "output": {
+   "all_results": [
+    {
+     "item": "a",
+     "output": {
+      "item": "a"
+     },
+     "status": "done"
+    },
+    {
+     "item": "b",
+     "output": {
+      "item": "b"
+     },
+     "status": "done"
+    },
+    {
+     "cancel_evidence": {
+      "agent_visible_output": true,
+      "log_bytes": 26,
+      "work_files": 0
+     },
+     "error": "cancelled: quorum already met — had output at quorum moment (log 26 bytes, workdir 0 files)",
+     "error_class": "cancelled",
+     "item": "c",
+     "output": {
+      "item": "c"
+     },
+     "remaining": [],
+     "status": "failed"
+    }
+   ],
+   "cancelled_items": 1,
+   "failed_items": 0
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

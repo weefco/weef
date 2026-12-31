@@ -1,0 +1,1 @@
+{"defaults":{"retry":{"transient":2}},"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"}]}

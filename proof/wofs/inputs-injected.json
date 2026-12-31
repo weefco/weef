@@ -1,0 +1,49 @@
+{
+  "concurrency": 2,
+  "defaults": {
+    "max_turns": 6,
+    "timeout": 120
+  },
+  "description": "an ancestor's committed output reaches the next node's prompt as Inputs, and the node can read it back",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "inputs-injected",
+  "nodes": [
+    {
+      "id": "e",
+      "output": {
+        "alpha": "one",
+        "beta": "two"
+      },
+      "type": "echo"
+    },
+    {
+      "after": [
+        "e"
+      ],
+      "goal": "Your instructions carry an ## Inputs section that repeats what the nodes before you committed. Read it and answer with the text it gives for e.alpha in the key `value`. Do not use any tool: the answer is already in your instructions.",
+      "id": "n",
+      "inputs": [
+        "e.alpha"
+      ],
+      "max_turns": 4,
+      "schema": {
+        "properties": {
+          "value": {
+            "enum": [
+              "one"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "type": "agent"
+    }
+  ],
+  "requires_plugin": "1.3.1",
+  "result": "n"
+}

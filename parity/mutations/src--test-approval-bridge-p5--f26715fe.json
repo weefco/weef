@@ -1,0 +1,1 @@
+{"name":"p5ab","nodes":[{"goal":"offline","id":"one","type":"agent"},{"after":["one"],"id":"g1","options":["ship-it","not-yet"],"question":"Ship the report?","type":"gate"},{"after":["g1"],"id":"g2","options":["publish-now","keep-draft"],"question":"Publish anywhere?","type":"gate"}]}

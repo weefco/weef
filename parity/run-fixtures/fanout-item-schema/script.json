@@ -1,0 +1,44 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "fan#0": {
+   "answer": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "word": "alpha"
+   },
+   "sleep_before": 2
+  },
+  "fan#1": {
+   "answer": {
+    "word": "beta"
+   }
+  },
+  "fan#2": {
+   "answer": {
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "word": "gamma"
+   },
+   "sleep_before": 8
+  },
+  "up": {
+   "answer": {
+    "list": [
+     {
+      "word": "alpha"
+     },
+     {
+      "word": "beta"
+     },
+     {
+      "word": "gamma"
+     }
+    ]
+   }
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,1 @@
+{"name":"result158","nodes":[{"id":"scan","output":{"count":2,"files":["a","b"]},"type":"echo"},{"after":["scan"],"id":"judge","output":{"score":0.9,"verdict":"ship"},"type":"echo"}],"result":"judge"}

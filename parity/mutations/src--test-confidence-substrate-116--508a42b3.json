@@ -1,0 +1,1 @@
+{"name":"h2re","nodes":[{"goal":"x","id":"a","model":"turbo-a","provider":"openai","route_verified":"openai/turbo-a","substrate_substituted":{"from":"openai/m-1","reason":"r","source":"config:x[0]","to":"openai/turbo-a"},"type":"agent"}]}

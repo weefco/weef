@@ -1,0 +1,1 @@
+{"name":"f2re","nodes":[{"goal":"x","id":"a","model":"qwen38-next","provider":"openai","route_verified":"openai/qwen38-next","tier":"worker","type":"agent"}]}

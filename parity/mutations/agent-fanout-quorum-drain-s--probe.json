@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"fanout":{"items":["x"],"quorum_drain_s":5},"goal":"g","id":"a","type":"agent"}]}

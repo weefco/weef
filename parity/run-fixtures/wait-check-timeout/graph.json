@@ -1,0 +1,50 @@
+{
+ "name": "wait-check-timeout",
+ "nodes": [
+  {
+   "goal": "a",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "id": "ready",
+   "type": "gate",
+   "wait": {
+    "every_s": 1,
+    "until_argv": [
+     "/usr/bin/test",
+     "-e",
+     "/dev/null"
+    ]
+   }
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "id": "never",
+   "type": "gate",
+   "wait": {
+    "every_s": 3,
+    "timeout_s": 3,
+    "until_argv": [
+     "/usr/bin/test",
+     "-e",
+     "no-such-file.txt"
+    ]
+   }
+  },
+  {
+   "after": [
+    "ready"
+   ],
+   "goal": "b",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

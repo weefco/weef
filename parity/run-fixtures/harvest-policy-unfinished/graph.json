@@ -1,0 +1,40 @@
+{
+ "name": "hp",
+ "nodes": [
+  {
+   "goal": "survey the tree",
+   "harvest_policy": "validate",
+   "id": "survey",
+   "retry": {
+    "bounded": 0,
+    "transient": 0
+   },
+   "schema": {
+    "properties": {
+     "verdict": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "verdict"
+    ],
+    "type": "object"
+   },
+   "type": "agent"
+  },
+  {
+   "after": [
+    "survey"
+   ],
+   "goal": "write it up",
+   "id": "report",
+   "requires": {
+    "survey": [
+     "verdict"
+    ]
+   },
+   "type": "agent"
+  }
+ ],
+ "result": "report"
+}

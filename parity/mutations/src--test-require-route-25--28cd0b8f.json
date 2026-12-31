@@ -1,0 +1,1 @@
+{"name":"g","nodes":[{"goal":"x","id":"a","type":"agent"},{"after":["a"],"id":"g1","options":["y"],"question":"?","type":"gate"},{"after":["g1"],"id":"e1","output":{},"type":"echo"}]}

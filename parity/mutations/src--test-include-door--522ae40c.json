@@ -1,0 +1,1 @@
+{"include":[{"as":"rev","seeds":{"VERDICT":"ship"},"use":"revlib"}],"name":"d1","nodes":[{"after":["rev__v"],"goal":"read rev__v","id":"join","type":"agent"}]}

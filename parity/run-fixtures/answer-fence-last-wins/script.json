@@ -1,0 +1,8 @@
+{
+ "agents": {
+  "b": {
+   "reply": "```json\n{\"n\": \"first\"}\n```\n\na correction, in the same reply:\n\n```json\n{\"n\": \"second\"}\n```\n"
+  }
+ },
+ "node_timeout": 20
+}

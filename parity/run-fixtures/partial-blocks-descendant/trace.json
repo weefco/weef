@@ -1,0 +1,45 @@
+{
+ "events_order": [
+  "node.finished p",
+  "node.failed d",
+  "run.blocked"
+ ],
+ "nodes": {
+  "d": {
+   "error": "blocked_by_partial_ancestor: p",
+   "error_class": "precondition",
+   "output": {
+    "missing": [
+     "p"
+    ]
+   },
+   "status": "failed",
+   "type": "agent"
+  },
+  "dd": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "p": {
+   "error": "child exited rc=1 (answer harvested from stdout)",
+   "error_class": "unknown",
+   "output": {
+    "n": "p"
+   },
+   "status": "partial",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "d",
+  "output": {
+   "missing": [
+    "p"
+   ]
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed d",
+ "skipped": [],
+ "verdict": "failed"
+}

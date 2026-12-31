@@ -1,0 +1,52 @@
+{
+  "concurrency": 2,
+  "defaults": {
+    "max_turns": 8,
+    "timeout": 180
+  },
+  "description": "an agent that writes by relative path lands inside its own node directory: the reference runs the child with cwd set to that directory",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "agent-relative-path",
+  "nodes": [
+    {
+      "effects": [
+        {
+          "file": "work/w/relpath.txt",
+          "min_bytes": 8
+        }
+      ],
+      "goal": "Use your write tool with the BARE relative path 'relpath.txt' (no slashes, no leading directory) to create a file holding exactly these bytes and nothing else: AT-NODE-DIR. Your working directory is the one your instructions name, so the bare path is complete: do not invent a directory in front of it and do not look up an absolute path. Then answer {\"file\":\"relpath.txt\"}.",
+      "id": "w",
+      "max_turns": 5,
+      "schema": {
+        "properties": {
+          "file": {
+            "enum": [
+              "relpath.txt"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "w"
+      ],
+      "id": "e",
+      "output": {
+        "proof": "relative-path-proof"
+      },
+      "type": "echo"
+    }
+  ],
+  "requires_plugin": "1.3.1",
+  "result": "w"
+}

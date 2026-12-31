@@ -1,0 +1,14 @@
+{
+ "agents": {
+  "report": {
+   "answer": {
+    "n": 1
+   }
+  },
+  "survey": {
+   "exit": 1,
+   "reply": "## Remaining\n- the second half\n\n```json\n{\"verdict\": \"sound\"}\n```\n"
+  }
+ },
+ "node_timeout": 20
+}

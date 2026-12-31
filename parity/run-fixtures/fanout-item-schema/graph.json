@@ -1,0 +1,46 @@
+{
+ "name": "fanout-item-schema",
+ "nodes": [
+  {
+   "goal": "up",
+   "id": "up",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "up"
+   ],
+   "fanout": {
+    "goal": "process {item}",
+    "items_from": "up.list",
+    "quorum": 2,
+    "schema": {
+     "properties": {
+      "sha256": {
+       "type": "string"
+      },
+      "word": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "word",
+      "sha256"
+     ],
+     "type": "object"
+    }
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

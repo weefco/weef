@@ -1,0 +1,32 @@
+{
+ "name": "gate-hold-no-default",
+ "nodes": [
+  {
+   "goal": "a",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "hold_timeout": 2,
+   "id": "g",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "approve?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "g"
+   ],
+   "goal": "b",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

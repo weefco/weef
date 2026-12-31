@@ -1,0 +1,19 @@
+{
+ "name": "answer-bare-object-died",
+ "nodes": [
+  {
+   "goal": "D",
+   "id": "d",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "d"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "d"
+}

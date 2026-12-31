@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"},{"after":["a"],"id":"e","keys":{"x":"a.y"},"output":"x","type":"echo"}]}

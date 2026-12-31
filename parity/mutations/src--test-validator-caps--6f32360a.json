@@ -1,0 +1,1 @@
+{"defaults":{"max_turns":240,"timeout":999999},"name":"caps3","nodes":[{"goal":"g","id":"a","type":"agent"}]}

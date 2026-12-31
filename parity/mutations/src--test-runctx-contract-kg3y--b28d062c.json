@@ -1,0 +1,1 @@
+{"name":"vmissing","nodes":[{"goal":"run {run.SUITE} {run.JOB}","id":"a","shape":"recon","type":"agent"}]}

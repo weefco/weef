@@ -1,0 +1,41 @@
+{
+  "name": "weef-repository",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "weef: the core package, its host and its adapters, and what checks them",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/host",
+    "adapters/claude",
+    "adapters/codex",
+    "adapters/pi",
+    "adapters/pi-durable",
+    "adapters/hermes"
+  ],
+  "scripts": {
+    "check": "tsc -p packages/core/tsconfig.alone.json && tsc && tsc -p proof/tsconfig.json",
+    "lint": "biome ci --diagnostic-level=error .",
+    "pack:all": "bun scripts/pack-all.ts",
+    "parity": "bun parity/validate-diff.ts --mutations parity/mutations",
+    "test": "bun test --parallel --timeout 300000 ./packages ./adapters",
+    "proof": "bun proof/run.ts",
+    "proof:unit": "bun test --parallel --timeout 300000 proof/predicates.test.ts",
+    "tear": "tear test packages/*/test/*.tear.ts --runs 1000",
+    "tear:system": "sh -c 'for f in host/test/host host/test/host-wide; do tear test packages/$f.system.ts --runs 40 --time 35s --jobs 4 \"$@\" || exit 1; done' tear:system",
+    "snapshot": "bun parity/snapshot/index.mjs",
+    "weef": "./packages/host/src/cli.ts"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "0.3.1",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.19.2",
+    "lefthook": "2.3.3",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "bun@1.5.0"
+}

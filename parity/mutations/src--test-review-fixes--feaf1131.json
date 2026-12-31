@@ -1,0 +1,1 @@
+{"name":"r7","nodes":[{"goal":"LIST: x","id":"a","type":"agent"},{"after":["a"],"id":"g","question":"q","type":"gate"}]}

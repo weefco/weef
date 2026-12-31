@@ -1,0 +1,30 @@
+{
+ "name": "fanout-items-from-noquorum",
+ "nodes": [
+  {
+   "goal": "up",
+   "id": "up",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "up"
+   ],
+   "fanout": {
+    "goal": "process {item}",
+    "items_from": "up.list"
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

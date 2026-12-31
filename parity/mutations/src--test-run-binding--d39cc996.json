@@ -1,0 +1,1 @@
+{"name":"brace-fan","nodes":[{"fanout":{"goal":"do {run.tok} on {item}","items":[{"item":"one"}]},"id":"f","type":"agent"}]}

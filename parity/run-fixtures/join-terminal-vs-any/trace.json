@@ -1,0 +1,47 @@
+{
+ "events_order": [
+  "node.finished x1",
+  "node.done ja",
+  "node.failed x2",
+  "node.failed jt",
+  "run.blocked"
+ ],
+ "nodes": {
+  "ja": {
+   "output": {
+    "a": "x1"
+   },
+   "status": "done",
+   "type": "join"
+  },
+  "jt": {
+   "error": "join parent failed: x2",
+   "error_class": "precondition",
+   "status": "failed",
+   "type": "join"
+  },
+  "x1": {
+   "output": {
+    "n": "x1"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "x2": {
+   "error": "child exited rc=3: x2 died",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "ja",
+  "output": {
+   "a": "x1"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by failed x2,jt",
+ "skipped": [],
+ "verdict": "failed"
+}

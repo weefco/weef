@@ -1,0 +1,41 @@
+{
+ "events_order": [
+  "node.finished survey",
+  "node.failed report",
+  "run.blocked"
+ ],
+ "nodes": {
+  "report": {
+   "error": "blocked_by_partial_ancestor: survey",
+   "error_class": "precondition",
+   "output": {
+    "missing": [
+     "survey"
+    ]
+   },
+   "status": "failed",
+   "type": "agent"
+  },
+  "survey": {
+   "error": "child exited rc=1 (answer harvested from stdout)",
+   "error_class": "unknown",
+   "output": {
+    "verdict": "sound"
+   },
+   "status": "partial",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "report",
+  "output": {
+   "missing": [
+    "survey"
+   ]
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed report",
+ "skipped": [],
+ "verdict": "failed"
+}

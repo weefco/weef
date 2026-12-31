@@ -1,0 +1,1 @@
+{"name":"v-good","nodes":[{"goal":"LIST: go","id":"a","type":"agent"},{"after":["a"],"id":"g","options":["y","n"],"question":"ok?","type":"gate"}]}

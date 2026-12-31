@@ -1,0 +1,1 @@
+{"name":"stale-prov-probe","nodes":[{"goal":"Read the target; findings to your workdir.","id":"a","type":"agent"}],"provenance":{"owner":"seat-agent","saved_at":"2026-10-05T00:00:00+00:00","source":"est-2ek.1.245","source_digest":"0123456789abcdef0123456789abcdef"}}

@@ -1,0 +1,1 @@
+{"nodes":[{"by":{"v":{"a":{"goal":null}}},"goal":"g {run.v}","id":"a","type":"agent"},{"by":{"v":{"a":{"after":"not-a-list","type":"gate"}}},"goal":"h {run.v}","id":"b","type":"agent"}],"params":{"v":{"domain":["a","b"],"kind":"tune"}}}

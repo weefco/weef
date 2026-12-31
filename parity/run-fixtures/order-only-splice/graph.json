@@ -1,0 +1,39 @@
+{
+ "name": "order-only-splice",
+ "nodes": [
+  {
+   "goal": "seed",
+   "id": "seed",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "seed"
+   ],
+   "goal": "dead",
+   "id": "dead",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "seed",
+    "dead"
+   ],
+   "goal": "past",
+   "id": "past",
+   "order_only": [
+    "dead"
+   ],
+   "type": "agent"
+  },
+  {
+   "after": [
+    "dead"
+   ],
+   "goal": "data",
+   "id": "data",
+   "type": "agent"
+  }
+ ],
+ "result": "past"
+}

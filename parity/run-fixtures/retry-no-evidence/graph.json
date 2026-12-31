@@ -1,0 +1,11 @@
+{
+ "name": "retry-no-evidence",
+ "nodes": [
+  {
+   "goal": "die with no api-call evidence",
+   "id": "once",
+   "type": "agent"
+  }
+ ],
+ "result": "once"
+}

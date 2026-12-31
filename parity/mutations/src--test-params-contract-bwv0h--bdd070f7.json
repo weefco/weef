@@ -1,0 +1,1 @@
+{"name":"knob-probe","nodes":[{"goal":"mode {run.mode}.","id":"a","type":"agent"}],"params":{"mode":{"default":"b","domain":["a","b"],"kind":"tune"}}}

@@ -1,0 +1,4 @@
+{"type":"session","id":"rec-answer"}
+{"type":"turn","role":"assistant","parts":[{"kind":"text","text":"The answer is 42."}],"answered":true,"provider":"openai-compatible","modelId":"test"}
+{"type":"total","input":100,"all":110}
+{"type":"end","end":"complete"}

@@ -1,0 +1,49 @@
+{
+ "events_order": [
+  "node.finished ok",
+  "node.failed boom",
+  "node.finished sum",
+  "run.blocked",
+  "on_exit.finished cleanup"
+ ],
+ "nodes": {
+  "boom": {
+   "error": "child exited rc=4: boom",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  },
+  "cleanup": {
+   "on_exit": true,
+   "output": {
+    "n": "cleanup"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "ok": {
+   "output": {
+    "n": "ok"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "sum": {
+   "output": {
+    "n": "sum"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "sum",
+  "output": {
+   "n": "sum"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by failed boom",
+ "skipped": [],
+ "verdict": "failed"
+}

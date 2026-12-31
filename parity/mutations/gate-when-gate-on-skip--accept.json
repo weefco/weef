@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"},{"after":["a"],"id":"g","on_skip":"prune","type":"gate","when":"out.a.x == \"y\""}]}

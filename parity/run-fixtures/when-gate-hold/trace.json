@@ -1,0 +1,91 @@
+{
+ "events_order": [
+  "node.finished judge",
+  "gate.held go",
+  "gate.auto_released go",
+  "gate.released go",
+  "gate.skipped nope",
+  "node.skipped nope_it",
+  "gate.skipped hold",
+  "node.finished ship_it",
+  "node.finished hold_it",
+  "node.done tail",
+  "run.done"
+ ],
+ "nodes": {
+  "go": {
+   "output": {
+    "_machine": "auto_release",
+    "answer": "yes"
+   },
+   "status": "done",
+   "type": "gate"
+  },
+  "hold": {
+   "output": {
+    "gate": "skipped",
+    "when": "out.judge.verdict != 'ship'"
+   },
+   "status": "done",
+   "type": "gate"
+  },
+  "hold_it": {
+   "output": {
+    "n": "hold_it"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "judge": {
+   "output": {
+    "verdict": "ship"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "nope": {
+   "output": {
+    "gate": "skipped",
+    "when": "out.judge.verdict != 'ship'"
+   },
+   "status": "skipped",
+   "type": "gate"
+  },
+  "nope_it": {
+   "output": {
+    "skipped": "all deps pruned"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "ship_it": {
+   "output": {
+    "n": "ship_it"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "tail": {
+   "output": {
+    "hold": "hold_it",
+    "ship": "ship_it"
+   },
+   "status": "done",
+   "type": "join"
+  }
+ },
+ "result": {
+  "node": "tail",
+  "output": {
+   "hold": "hold_it",
+   "ship": "ship_it"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by skip_unvalidated: nope -> tail (no alternate_validation, no skip_ok)",
+ "skipped": [
+  "nope",
+  "nope_it"
+ ],
+ "verdict": "failed"
+}

@@ -1,0 +1,1 @@
+{"name":"gate158","nodes":[{"id":"ask","options":["yes","no"],"question":"ship?","type":"gate"}],"result":"ask"}

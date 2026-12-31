@@ -1,0 +1,23 @@
+{
+ "events_order": [
+  "node.failed n",
+  "run.blocked"
+ ],
+ "nodes": {
+  "n": {
+   "error": "Your previous answer had no parseable json block (no json fence found)",
+   "error_class": "schema",
+   "output": null,
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "n",
+  "output": null,
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed n",
+ "skipped": [],
+ "verdict": "failed"
+}

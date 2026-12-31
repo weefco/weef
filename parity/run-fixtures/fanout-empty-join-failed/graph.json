@@ -1,0 +1,37 @@
+{
+ "name": "fanout-empty-join-failed",
+ "nodes": [
+  {
+   "id": "g",
+   "options": [
+    "ok"
+   ],
+   "question": "go?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "g"
+   ],
+   "fanout": {
+    "goal": "do {item}",
+    "items_from": "g.items"
+   },
+   "goal": "fan",
+   "id": "f",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "f"
+   ],
+   "id": "j",
+   "keys": {
+    "f_n": "f.n"
+   },
+   "type": "join",
+   "wait": "terminal"
+  }
+ ],
+ "result": "j"
+}

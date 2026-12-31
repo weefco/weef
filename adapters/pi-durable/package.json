@@ -1,0 +1,32 @@
+{
+  "name": "@weefco/weef-pi-durable",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "weef on Pi Durable: the adapter that runs an agent there, and the program the host runs for one prompt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weefco/weef.git",
+    "directory": "adapters/pi-durable"
+  },
+  "homepage": "https://github.com/weefco/weef#readme",
+  "bugs": "https://github.com/weefco/weef/issues",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "1.12.0",
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-durable": "1.12.0"
+  },
+  "peerDependencies": {
+    "weef": "0.0.0"
+  }
+}

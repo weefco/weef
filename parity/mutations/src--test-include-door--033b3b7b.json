@@ -1,0 +1,1 @@
+{"include":[{"as":"my-rev","seeds":{"VERDICT":"go"},"use":"revlib"}],"name":"d12","nodes":[{"id":"a","output":"1","type":"echo"}]}

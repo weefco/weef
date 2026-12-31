@@ -1,0 +1,8 @@
+{
+ "agents": {
+  "b": {
+   "reply": "```json\n{\"n\": \"broken\",}\n```\n\nretried inline: {\"n\": \"trailing\"}\n"
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,1 @@
+{"name":"why","nodes":[{"goal":"recon","id":"a","type":"agent"},{"after":["a"],"goal":"build","id":"b","type":"agent"},{"after":["b"],"goal":"review","id":"c","type":"agent"}]}

@@ -1,0 +1,14 @@
+{
+ "agents": {
+  "x1": {
+   "answer": {
+    "n": "x1"
+   }
+  },
+  "x2": {
+   "exit": 3,
+   "stderr": "x2 died"
+  }
+ },
+ "node_timeout": 20
+}

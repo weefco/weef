@@ -1,0 +1,44 @@
+{
+  "grammar": "wf/1",
+  "name": "gate-hold-no-default",
+  "description": "One real agent, then a human gate with a hold_timeout and no default_option. The reference logs gate.expired once and keeps holding; the proof is that a driver that comes back once the hold has expired finds the run still parked, with the gate neither answered nor failed.",
+  "defaults": {
+    "timeout": 90,
+    "max_turns": 8
+  },
+  "nodes": [
+    {
+      "id": "seed",
+      "type": "agent",
+      "goal": "Write park.txt holding exactly PARK-HOLD. Then answer with note: park-hold.",
+      "schema": {
+        "type": "object",
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "enum": [
+              "park-hold"
+            ],
+            "description": "the fixed claim"
+          }
+        }
+      },
+      "max_turns": 6
+    },
+    {
+      "id": "park",
+      "type": "gate",
+      "after": ["seed"],
+      "question": "Approve the parked run?",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "hold_timeout": 1
+    }
+  ],
+  "result": "seed"
+}

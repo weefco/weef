@@ -1,0 +1,1 @@
+{"model_policy":{"forbidden_models":["m-x"]},"name":"d15child","nodes":[{"id":"s","output":"ok","type":"echo"}]}

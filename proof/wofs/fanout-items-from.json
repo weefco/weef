@@ -1,0 +1,100 @@
+{
+  "concurrency": 2,
+  "description": "a fan-out whose items come from a real upstream answer",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "fanout-items-from",
+  "nodes": [
+    {
+      "goal": "Answer with the three words alpha, beta and gamma as the items field, each one an object with a word key.",
+      "id": "seed",
+      "max_turns": 4,
+      "schema": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "word": {
+                  "enum": [
+                    "alpha",
+                    "beta",
+                    "gamma"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "word"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "seed"
+      ],
+      "fanout": {
+        "goal": "Write one file, then report its digest. The file's NAME is `{word}.txt`: the word is `{word}`. The file's CONTENT is exactly the text `item-{index}` \u2014 the literal letters `item-` followed by the number {index}, and nothing else. Name and content are different strings: the name carries `{word}`, the content carries `item-{index}`, so never put `{word}` in the file. Then run `shasum -a 256 {word}.txt` with your bash tool and read the digest off its output. Answer with a FLAT json object of exactly two keys: `word` holding the word `{word}`, and `sha256` holding that 64-character hex digest. Do not nest those two keys inside another object.",
+        "items_from": "seed.items",
+        "quorum": 3,
+        "quorum_drain_s": 30,
+        "schema": {
+          "properties": {
+            "sha256": {
+              "description": "the sha256 hex digest of the file's bytes",
+              "minLength": 64,
+              "type": "string"
+            },
+            "word": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "word",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "id": "fan",
+      "type": "agent"
+    },
+    {
+      "after": [
+        "fan"
+      ],
+      "goal": "Your ## Inputs section carries the items the fan committed. Count them and answer with that number in `count`, as an integer. Do not use any tool: the answer is already in your instructions.",
+      "id": "sum",
+      "inputs": [
+        "fan.items"
+      ],
+      "max_turns": 4,
+      "schema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    }
+  ],
+  "result": "sum"
+}

@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"by":{"d":{"x":{"goal":"z"}}},"id":"e","output":"x","type":"echo"}],"params":{"d":{"domain":["x","y"],"kind":"tune"}}}

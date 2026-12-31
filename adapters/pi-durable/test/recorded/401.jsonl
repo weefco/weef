@@ -1,0 +1,4 @@
+{"type":"session","id":"rec-401"}
+{"type":"turn","role":"assistant","parts":[],"answered":false,"provider":"openai-compatible","modelId":"test"}
+{"type":"total","input":0,"all":0}
+{"type":"end","end":{"kind":"model-error","detail":"not logged in: set TEST_KEY to a key the provider accepts (401: {\"message\":\"Incorrect API key provided: [redacted]\"})","cause":"login"}}

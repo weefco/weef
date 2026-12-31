@@ -1,0 +1,22 @@
+{
+ "name": "answer-prose-fallback-schema",
+ "nodes": [
+  {
+   "goal": "N",
+   "id": "n",
+   "schema": {
+    "properties": {
+     "notes": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "notes"
+    ],
+    "type": "object"
+   },
+   "type": "agent"
+  }
+ ],
+ "result": "n"
+}

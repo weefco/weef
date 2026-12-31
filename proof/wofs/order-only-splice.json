@@ -1,0 +1,123 @@
+{
+ "concurrency": 2,
+ "description": "an order_only edge splices a dead predecessor out of one lane's data, and keeps a finished one's data out of it",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "order-only-splice",
+ "nodes": [
+  {
+   "goal": "Use your write tool to create seed.txt inside your working directory holding exactly the text SEED-MARK and nothing else. Then answer with the mark.",
+   "id": "seed",
+   "max_turns": 4,
+   "schema": {
+    "properties": {
+     "mark": {
+      "enum": [
+       "SEED-MARK"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "mark"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "seed"
+   ],
+   "goal": "Do this in two steps, each a bash command of its own. First run `date +%s` and read the number it prints. Then run `sleep 5 && echo N`, with that number plus one in place of N. Only after the second command has finished, answer with the word ok.",
+   "id": "dead",
+   "max_turns": 1,
+   "retry": {
+    "bounded": 0
+   },
+   "schema": {
+    "properties": {
+     "ok": {
+      "enum": [
+       "ok"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "ok"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  },
+  {
+   "id": "quiet",
+   "output": {
+    "quiet": "unsaid"
+   },
+   "type": "echo"
+  },
+  {
+   "after": [
+    "seed",
+    "dead",
+    "quiet"
+   ],
+   "goal": "Your Inputs carry the records you may read. Answer with the labels of those input blocks, and whether any of them mentions the node named dead.",
+   "id": "past",
+   "max_turns": 4,
+   "order_only": [
+    "dead",
+    "quiet"
+   ],
+   "schema": {
+    "properties": {
+     "labels": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "saw_dead": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "labels",
+     "saw_dead"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "dead"
+   ],
+   "goal": "Answer with the word data.",
+   "id": "data",
+   "max_turns": 3,
+   "schema": {
+    "properties": {
+     "data": {
+      "enum": [
+       "data"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  }
+ ],
+ "result": "past"
+}

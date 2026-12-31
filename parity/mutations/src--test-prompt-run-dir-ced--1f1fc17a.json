@@ -1,0 +1,1 @@
+{"name":"rdir","nodes":[{"goal":"answer OK","id":"solo","type":"agent"},{"fanout":{"items":["one","two"]},"goal":"item {item} answers","id":"fan","type":"agent"}]}

@@ -1,0 +1,1 @@
+{"nodes":[{"goal":"JSON:{\"result\":\"planned\"}","id":"plan","type":"agent"},{"after":["plan"],"id":"go","options":["yes","no"],"question":"Release?","type":"gate"},{"after":["go"],"goal":"implement","id":"impl","type":"agent"},{"after":["impl"],"goal":"verify the release decision","id":"verify","type":"agent"}]}

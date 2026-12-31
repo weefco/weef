@@ -1,0 +1,33 @@
+{
+ "name": "gate-hold-timeout",
+ "nodes": [
+  {
+   "goal": "a",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "default_option": "no",
+   "hold_timeout": 2,
+   "id": "g",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "proceed?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "g"
+   ],
+   "goal": "b",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

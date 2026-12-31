@@ -1,0 +1,1 @@
+{"name":"gatelib","nodes":[{"id":"g","options":["yes {run.OPTION}","no"],"type":"gate","wait":{"until_argv":["true","{run.OPTION}"]}}]}

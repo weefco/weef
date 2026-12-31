@@ -1,0 +1,137 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request ends the older run. On main each run is a group of its own: in a shared
+# one GitHub drops the run that waits when a third push comes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+# The tests start `weef` thousands of times. Bun keeps the bytecode of each module in this folder, so
+# every start after the first skips the compiling. A run begins with none, and an entry that is damaged
+# or of other source is compiled again.
+env:
+  NODE_COMPILE_CACHE: /tmp/weef-bytecode
+
+# Each job stands alone so a pull request waits for the longest one only; `ci` joins them into the
+# single check that the protection of main asks for. No job holds a secret.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run check
+      - run: bun run lint
+      - run: bun run proof:unit
+      - run: bun run snapshot
+      - run: bun run parity
+      # gitleaks's own rules over the commits this pull request adds. The base is taken from the
+      # event: a fork's checkout has no origin/<base>. The rules are given here, because gitleaks
+      # would otherwise take a config that the pull request brings along.
+      - name: gitleaks on the commits this pull request adds
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GITLEAKS_CONFIG_TOML: |
+            [extend]
+            useDefault = true
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gl.tgz" | sha256sum -c -
+          tar -xzf /tmp/gl.tgz -C /tmp gitleaks
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then range=HEAD; else range="$BASE..HEAD"; fi
+          /tmp/gitleaks git --redact --log-opts="$range" .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/2, 2/2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run test -- --parallel=4 --shard=${{ matrix.shard }}
+
+  tear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run tear
+
+  system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # tear:system needs user namespaces, which Ubuntu's AppArmor policy blocks by default.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: bun run tear:system
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # The process table and the file system there are other than on Linux.
+      - run: bun test --parallel --timeout 300000 ./packages/host ./adapters
+
+  ci:
+    if: ${{ always() }}
+    needs: [check, test, tear, system, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: every job this one needs succeeded
+        env:
+          CHECK: ${{ needs.check.result }}
+          TEST: ${{ needs.test.result }}
+          TEAR: ${{ needs.tear.result }}
+          SYSTEM: ${{ needs.system.result }}
+          MAC: ${{ needs.mac.result }}
+        run: |
+          for result in "$CHECK" "$TEST" "$TEAR" "$SYSTEM" "$MAC"; do
+            if [ "$result" != success ]; then
+              echo "a needed job ended as: $result"
+              exit 1
+            fi
+          done

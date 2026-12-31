@@ -1,0 +1,25 @@
+{
+ "name": "publisher-ungated",
+ "nodes": [
+  {
+   "goal": "write the note",
+   "id": "note",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "note"
+   ],
+   "effects": [
+    {
+     "file": "notes/pub.md"
+    }
+   ],
+   "goal": "publish",
+   "id": "pub",
+   "publishes": true,
+   "type": "agent"
+  }
+ ],
+ "result": "pub"
+}

@@ -1,0 +1,60 @@
+{
+  "concurrency": 2,
+  "description": "a turn cap and a wall clock, each ending its node typed",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "caps-and-timeouts",
+  "nodes": [
+    {
+      "goal": "Do this in two steps, each a bash command of its own. First run `date +%s` and read the number it prints. Then run `sleep 5 && echo N`, with that number plus one in place of N. Only after the second command has finished, answer {\"ok\":\"ok\",\"next\":\"<the number the second command printed>\"}.",
+      "id": "turns",
+      "max_turns": 1,
+      "retry": {
+        "bounded": 0
+      },
+      "schema": {
+        "properties": {
+          "next": {
+            "description": "the number the second command printed",
+            "type": "string"
+          },
+          "ok": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "next",
+          "ok"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "goal": "This node has one action: run this bash command with your bash tool, exactly as written - `sleep 30 && printf 'LATE' > late.txt`. The one command does the waiting and the writing, so do not write late.txt any other way. If an earlier try of it was cut off, run the same command again, unchanged. Only once it has finished, answer with the word ok.",
+      "id": "clock",
+      "max_turns": 4,
+      "schema": {
+        "properties": {
+          "ok": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "timeout": 12,
+      "type": "agent"
+    }
+  ],
+  "result": "turns"
+}

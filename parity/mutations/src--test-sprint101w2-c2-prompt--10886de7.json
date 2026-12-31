@@ -1,0 +1,1 @@
+{"name":"two","nodes":[{"goal":"P1","id":"a1","type":"agent"},{"goal":"P2","id":"a2","type":"agent"},{"after":["a1","a2"],"goal":"MERGE","id":"b","type":"agent"}]}

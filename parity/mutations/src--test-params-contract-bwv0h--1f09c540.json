@@ -1,0 +1,1 @@
+{"name":"t1","nodes":[{"goal":"{run.x}","id":"a"}],"params":{"x":{"default":"sneaky","kind":"pin"}}}

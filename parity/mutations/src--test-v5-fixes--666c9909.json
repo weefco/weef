@@ -1,0 +1,1 @@
+{"name":"s1b","nodes":[{"goal":"ok","id":"a","type":"agent"},{"after":["a"],"id":"g","question":"q","type":"gate","when":"out.a.result > 3"}]}

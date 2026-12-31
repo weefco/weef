@@ -1,0 +1,58 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": [
+			"packages/*/src/**/*.ts",
+			"packages/*/test/**/*.ts",
+			"packages/*/examples/**/*.ts",
+			"adapters/*/src/**/*.ts",
+			"adapters/*/test/**/*.ts",
+			"parity/**/*.ts",
+			"proof/**/*.ts",
+			"scripts/**/*.ts"
+		]
+	},
+	"formatter": { "enabled": false },
+	"assist": { "enabled": false },
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"complexity": {
+				// tsconfig's noPropertyAccessFromIndexSignature requires record["key"] on index signatures.
+				"useLiteralKeys": "off"
+			},
+			"suspicious": {
+				// The grammar validates control characters on purpose (laws.ts, when.ts).
+				"noControlCharactersInRegex": "off",
+				// forEach with an expression body that returns a value nobody reads is fine here.
+				"useIterableCallbackReturn": "off",
+				"noAssignInExpressions": "off"
+			},
+			"correctness": {
+				// `return exhaustive` on a never, and returning a void call from a void function.
+				"noVoidTypeReturn": "off"
+			}
+		}
+	},
+	"overrides": [
+		{
+			// A package's sources import what its package.json declares, and core's declares nothing.
+			"includes": ["packages/*/src/**", "adapters/*/src/**"],
+			"linter": {
+				"rules": {
+					"correctness": { "noUndeclaredDependencies": "error" },
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"paths": { "effect": "Import the submodule, as in effect/Effect: the barrel costs every process that loads it about 100 ms more." }
+							}
+						}
+					}
+				}
+			}
+		}
+	]
+}

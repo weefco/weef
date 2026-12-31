@@ -1,0 +1,85 @@
+{
+ "events_order": [
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "consolidate.batch.finished fan",
+  "node.finished fan",
+  "node.done tal",
+  "run.done"
+ ],
+ "nodes": {
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": "a",
+      "output": {
+       "item": "a"
+      },
+      "status": "done"
+     },
+     {
+      "item": "b",
+      "output": {
+       "item": "b"
+      },
+      "status": "done"
+     }
+    ],
+    "cancelled_items": null,
+    "failed_items": 0
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "tal": {
+   "output": {
+    "batches": [
+     {
+      "batch": 1,
+      "error_class": null,
+      "items": [
+       0,
+       1
+      ],
+      "status": "done"
+     }
+    ],
+    "consolidated": 2,
+    "dispatched": 2,
+    "missing": [],
+    "open_inflight": 0,
+    "pending_batch": [],
+    "verdict": "consolidated"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "tal",
+  "output": {
+   "batches": [
+    {
+     "batch": 1,
+     "error_class": null,
+     "items": [
+      0,
+      1
+     ],
+     "status": "done"
+    }
+   ],
+   "consolidated": 2,
+   "dispatched": 2,
+   "missing": [],
+   "open_inflight": 0,
+   "pending_batch": [],
+   "verdict": "consolidated"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

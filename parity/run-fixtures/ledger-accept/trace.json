@@ -1,0 +1,61 @@
+{
+ "events_order": [
+  "node.finished seed",
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "node.finished fan",
+  "node.finished tail",
+  "run.done"
+ ],
+ "nodes": {
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": "one",
+      "output": {
+       "ok": true
+      },
+      "status": "done"
+     },
+     {
+      "item": "two",
+      "output": {
+       "ok": true
+      },
+      "status": "done"
+     }
+    ],
+    "cancelled_items": null,
+    "failed_items": 0
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "seed": {
+   "output": {
+    "m": 2,
+    "n": 1
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "tail": {
+   "output": {
+    "ok": true
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "tail",
+  "output": {
+   "ok": true
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

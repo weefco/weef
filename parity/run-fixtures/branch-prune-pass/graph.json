@@ -1,0 +1,114 @@
+{
+ "name": "branch-prune-pass",
+ "nodes": [
+  {
+   "goal": "judge",
+   "id": "judge",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "id": "go",
+   "on_skip": "prune",
+   "type": "gate",
+   "wait": {
+    "wait_s": 1
+   },
+   "when": "out.judge.verdict == 'ship'"
+  },
+  {
+   "after": [
+    "go"
+   ],
+   "goal": "ship",
+   "id": "ship_it",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "id": "hold",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "escalate?",
+   "type": "gate",
+   "when": "out.judge.verdict != 'ship'"
+  },
+  {
+   "after": [
+    "hold"
+   ],
+   "goal": "escalate",
+   "id": "escalate",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "escalate"
+   ],
+   "goal": "deep",
+   "id": "deep",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "id": "passg",
+   "on_skip": "pass",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "pass?",
+   "type": "gate",
+   "when": "out.judge.verdict == 'nope'"
+  },
+  {
+   "after": [
+    "passg"
+   ],
+   "goal": "pass_arm",
+   "id": "pass_arm",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "goal": "ag_prune",
+   "id": "ag_prune",
+   "on_skip": "prune",
+   "type": "agent",
+   "when": "out.judge.verdict == 'nope'"
+  },
+  {
+   "after": [
+    "judge"
+   ],
+   "goal": "ag_pass",
+   "id": "ag_pass",
+   "on_skip": "pass",
+   "type": "agent",
+   "when": "out.judge.verdict == 'hold'"
+  },
+  {
+   "after": [
+    "ship_it",
+    "deep"
+   ],
+   "id": "join",
+   "keys": {
+    "esc": "deep.n",
+    "ship": "ship_it.n"
+   },
+   "type": "join"
+  }
+ ],
+ "result": "join"
+}

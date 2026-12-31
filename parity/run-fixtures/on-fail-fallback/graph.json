@@ -1,0 +1,28 @@
+{
+ "name": "on-fail-fallback",
+ "nodes": [
+  {
+   "goal": "bad",
+   "id": "bad",
+   "on_fail": "fb",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "bad"
+   ],
+   "goal": "fb",
+   "id": "fb",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fb"
+   ],
+   "goal": "next",
+   "id": "next",
+   "type": "agent"
+  }
+ ],
+ "result": "next"
+}

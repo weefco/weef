@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"s1","schema":{"type":"string"},"type":"agent"},{"goal":"g","id":"s2","schema":{"items":{"type":"string"},"type":"array"},"type":"agent"}]}

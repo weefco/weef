@@ -1,0 +1,25 @@
+{
+ "events_order": [
+  "node.finished b",
+  "run.done"
+ ],
+ "nodes": {
+  "b": {
+   "output": {
+    "n": "second"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "b",
+  "output": {
+   "n": "second"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

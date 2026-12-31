@@ -1,0 +1,1 @@
+{"name":"t1g","nodes":[{"goal":"{run.x}","id":"a","where":{"in":["v"],"param":"x"}}],"params":{"x":{"kind":"pin"}}}

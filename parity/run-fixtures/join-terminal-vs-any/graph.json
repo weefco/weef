@@ -1,0 +1,45 @@
+{
+ "name": "join-terminal-vs-any",
+ "nodes": [
+  {
+   "goal": "x1",
+   "id": "x1",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "x1"
+   ],
+   "goal": "x2",
+   "id": "x2",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "x1",
+    "x2"
+   ],
+   "id": "jt",
+   "keys": {
+    "a": "x1.n",
+    "b": "x2.n"
+   },
+   "type": "join",
+   "wait": "terminal"
+  },
+  {
+   "after": [
+    "x1",
+    "x2"
+   ],
+   "id": "ja",
+   "keys": {
+    "a": "x1.n",
+    "b": "x2.n"
+   },
+   "type": "join",
+   "wait": "any"
+  }
+ ],
+ "result": "ja"
+}

@@ -1,0 +1,75 @@
+{
+ "name": "ceiling-api-calls",
+ "grammar": "wf/1",
+ "description": "max_api_calls=1 on a two-call goal commits typed ceiling_exceeded with no answer and one attempt; a roomy sibling and one that can just meet its ceiling prove EXCEEDS is the only trigger",
+ "concurrency": 4,
+ "item_concurrency": 2,
+ "nodes": [
+  {
+   "id": "turns",
+   "type": "agent",
+   "goal": "Use your write tool to create ceiling.txt in your working directory holding exactly 'CAPPED' and nothing else. Then answer {\"note\":\"capped\"}.",
+   "timeout": 90,
+   "max_turns": 6,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "enum": [
+       "capped"
+      ]
+     }
+    },
+    "required": [
+     "note"
+    ]
+   },
+   "max_api_calls": 1
+  },
+  {
+   "id": "room",
+   "type": "agent",
+   "goal": "Answer with the word room.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "room": {
+      "type": "string",
+      "enum": [
+       "room"
+      ]
+     }
+    },
+    "required": [
+     "room"
+    ]
+   },
+   "max_api_calls": 20
+  },
+  {
+   "id": "just",
+   "type": "agent",
+   "goal": "Answer with the word just.",
+   "timeout": 90,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "just": {
+      "type": "string",
+      "enum": [
+       "just"
+      ]
+     }
+    },
+    "required": [
+     "just"
+    ]
+   },
+   "max_api_calls": 1
+  }
+ ],
+ "result": "turns"
+}

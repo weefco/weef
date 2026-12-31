@@ -1,0 +1,27 @@
+{
+ "events_order": [
+  "node.failed n",
+  "run.blocked"
+ ],
+ "nodes": {
+  "n": {
+   "error": "Your previous answer failed schema validation: [\"$: missing required 'notes' (the object has {'result'})\"]",
+   "error_class": "schema",
+   "output": {
+    "result": "Nothing here fits a shape, so the answer is the text itself."
+   },
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "n",
+  "output": {
+   "result": "Nothing here fits a shape, so the answer is the text itself."
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed n",
+ "skipped": [],
+ "verdict": "failed"
+}

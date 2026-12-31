@@ -1,0 +1,1 @@
+{"name":"sysexit","nodes":[{"goal":"SLEEP 30","id":"ping","type":"agent"}]}

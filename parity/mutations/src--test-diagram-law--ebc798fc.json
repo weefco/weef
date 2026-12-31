@@ -1,0 +1,1 @@
+{"description":"d","name":"gate-law","nodes":[{"goal":"do it","id":"a","type":"agent"},{"after":["a"],"id":"b","options":["y","n"],"question":"ship?","type":"gate"},{"after":["b"],"id":"c","type":"agent"}]}

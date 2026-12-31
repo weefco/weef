@@ -1,0 +1,1 @@
+{"name":"clean-probe","nodes":[{"goal":"Read the target and return findings.","id":"a","type":"agent"}]}

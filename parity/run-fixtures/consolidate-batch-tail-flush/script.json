@@ -1,0 +1,28 @@
+{
+ "agents": {
+  "fan#0": {
+   "answer": {
+    "item": "a"
+   },
+   "sleep_before": 2
+  },
+  "fan#1": {
+   "answer": {
+    "item": "b"
+   },
+   "sleep_before": 6
+  },
+  "fan#2": {
+   "answer": {
+    "item": "c"
+   },
+   "sleep_before": 1
+  },
+  "tal": {
+   "answer": {
+    "folded": true
+   }
+  }
+ },
+ "node_timeout": 20
+}

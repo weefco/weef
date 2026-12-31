@@ -1,0 +1,15 @@
+{
+ "agents": {
+  "proved": {
+   "answer": {
+    "n": "proved"
+   }
+  },
+  "pub": {
+   "answer": {
+    "n": "pub"
+   }
+  }
+ },
+ "node_timeout": 20
+}

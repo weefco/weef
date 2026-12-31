@@ -1,0 +1,33 @@
+{
+ "events_order": [
+  "node.finished writer",
+  "run.done"
+ ],
+ "nodes": {
+  "writer": {
+   "effect_receipts": [
+    {
+     "exists": true,
+     "file": "notes/a.md",
+     "ok": true,
+     "sha256": "4a6689419b00b11700c9b6246bcfa8936c8f5e1e824db3a7e57030e2d1c1a684"
+    }
+   ],
+   "output": {
+    "n": "writer"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "writer",
+  "output": {
+   "n": "writer"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

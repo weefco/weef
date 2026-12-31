@@ -1,0 +1,8 @@
+{
+ "agents": {
+  "b": {
+   "reply": "Working through it.\n\n{\"n\": \"b\", \"ok\": true}\n"
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,1 @@
+{"include":[{"as":"rev9","seeds":{"VERDICT":"x"},"use":"scratchlib"}],"name":"d1","nodes":[{"goal":"stage at /tmp/wf-inc-shared","id":"prep","type":"agent"}]}

@@ -1,0 +1,1 @@
+{"name":"verbs-probe","nodes":[{"by":{"verb":{"fix":{"goal":"FIX {run.bead}"},"triage":{"goal":"TRIAGE {run.bead}"}}},"goal":"fallback goal {run.bead}","id":"work","type":"agent"}],"params":{"bead":{"kind":"pin"},"verb":{"domain":["triage","fix"],"kind":"tune"}}}

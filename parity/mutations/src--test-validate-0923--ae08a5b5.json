@@ -1,0 +1,1 @@
+{"name":"add-impact","nodes":[{"goal":"OK","id":"a","type":"agent"},{"goal":"OK","id":"d","type":"agent"},{"after":["a"],"goal":"NEW WORK","id":"new","type":"agent"},{"after":["new"],"goal":"OK","id":"p","type":"agent"},{"after":["p"],"goal":"OK","id":"q","type":"agent"},{"goal":"OK","id":"never","type":"agent"}]}

@@ -1,0 +1,71 @@
+{
+ "name": "on-fail-abort",
+ "grammar": "wf/1",
+ "description": "a failed node with on_fail: abort flags the run: the death stands typed, the dependent never spawns, and the closer is `aborted by <node>`",
+ "concurrency": 4,
+ "item_concurrency": 2,
+ "nodes": [
+  {
+   "id": "seed",
+   "type": "echo",
+   "output": {
+    "ok": true
+   }
+  },
+  {
+   "id": "die",
+   "type": "agent",
+   "goal": "Answer {\"note\":\"died\"}.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "enum": [
+       "died"
+      ]
+     }
+    },
+    "required": [
+     "note"
+    ]
+   },
+   "after": [
+    "seed"
+   ],
+   "on_fail": "abort",
+   "requires": {
+    "seed": [
+     "absent"
+    ]
+   }
+  },
+  {
+   "id": "never",
+   "type": "agent",
+   "goal": "Answer {\"note\":\"never\"}.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "enum": [
+       "never"
+      ]
+     }
+    },
+    "required": [
+     "note"
+    ]
+   },
+   "after": [
+    "die"
+   ]
+  }
+ ],
+ "result": "never"
+}

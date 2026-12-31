@@ -1,0 +1,1 @@
+{"name":"run-dry-probe","nodes":[{"goal":"r","id":"recon","model":"manager","type":"agent"},{"after":["recon"],"goal":"c","id":"check","model":"manager","type":"agent"},{"after":["check"],"goal":"i","id":"impl","model":"worker","type":"agent"}]}

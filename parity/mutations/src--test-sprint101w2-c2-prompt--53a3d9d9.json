@@ -1,0 +1,1 @@
+{"name":"auto","nodes":[{"goal":"LIST:","id":"gen","type":"agent"},{"after":["gen"],"goal":"AUTOUSE","id":"use","type":"agent"}]}

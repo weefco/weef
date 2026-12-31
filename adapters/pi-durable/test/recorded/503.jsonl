@@ -1,0 +1,4 @@
+{"type":"session","id":"rec-503"}
+{"type":"turn","role":"assistant","parts":[],"answered":false,"provider":"openai-compatible","modelId":"test"}
+{"type":"total","input":0,"all":0}
+{"type":"end","end":{"kind":"model-error","detail":"503: {\"message\":\"service unavailable for key [redacted] and Bearer [redacted]\"}","cause":503}}

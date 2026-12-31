@@ -1,0 +1,1 @@
+{"name":"door-test","nodes":[{"goal":"LIST: go","id":"plan","type":"agent"},{"after":["plan"],"fanout":{"goal":"handle {item}","items_from":"plan.result"},"id":"fan","type":"agent"},{"after":["fan"],"id":"g1","options":["yes","no"],"question":"ship?","type":"gate"},{"after":["g1"],"goal":"combine","id":"synth","type":"agent"}]}

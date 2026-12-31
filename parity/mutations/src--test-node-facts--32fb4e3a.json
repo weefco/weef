@@ -1,0 +1,1 @@
+{"name":"node-facts","nodes":[{"goal":"do it","id":"solo","type":"agent"},{"after":["solo"],"goal":"die after json","id":"part","type":"agent"},{"after":["solo"],"goal":"still going","id":"run","type":"agent"},{"after":["part"],"goal":"not spawned","id":"wait","type":"agent"}]}

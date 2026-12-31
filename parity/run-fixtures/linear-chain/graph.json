@@ -1,0 +1,27 @@
+{
+ "name": "linear-chain",
+ "nodes": [
+  {
+   "goal": "A",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "goal": "B",
+   "id": "b",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "b"
+   ],
+   "goal": "C",
+   "id": "c",
+   "type": "agent"
+  }
+ ],
+ "result": "c"
+}

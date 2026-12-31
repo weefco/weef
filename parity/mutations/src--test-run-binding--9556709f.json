@@ -1,0 +1,1 @@
+{"name":"brace-node-iframe","nodes":[{"goal":"make items","id":"gen","type":"agent"},{"after":["gen"],"fanout":{"items_from":"gen.items"},"goal":"mission {run.tok}","id":"f","type":"agent"}]}

@@ -1,0 +1,19 @@
+{
+ "agents": {
+  "bad": {
+   "exit": 3,
+   "stderr": "boom"
+  },
+  "fb": {
+   "answer": {
+    "n": "fb"
+   }
+  },
+  "next": {
+   "answer": {
+    "n": "next"
+   }
+  }
+ },
+ "node_timeout": 20
+}

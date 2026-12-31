@@ -1,0 +1,17 @@
+{
+ "name": "effect-external-blocks",
+ "nodes": [
+  {
+   "effects": [
+    {
+     "expected-readback": "closed",
+     "target": "bead:123"
+    }
+   ],
+   "goal": "close the bead",
+   "id": "act",
+   "type": "agent"
+  }
+ ],
+ "result": "act"
+}

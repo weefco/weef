@@ -1,0 +1,29 @@
+{
+ "name": "wait-gate-timer",
+ "nodes": [
+  {
+   "goal": "a",
+   "id": "a",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "id": "w",
+   "type": "gate",
+   "wait": {
+    "wait_s": 1
+   }
+  },
+  {
+   "after": [
+    "w"
+   ],
+   "goal": "b",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

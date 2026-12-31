@@ -1,0 +1,17 @@
+{
+ "agents": {
+  "*": {
+   "answer": {
+    "n": "x"
+   }
+  }
+ },
+ "backoff": [
+  0,
+  0
+ ],
+ "gates": {
+  "g": "ok"
+ },
+ "node_timeout": 30
+}

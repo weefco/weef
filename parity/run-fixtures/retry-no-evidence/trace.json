@@ -1,0 +1,22 @@
+{
+ "events_order": [
+  "node.failed once",
+  "run.blocked"
+ ],
+ "nodes": {
+  "once": {
+   "error": "child exited rc=69: transport died before the first call",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "once",
+  "output": null,
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed once",
+ "skipped": [],
+ "verdict": "failed"
+}

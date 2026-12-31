@@ -1,0 +1,88 @@
+{
+ "events_order": [
+  "node.finished up",
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "item.finished fan#2",
+  "node.finished fan",
+  "node.finished after",
+  "run.done"
+ ],
+ "nodes": {
+  "after": {
+   "output": {
+    "n": "after"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": {
+       "word": "alpha"
+      },
+      "output": {
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+       "word": "alpha"
+      },
+      "status": "done"
+     },
+     {
+      "error": "Your previous answer failed schema validation: [\"$: missing required 'sha256' (the object has {'word'})\"]",
+      "error_class": "schema",
+      "item": {
+       "word": "beta"
+      },
+      "output": {
+       "word": "beta"
+      },
+      "status": "failed"
+     },
+     {
+      "item": {
+       "word": "gamma"
+      },
+      "output": {
+       "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+       "word": "gamma"
+      },
+      "status": "done"
+     }
+    ],
+    "cancelled_items": null,
+    "failed_items": 1
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "up": {
+   "output": {
+    "list": [
+     {
+      "word": "alpha"
+     },
+     {
+      "word": "beta"
+     },
+     {
+      "word": "gamma"
+     }
+    ]
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "after",
+  "output": {
+   "n": "after"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

@@ -1,0 +1,11 @@
+{
+ "name": "answer-broken-fence-object",
+ "nodes": [
+  {
+   "goal": "B",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

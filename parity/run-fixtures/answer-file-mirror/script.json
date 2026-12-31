@@ -1,0 +1,21 @@
+{
+ "agents": {
+  "fresh": {
+   "answer_json": "{\"ok\": true}",
+   "exit": 3,
+   "stderr": "boom"
+  },
+  "stale": {
+   "answer_json": "{\"ok\": true}",
+   "answer_json_mtime": 100,
+   "exit": 3,
+   "stderr": "boom"
+  },
+  "wrongshape": {
+   "answer_json": "{\"ok\": \"not-a-bool\"}",
+   "exit": 3,
+   "stderr": "boom"
+  }
+ },
+ "node_timeout": 20
+}

@@ -1,0 +1,1 @@
+{"name":"r18-gate","nodes":[{"goal":"S1N1 step","id":"n1","type":"agent"},{"after":["n1"],"id":"g1","options":["approve","reject"],"question":"go?","type":"gate"},{"after":["g1"],"goal":"S1N2 step","id":"n2","type":"agent"}]}

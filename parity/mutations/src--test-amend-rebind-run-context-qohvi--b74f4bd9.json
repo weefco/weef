@@ -1,0 +1,1 @@
+{"name":"ra-pr-probe","nodes":[{"goal":"ITEM: {run.ITEM}\n\nRun the repo-admin pr-review lane — DEEP.","id":"review","model":"worker","type":"agent"},{"after":["review"],"goal":"ITEM: {run.ITEM}\n\nUnder ## Inputs are the reads. You are the SOLE writer.","id":"reconcile","model":"worker","type":"agent"}]}

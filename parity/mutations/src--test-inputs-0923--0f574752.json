@@ -1,0 +1,1 @@
+{"name":"supp","nodes":[{"goal":"unused (seeded)","id":"par","type":"agent"},{"after":["par"],"goal":"KID","id":"kid","inputs":["par.artifact","par.candidate_prompt"],"type":"agent"}]}

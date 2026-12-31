@@ -1,0 +1,59 @@
+{
+ "concurrency": 2,
+ "description": "a rework edge the run refuses until the loop is wired",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "rework-refused",
+ "nodes": [
+  {
+   "goal": "Write the file a.txt containing exactly the text A, then answer with the word ok.",
+   "id": "a",
+   "max_turns": 4,
+   "schema": {
+    "properties": {
+     "ok": {
+      "enum": [
+       "ok"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "ok"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "a"
+   ],
+   "goal": "Answer with the word b.",
+   "id": "b",
+   "max_turns": 3,
+   "rework": {
+    "max_iters": 1,
+    "to": "a"
+   },
+   "schema": {
+    "properties": {
+     "b": {
+      "enum": [
+       "b"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "b"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

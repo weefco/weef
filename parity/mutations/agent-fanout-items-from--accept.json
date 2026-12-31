@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"},{"after":["a"],"fanout":{"goal":"g","items_from":"a.x"},"goal":"g","id":"b","type":"agent"}]}

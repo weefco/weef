@@ -1,0 +1,20 @@
+{
+ "agents": {
+  "fan#0": {
+   "answer": {
+    "item": "a"
+   }
+  },
+  "fan#1": {
+   "answer": {
+    "item": "b"
+   }
+  },
+  "tal": {
+   "answer": {
+    "folded": true
+   }
+  }
+ },
+ "node_timeout": 20
+}

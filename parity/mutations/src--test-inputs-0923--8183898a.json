@@ -1,0 +1,1 @@
+{"name":"fo","nodes":[{"goal":"LIST:","id":"gen","type":"agent"},{"after":["gen"],"fanout":{"goal":"F {item}","items":["p","q"]},"id":"fan","inputs":["gen.result"],"type":"agent"}]}

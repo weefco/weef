@@ -1,0 +1,1 @@
+{"name":"old-door-152","nodes":[{"goal":"LIST: go","id":"a","type":"agent"},{"after":["a"],"id":"g1","options":["yes","no"],"question":"ship?","type":"gate"},{"after":["g1"],"goal":"combine","id":"b","type":"agent"}]}

@@ -1,0 +1,63 @@
+{
+ "name": "effect-receipts",
+ "grammar": "wf/1",
+ "description": "a declared local effect proven by bytes commits receipts with the author; an unproven one demotes the author to a typed effect_receipt failure",
+ "concurrency": 4,
+ "item_concurrency": 2,
+ "nodes": [
+  {
+   "id": "writer",
+   "type": "agent",
+   "goal": "Use your write tool to create note.txt in your working directory holding exactly 'RECEIPT' and nothing else. Then answer {\"note\":\"wrote\"}.",
+   "timeout": 120,
+   "max_turns": 4,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "enum": [
+       "wrote"
+      ]
+     }
+    },
+    "required": [
+     "note"
+    ]
+   },
+   "effects": [
+    {
+     "file": "work/writer/note.txt",
+     "min_bytes": 2
+    }
+   ]
+  },
+  {
+   "id": "ghost",
+   "type": "agent",
+   "goal": "Do not write, create or modify any file. Answer {\"note\":\"no-write\"}.",
+   "timeout": 90,
+   "max_turns": 3,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "string",
+      "enum": [
+       "no-write"
+      ]
+     }
+    },
+    "required": [
+     "note"
+    ]
+   },
+   "effects": [
+    {
+     "file": "work/ghost/never.txt"
+    }
+   ]
+  }
+ ],
+ "result": "writer"
+}

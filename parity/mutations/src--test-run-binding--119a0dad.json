@@ -1,0 +1,1 @@
+{"name":"prompt-binding","nodes":[{"context":"branch={run.branch}","goal":"LIST: go {run.key}","id":"one","type":"agent"}]}

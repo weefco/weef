@@ -1,0 +1,1 @@
+{"at":"2026-01-01T00:00:00Z","new":{"name":"t","nodes":[{"id":"e","output":"x","type":"echo"}]},"old":{"name":"t","nodes":[{"goal":"g","id":"a","type":"agent"}]}}

@@ -1,0 +1,30 @@
+{
+ "name": "result-and-on-exit",
+ "nodes": [
+  {
+   "goal": "ok",
+   "id": "ok",
+   "type": "agent"
+  },
+  {
+   "goal": "boom",
+   "id": "boom",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "ok"
+   ],
+   "goal": "sum",
+   "id": "sum",
+   "type": "agent"
+  },
+  {
+   "goal": "cleanup",
+   "id": "cleanup",
+   "type": "agent"
+  }
+ ],
+ "on_exit": "cleanup",
+ "result": "sum"
+}

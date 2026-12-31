@@ -1,0 +1,21 @@
+{
+ "name": "publisher-proved",
+ "nodes": [
+  {
+   "goal": "prove the suite",
+   "id": "proved",
+   "suite_proof": true,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "proved"
+   ],
+   "goal": "publish",
+   "id": "pub",
+   "publishes": true,
+   "type": "agent"
+  }
+ ],
+ "result": "pub"
+}

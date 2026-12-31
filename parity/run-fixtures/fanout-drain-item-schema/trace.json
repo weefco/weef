@@ -1,0 +1,76 @@
+{
+ "events_order": [
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "item.finished fan#2",
+  "item.finished fan#3",
+  "node.finished fan",
+  "node.finished after",
+  "run.done"
+ ],
+ "nodes": {
+  "after": {
+   "output": {
+    "n": "after"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": "p",
+      "output": {
+       "bytes": 1,
+       "word": "p"
+      },
+      "status": "done"
+     },
+     {
+      "error": "Your previous answer failed schema validation: [\"$: missing required 'bytes' (the object has {'word'})\"]",
+      "error_class": "schema",
+      "item": "q",
+      "output": {
+       "word": "q"
+      },
+      "status": "failed"
+     },
+     {
+      "item": "r",
+      "output": {
+       "bytes": 3,
+       "word": "r"
+      },
+      "status": "done"
+     },
+     {
+      "cancel_evidence": {
+       "agent_visible_output": false,
+       "log_bytes": 0,
+       "work_files": 0
+      },
+      "error": "cancelled: quorum already met — no output on disk at quorum moment",
+      "error_class": "cancelled",
+      "item": "s",
+      "status": "failed"
+     }
+    ],
+    "cancelled_items": 1,
+    "failed_items": 1
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "after",
+  "output": {
+   "n": "after"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

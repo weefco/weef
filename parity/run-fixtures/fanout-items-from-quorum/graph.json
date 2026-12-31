@@ -1,0 +1,31 @@
+{
+ "name": "fanout-items-from-quorum",
+ "nodes": [
+  {
+   "goal": "up",
+   "id": "up",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "up"
+   ],
+   "fanout": {
+    "goal": "process {item}",
+    "items_from": "up.list",
+    "quorum": 2
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

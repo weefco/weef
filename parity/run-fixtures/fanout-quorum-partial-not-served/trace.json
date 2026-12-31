@@ -1,0 +1,74 @@
+{
+ "events_order": [
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "item.finished fan#2",
+  "item.finished fan#3",
+  "node.finished fan",
+  "node.finished after",
+  "run.done"
+ ],
+ "nodes": {
+  "after": {
+   "output": {
+    "n": "after"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "error": "child exited rc=1 (answer harvested from stdout)",
+      "error_class": "unknown",
+      "item": "p",
+      "output": {
+       "item": "p"
+      },
+      "remaining": [],
+      "status": "partial"
+     },
+     {
+      "error": "child exited rc=1 (answer harvested from stdout)",
+      "error_class": "unknown",
+      "item": "q",
+      "output": {
+       "item": "q"
+      },
+      "remaining": [],
+      "status": "partial"
+     },
+     {
+      "item": "r",
+      "output": {
+       "item": "r"
+      },
+      "status": "done"
+     },
+     {
+      "item": "s",
+      "output": {
+       "item": "s"
+      },
+      "status": "done"
+     }
+    ],
+    "cancelled_items": null,
+    "failed_items": 0
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "after",
+  "output": {
+   "n": "after"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

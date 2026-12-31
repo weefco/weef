@@ -1,0 +1,43 @@
+{
+ "events_order": [
+  "node.finished p",
+  "node.finished d",
+  "node.finished dd",
+  "run.done"
+ ],
+ "nodes": {
+  "d": {
+   "output": {
+    "n": "d"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "dd": {
+   "output": {
+    "n": "dd"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "p": {
+   "error": "child exited rc=1 (answer harvested from stdout)",
+   "error_class": "unknown",
+   "output": {
+    "n": "p"
+   },
+   "status": "partial",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "dd",
+  "output": {
+   "n": "dd"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

@@ -1,0 +1,1 @@
+{"nodes":[{"id":"e","output":{"go":false},"type":"echo"},{"after":["e"],"id":"cond","on_skip":"prune","type":"gate","wait":{"wait_s":1},"when":"out.e.go"},{"after":["cond"],"fanout":{"goal":"work {item}","items":[]},"id":"empty","type":"agent"},{"id":"human","options":["yes","no"],"question":"ship?","type":"gate"}]}

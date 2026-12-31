@@ -1,0 +1,1 @@
+{"nodes":[{"goal":"JSON:{\"result\":\"planned\"}","id":"a","type":"agent"},{"after":["a"],"id":"go","options":["yes","no"],"question":"Release?","type":"gate"},{"after":["go"],"goal":"implement","id":"impl","inputs":["go.answer"],"type":"agent"}]}

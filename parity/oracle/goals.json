@@ -1,0 +1,414 @@
+{
+ "nodes": {
+  "consolidate-batch-failed": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    }
+   ]
+  },
+  "consolidate-batch-member-failed": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    },
+    {
+     "goal": "do c",
+     "index": 2,
+     "item": "c"
+    }
+   ]
+  },
+  "consolidate-batch-one": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    }
+   ]
+  },
+  "consolidate-batch-tail-flush": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    },
+    {
+     "goal": "do c",
+     "index": 2,
+     "item": "c"
+    }
+   ]
+  },
+  "consolidate-fan-failed": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    }
+   ]
+  },
+  "drain-straggler-cancelled": {
+   "fan": [
+    {
+     "goal": "do p",
+     "index": 0,
+     "item": "p"
+    },
+    {
+     "goal": "do q",
+     "index": 1,
+     "item": "q"
+    },
+    {
+     "goal": "do r",
+     "index": 2,
+     "item": "r"
+    }
+   ]
+  },
+  "drain-straggler-lands": {
+   "fan": [
+    {
+     "goal": "do p",
+     "index": 0,
+     "item": "p"
+    },
+    {
+     "goal": "do q",
+     "index": 1,
+     "item": "q"
+    },
+    {
+     "goal": "do r",
+     "index": 2,
+     "item": "r"
+    },
+    {
+     "goal": "do s",
+     "index": 3,
+     "item": "s"
+    }
+   ]
+  },
+  "drain-straggler-output": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    },
+    {
+     "goal": "do c",
+     "index": 2,
+     "item": "c"
+    }
+   ]
+  },
+  "fanout-drain-item-schema": {
+   "fan": [
+    {
+     "goal": "do p",
+     "index": 0,
+     "item": "p"
+    },
+    {
+     "goal": "do q",
+     "index": 1,
+     "item": "q"
+    },
+    {
+     "goal": "do r",
+     "index": 2,
+     "item": "r"
+    },
+    {
+     "goal": "do s",
+     "index": 3,
+     "item": "s"
+    }
+   ]
+  },
+  "fanout-effect-unproven": {
+   "e": [
+    {
+     "goal": "do item 0",
+     "index": 0,
+     "item": "item 0"
+    },
+    {
+     "goal": "do item 1",
+     "index": 1,
+     "item": "item 1"
+    }
+   ]
+  },
+  "fanout-empty-abort": {
+   "f": {
+    "fail": "fanout_empty"
+   }
+  },
+  "fanout-empty-join-failed": {
+   "f": {
+    "fail": "fanout_empty"
+   }
+  },
+  "fanout-goal-drift": {
+   "fan": [
+    {
+     "drift": "lane",
+     "goal": "MISSION\n\nbeta ship",
+     "index": 0,
+     "item": {
+      "goal": "ship gamma",
+      "lane": "beta"
+     }
+    },
+    {
+     "goal": "gamma ship",
+     "index": 1,
+     "item": {
+      "lane": "gamma"
+     }
+    },
+    {
+     "goal": "MISSION\n\ncarry delta",
+     "index": 2,
+     "item": {
+      "goal": "carry delta",
+      "lane": "delta"
+     }
+    }
+   ]
+  },
+  "fanout-item-schema": {
+   "fan": [
+    {
+     "goal": "process {\"word\": \"alpha\"}",
+     "index": 0,
+     "item": {
+      "word": "alpha"
+     }
+    },
+    {
+     "goal": "process {\"word\": \"beta\"}",
+     "index": 1,
+     "item": {
+      "word": "beta"
+     }
+    },
+    {
+     "goal": "process {\"word\": \"gamma\"}",
+     "index": 2,
+     "item": {
+      "word": "gamma"
+     }
+    }
+   ]
+  },
+  "fanout-item-schema-bytes": {
+   "fan": [
+    {
+     "goal": "do p",
+     "index": 0,
+     "item": "p"
+    },
+    {
+     "goal": "do q",
+     "index": 1,
+     "item": "q"
+    },
+    {
+     "goal": "do r",
+     "index": 2,
+     "item": "r"
+    },
+    {
+     "goal": "do s",
+     "index": 3,
+     "item": "s"
+    }
+   ]
+  },
+  "fanout-items-from-noquorum": {
+   "fan": [
+    {
+     "goal": "process i0",
+     "index": 0,
+     "item": "i0"
+    },
+    {
+     "goal": "process i1",
+     "index": 1,
+     "item": "i1"
+    },
+    {
+     "goal": "process i2",
+     "index": 2,
+     "item": "i2"
+    }
+   ]
+  },
+  "fanout-items-from-quorum": {
+   "fan": [
+    {
+     "goal": "process i0",
+     "index": 0,
+     "item": "i0"
+    },
+    {
+     "goal": "process i1",
+     "index": 1,
+     "item": "i1"
+    },
+    {
+     "goal": "process i2",
+     "index": 2,
+     "item": "i2"
+    }
+   ]
+  },
+  "fanout-items-quorum": {
+   "fan": [
+    {
+     "goal": "do p at 0",
+     "index": 0,
+     "item": "p"
+    },
+    {
+     "goal": "do q at 1",
+     "index": 1,
+     "item": "q"
+    },
+    {
+     "goal": "do r at 2",
+     "index": 2,
+     "item": "r"
+    }
+   ]
+  },
+  "fanout-quorum-miss": {
+   "fan": [
+    {
+     "goal": "do a",
+     "index": 0,
+     "item": "a"
+    },
+    {
+     "goal": "do b",
+     "index": 1,
+     "item": "b"
+    },
+    {
+     "goal": "do c",
+     "index": 2,
+     "item": "c"
+    }
+   ]
+  },
+  "fanout-quorum-partial-not-served": {
+   "fan": [
+    {
+     "goal": "do p at 0",
+     "index": 0,
+     "item": "p"
+    },
+    {
+     "goal": "do q at 1",
+     "index": 1,
+     "item": "q"
+    },
+    {
+     "goal": "do r at 2",
+     "index": 2,
+     "item": "r"
+    },
+    {
+     "goal": "do s at 3",
+     "index": 3,
+     "item": "s"
+    }
+   ]
+  },
+  "ledger-accept": {
+   "fan": [
+    {
+     "goal": "consume one",
+     "index": 0,
+     "item": "one"
+    },
+    {
+     "goal": "consume two",
+     "index": 1,
+     "item": "two"
+    }
+   ]
+  },
+  "ledger-refuse-digest": {
+   "fan": [
+    {
+     "goal": "consume one",
+     "index": 0,
+     "item": "one"
+    },
+    {
+     "goal": "consume two",
+     "index": 1,
+     "item": "two"
+    }
+   ]
+  },
+  "ledger-refuse-missing": {
+   "fan": [
+    {
+     "goal": "consume one",
+     "index": 0,
+     "item": "one"
+    },
+    {
+     "goal": "consume two",
+     "index": 1,
+     "item": "two"
+    }
+   ]
+  }
+ },
+ "ref_commit": "74a5e0bbfce3fa44aff38b706e6f0f7a7c723d9b"
+}

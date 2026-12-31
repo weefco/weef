@@ -1,0 +1,34 @@
+{
+ "name": "schema-refused",
+ "nodes": [
+  {
+   "goal": "n",
+   "id": "n",
+   "schema": {
+    "properties": {
+     "code": {
+      "type": "integer"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "note",
+     "code"
+    ],
+    "type": "object"
+   },
+   "type": "agent"
+  },
+  {
+   "after": [
+    "n"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "n"
+}

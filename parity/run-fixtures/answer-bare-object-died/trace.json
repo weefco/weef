@@ -1,0 +1,26 @@
+{
+ "events_order": [
+  "node.failed d",
+  "run.blocked"
+ ],
+ "nodes": {
+  "after": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "d": {
+   "error": "child exited rc=3: {\"n\": \"d\"} | boom",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "d",
+  "output": null,
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed d",
+ "skipped": [],
+ "verdict": "failed"
+}

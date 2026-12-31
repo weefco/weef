@@ -1,0 +1,35 @@
+{
+ "events_order": [
+  "node.finished survey",
+  "node.finished report",
+  "run.done"
+ ],
+ "nodes": {
+  "report": {
+   "output": {
+    "n": 1
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "survey": {
+   "error": "child exited rc=1 (answer harvested from stdout)",
+   "error_class": "unknown",
+   "output": {
+    "verdict": "sound"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "report",
+  "output": {
+   "n": 1
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

@@ -1,0 +1,1 @@
+{"include":[{"as":"gx","use":"gatelib"}],"name":"d19","nodes":[{"after":["gx__g"],"goal":"read gx__g","id":"p","type":"agent"}]}

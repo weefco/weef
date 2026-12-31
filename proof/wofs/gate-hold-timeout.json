@@ -1,0 +1,52 @@
+{
+ "concurrency": 2,
+ "description": "a gate that times out into its default option, and one that times out with none",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "gate-hold-timeout",
+ "nodes": [
+  {
+   "default_option": "no",
+   "hold_timeout": 3,
+   "id": "def",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "Proceed on the default?",
+   "type": "gate"
+  },
+  {
+   "after": [
+    "def"
+   ],
+   "goal": "Answer with the answer value carried in your Inputs.",
+   "id": "reader",
+   "max_turns": 3,
+   "schema": {
+    "properties": {
+     "saw": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "saw"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  },
+  {
+   "hold_timeout": 3,
+   "id": "bare",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "Proceed with nobody watching?",
+   "type": "gate"
+  }
+ ],
+ "result": "reader"
+}

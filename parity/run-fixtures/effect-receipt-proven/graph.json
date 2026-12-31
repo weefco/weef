@@ -1,0 +1,17 @@
+{
+ "name": "effect-receipt-proven",
+ "nodes": [
+  {
+   "effects": [
+    {
+     "file": "notes/a.md",
+     "min_bytes": 2
+    }
+   ],
+   "goal": "write the note",
+   "id": "writer",
+   "type": "agent"
+  }
+ ],
+ "result": "writer"
+}

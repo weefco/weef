@@ -1,0 +1,58 @@
+{
+  "concurrency": 2,
+  "defaults": {
+    "max_turns": 8,
+    "timeout": 180
+  },
+  "description": "one real agent writes an exact file and reports its sha256",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "agent-file-sha",
+  "nodes": [
+    {
+      "effects": [
+        {
+          "file": "work/w/note.txt",
+          "min_bytes": 16
+        }
+      ],
+      "goal": "Use your write tool to create the file note.txt in your working directory holding exactly these bytes and nothing else: WEEF-PROOF-AGENT-SHA. Then use your bash tool to run `shasum -a 256 note.txt` in that directory and read the digest off its output. Answer with the file's name and that digest; do not guess it: the bytes on disk are checked against your claim.",
+      "id": "w",
+      "max_turns": 8,
+      "schema": {
+        "properties": {
+          "file": {
+            "enum": [
+              "note.txt"
+            ],
+            "type": "string"
+          },
+          "sha256": {
+            "description": "the sha256 hex digest of the file's bytes",
+            "minLength": 64,
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "timeout": 150,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "w"
+      ],
+      "id": "e",
+      "output": {
+        "proof": "echo-verbatim"
+      },
+      "type": "echo"
+    }
+  ],
+  "requires_plugin": "1.3.1",
+  "result": "w"
+}

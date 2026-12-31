@@ -1,0 +1,1 @@
+{"model_policy":{"forbidden_models":["x/bad"]},"name":"t","nodes":[{"goal":"g","id":"a","model":"x/bad","type":"agent"}]}

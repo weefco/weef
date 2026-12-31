@@ -1,0 +1,1 @@
+{"model_policy":{"forbidden_models":["bad-shelf-model"]},"name":"pollib","nodes":[{"id":"w","output":"1","type":"echo"}]}

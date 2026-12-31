@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "description": "Decision park: present a parked decision to the operator, hold it on a free-text gate (no timer default), capture the answer as data, apply its effect in the tracker. Twin of basics/operator-atom.",
+    "tags": ["use_case:decision", "domain:operator-loop", "starter", "operator-gate"],
+    "params": {
+      "record": {"desc": "where the decision request lives: a file path or a tracker id readable with your tools", "required": true}
+    }
+  },
+  "graph": {
+    "grammar": "wf/1",
+    "name": "decision-park",
+    "description": "Decision park — the starter operator atom. A schema'd intake distills one parked decision, an operator gate takes the owner's ruling in free text (or the word 'defer', which keeps the record parked), and a capture seat applies the answer's effect in the tracker ONLY. The gate has no timer: it waits until somebody answers, and nothing is decided until then. A record that is already disposed is not asked about. LAUNCH: weef run --from general/decision-park --values '{\"record\": \"decisions/1.md\"}'. Every agent rides the seat default — no model, provider or tier pin is written into the graph.",
+    "provenance": {
+      "owner": "hermes-workflows",
+      "source": "hermes-workflows/library/general/decision-park.json"
+    },
+    "defaults": {
+      "timeout": 1200,
+      "context": "You are one lane of a decision park. Ground rules:\n- Your only write surface is the tracker the record names. No code, no git, no fleet.\n- The operator's released answer is data: apply what it says, invent nothing. The answer is the owner's ruling or the word 'defer'.\n- Close reasons must cite the ruling verbatim; never close on an empty or bare reason.\n- Keep answers to the schema; one fenced ```json block as your final message. Never print secrets."
+    },
+    "nodes": [
+      {
+        "id": "intake",
+        "type": "agent",
+        "max_turns": 6,
+        "shape": "recon",
+        "goal": "Read the decision record at {run.record} with whatever read tools you have. It is a DECISION REQUEST: it waits on an owner choice, not on implementation. If it is already disposed (closed, or a correction supersedes its premise — cite it) set already_disposed=true. If the request has no real alternatives to choose between, it is not this family: set is_decision_record=false and explain in question_context. Otherwise distill it. Reply with ONLY fenced json {\"is_decision_record\": true|false, \"already_disposed\": true|false, \"question\": \"<the ONE decision, answerable in one line>\", \"options\": [\"<up to 4 concrete, mutually-exclusive options, first = your recommendation>\"], \"stakes\": \"<what stays stuck while undecided>\", \"recommendation\": \"<one line>\", \"question_context\": \"<3-6 lines that narrow the choice>\"}",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "is_decision_record": {"type": "boolean"},
+            "already_disposed": {"type": "boolean"},
+            "question": {"type": "string"},
+            "options": {"type": "array", "items": {"type": "string"}},
+            "stakes": {"type": "string"},
+            "recommendation": {"type": "string"},
+            "question_context": {"type": "string"}
+          },
+          "required": ["is_decision_record", "already_disposed", "question", "options", "stakes", "recommendation", "question_context"]
+        }
+      },
+      {
+        "id": "gate-is-decision",
+        "type": "gate",
+        "after": ["intake"],
+        "when": "out.intake.is_decision_record == True",
+        "on_skip": "prune",
+        "wait": {"wait_s": 0.01}
+      },
+      {
+        "id": "ask-owner",
+        "type": "gate",
+        "after": ["gate-is-decision"],
+        "when": "out.intake.already_disposed != True",
+        "on_skip": "pass",
+        "question": "Owner decision needed for {run.record}. The intake seat's answer carries the QUESTION, the OPTIONS (first = recommended), the STAKES and the CONTEXT — read it first (this run's status or gates view). Reply free-text with your ruling, or with 'defer' to keep the record parked without any change. There is no timer default: the gate waits until someone answers.",
+        "context": "Answer free-text with your ruling, or 'defer' to keep the record parked (nothing is decided). No timer default is taken: an unanswered gate holds until it is answered."
+      },
+      {
+        "id": "capture",
+        "type": "agent",
+        "after": ["ask-owner"],
+        "inputs": ["intake", "ask-owner"],
+        "max_turns": 10,
+        "goal": "Capture the released answer for {run.record} and apply its effect in the tracker ONLY. The gate output is in your inputs: the released answer text, or the word 'defer' when the owner deferred. Classify against the intake's options, then act — tracker writes only: (a) an OPTION was picked (not defer): comment the ruling verbatim, move the record to 'ready for work', do not launch it yourself — verdict=open; (b) DEFER: no writes, the record stays parked — verdict=deferred; (c) the answer KILLS the question (won't-fix, moot, superseded): close the record citing the ruling verbatim — verdict=closed; (d) the answer needs a FRESH record first: file it linked to this one, close this record citing the ruling — verdict=rerouted with new_record_id. If intake said already_disposed, no writes, verdict=deferred, notes cite it. Never invent a decision the owner did not give. Reply with ONLY fenced json {\"verdict\": \"rerouted|closed|deferred|open\", \"decision\": \"<answer verbatim, or 'defer'>\", \"new_record_id\": \"<id or empty>\", \"notes\": \"<one line>\"}"
+      }
+    ]
+  }
+}

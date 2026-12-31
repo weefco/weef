@@ -1,0 +1,1 @@
+{"name":"aggregate-read","nodes":[{"fanout":{"goal":"read {item}","items":["first","second"]},"id":"fan","type":"agent"}]}

@@ -1,0 +1,111 @@
+{
+ "events_order": [
+  "node.finished judge",
+  "agent.skipped ag_prune",
+  "agent.skipped ag_pass",
+  "gate.released go",
+  "gate.released go",
+  "gate.skipped hold",
+  "node.skipped escalate",
+  "node.skipped deep",
+  "gate.skipped passg",
+  "node.finished ship_it",
+  "node.done join",
+  "node.finished pass_arm",
+  "run.done"
+ ],
+ "nodes": {
+  "ag_pass": {
+   "output": {
+    "agent": "skipped"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "ag_prune": {
+   "status": "skipped",
+   "type": "agent"
+  },
+  "deep": {
+   "output": {
+    "skipped": "all deps pruned"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "escalate": {
+   "output": {
+    "skipped": "all deps pruned"
+   },
+   "status": "skipped",
+   "type": "agent"
+  },
+  "go": {
+   "output": {
+    "_machine": true,
+    "answer": "timer"
+   },
+   "status": "done",
+   "type": "gate"
+  },
+  "hold": {
+   "output": {
+    "gate": "skipped",
+    "when": "out.judge.verdict != 'ship'"
+   },
+   "status": "skipped",
+   "type": "gate"
+  },
+  "join": {
+   "output": {
+    "ship": "ship"
+   },
+   "status": "done",
+   "type": "join"
+  },
+  "judge": {
+   "output": {
+    "verdict": "ship"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "pass_arm": {
+   "output": {
+    "n": "pass_arm"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "passg": {
+   "output": {
+    "gate": "skipped",
+    "when": "out.judge.verdict == 'nope'"
+   },
+   "status": "done",
+   "type": "gate"
+  },
+  "ship_it": {
+   "output": {
+    "n": "ship"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "join",
+  "output": {
+   "ship": "ship"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by skip_unvalidated: hold -> join (no alternate_validation, no skip_ok)",
+ "skipped": [
+  "ag_prune",
+  "deep",
+  "escalate",
+  "hold"
+ ],
+ "verdict": "failed"
+}

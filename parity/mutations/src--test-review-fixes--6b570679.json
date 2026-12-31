@@ -1,0 +1,1 @@
+{"name":"r4","nodes":[{"goal":"ok","id":"b","type":"agent"},{"after":["b"],"id":"g","question":"q","type":"gate","when":"out['b'] typo((("}]}

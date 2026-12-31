@@ -1,0 +1,51 @@
+{
+ "events_order": [
+  "node.finished a",
+  "node.failed b",
+  "node.failed g",
+  "run.blocked"
+ ],
+ "nodes": {
+  "a": {
+   "output": {
+    "n": "a"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "b": {
+   "error": "precondition unmet: a.nope",
+   "error_class": "precondition",
+   "output": {
+    "missing": [
+     "a.nope"
+    ]
+   },
+   "status": "failed",
+   "type": "agent"
+  },
+  "g": {
+   "error": "precondition unmet: a.nope",
+   "error_class": "precondition",
+   "output": {
+    "missing": [
+     "a.nope"
+    ]
+   },
+   "status": "failed",
+   "type": "gate"
+  }
+ },
+ "result": {
+  "node": "b",
+  "output": {
+   "missing": [
+    "a.nope"
+   ]
+  },
+  "status": "failed"
+ },
+ "runner_exit": "blocked by failed b,g",
+ "skipped": [],
+ "verdict": "failed"
+}

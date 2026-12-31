@@ -1,0 +1,8 @@
+# Install once per clone: bunx lefthook install
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: bun run check
+    - name: lint
+      run: bun run lint

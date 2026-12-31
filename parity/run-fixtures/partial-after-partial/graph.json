@@ -1,0 +1,28 @@
+{
+ "name": "partial-after-partial",
+ "nodes": [
+  {
+   "goal": "p",
+   "id": "p",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "p"
+   ],
+   "after_partial": true,
+   "goal": "d",
+   "id": "d",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "d"
+   ],
+   "goal": "dd",
+   "id": "dd",
+   "type": "agent"
+  }
+ ],
+ "result": "dd"
+}

@@ -1,0 +1,45 @@
+{
+ "events_order": [
+  "node.done e1",
+  "node.finished b",
+  "node.done e2",
+  "run.done"
+ ],
+ "nodes": {
+  "b": {
+   "output": {
+    "n": "b"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "e1": {
+   "output": {
+    "k": [
+     1,
+     2
+    ],
+    "s": "hi"
+   },
+   "status": "done",
+   "type": "echo"
+  },
+  "e2": {
+   "output": {
+    "done": true
+   },
+   "status": "done",
+   "type": "echo"
+  }
+ },
+ "result": {
+  "node": "e2",
+  "output": {
+   "done": true
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

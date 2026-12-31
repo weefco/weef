@@ -1,0 +1,27 @@
+{
+  "name": "@weefco/weef-claude",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "weef on Claude Code: the adapter that runs agents there",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weefco/weef.git",
+    "directory": "adapters/claude"
+  },
+  "homepage": "https://github.com/weefco/weef#readme",
+  "bugs": "https://github.com/weefco/weef/issues",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "weef": "0.0.0"
+  }
+}

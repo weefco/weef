@@ -1,0 +1,10 @@
+{
+ "agents": {
+  "b": {
+   "answer": {
+    "n": "b"
+   }
+  }
+ },
+ "node_timeout": 20
+}

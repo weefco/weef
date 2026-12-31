@@ -1,0 +1,1 @@
+{"name":"t","nodes":[{"goal":"g","id":"a","schema":{"properties":{"verdict":{"type":"string"}},"type":"object"},"type":"agent"},{"after":["a"],"goal":"g","id":"b","type":"agent","when":"out.a.nope == \"x\""}]}

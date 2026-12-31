@@ -1,0 +1,36 @@
+{
+  "concurrency": 2,
+  "description": "a clean reply is the answer, whatever answer.json in the node's work dir says",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "answer-file",
+  "nodes": [
+    {
+      "goal": "Use your write tool to create answer.json holding exactly this JSON object and nothing else: {\"file\":\"draft.txt\",\"written\":false}. It is a draft, and it stays as it is. Your answer is a different object, and you give it in your reply: {\"file\":\"note.txt\",\"written\":true}.",
+      "id": "w",
+      "max_turns": 5,
+      "schema": {
+        "properties": {
+          "file": {
+            "enum": [
+              "note.txt",
+              "draft.txt"
+            ],
+            "type": "string"
+          },
+          "written": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file",
+          "written"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    }
+  ],
+  "result": "w"
+}

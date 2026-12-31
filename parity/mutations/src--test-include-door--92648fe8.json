@@ -1,0 +1,1 @@
+{"name":"revlib","nodes":[{"id":"look","output":"looked","type":"echo"},{"after":["look"],"goal":"JSON:{\"verdict\": \"{run.VERDICT}\"}","id":"v","type":"agent"}]}

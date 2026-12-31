@@ -1,0 +1,11 @@
+{
+ "name": "answer-prose-around-object",
+ "nodes": [
+  {
+   "goal": "B",
+   "id": "b",
+   "type": "agent"
+  }
+ ],
+ "result": "b"
+}

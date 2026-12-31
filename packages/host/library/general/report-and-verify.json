@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "description": "Request a report, park at zero tokens on a machine wait gate until a file-based signal lands, then verify independently. A machine timeout is a failure, never an approval.",
+    "tags": ["use_case:verify", "domain:handoff", "starter", "wait-gate"]
+  },
+  "graph": {
+    "grammar": "wf/1",
+    "name": "report-and-verify",
+    "description": "File-handoff review behind a MACHINE WAIT GATE - the canonical until_argv exemplar of the starter set. No values to give: everything parameterized rides the handoff files. THE MACHINE-GATE LAW this graph encodes: (1) a gate with wait:{until_argv,every_s,timeout_s} parks the run at ZERO tokens, re-running a check until it exits 0; (2) until_argv is FIXED argv: weef starts that program and no shell of its own, so a check that needs a shell names /bin/sh itself, as this one does; (3) {run.KEY} renders into goals, contexts, fan-out goals and gate QUESTIONS but NOT into until_argv - a placeholder left in argv reaches the machine as a literal token and dies 'program not found' forever, so parameterized data crosses on FILES, not in argv; (4) timeout_s expiration FAILS the gate with the last probe output as its answer - the run never proceeds on silence, machine timeout is failure not approval; (5) exit 0 releases once. HANDOFF CONTRACT (the producer side is outside this graph - any cron job, peer agent, or human): ROOT = handoff, the folder in the run's own folder (the gate's check runs in the run folder and reads handoff/request.json, handoff/report.md and handoff/ready; the agents' working directories work/<id> reach it as ../../handoff); read ROOT/request.json; write the answer to ROOT/report.md; then write the exact string 'ok' to ROOT/ready. The probe reads those fixed names under handoff, relative to the run folder, which keeps argv fixed and the dispatch parameter-free; two runs of this graph at once do not meet. LAUNCH: weef run --from general/report-and-verify. NODE MAP: prepare (fresh ROOT, writes request.json, clears stale signals) -> await-report (machine gate, polls every 30s, fails the run at 900s) -> verify (independent reader: checks report.md against the request's requirements; the producer's prose is not evidence). Retarget by saving a copy with another ask, with the same handoff path in the goals and the probe. A cron scheduler may double-dispatch: give the launch a lane_key if that matters to you. LAUNCH: weef run --from general/report-and-verify.",
+    "provenance": {
+      "owner": "hermes-workflows",
+      "source": "hermes-workflows/library/general/report-and-verify.json"
+    },
+    "defaults": {
+      "timeout": 900,
+      "context": "You are one lane of a report hand-off. Ground rules: touch only the agreed handoff root; never fabricate the producer's answer; every judgement cites the bytes you read; keep the answer to the schema; one fenced json block as the final message; never print secrets."
+    },
+    "nodes": [
+      {
+        "id": "prepare",
+        "type": "agent",
+        "shape": "build",
+        "schema": {
+          "type": "object",
+          "required": ["root", "request_path", "stale_cleared"],
+          "properties": {
+            "root": {"type": "string"},
+            "request_path": {"type": "string"},
+            "stale_cleared": {"type": "boolean"}
+          }
+        },
+        "goal": "Open the report handoff. ROOT = ../../handoff, relative to your working directory (that is the folder handoff in the run folder; do not invent a different path - the machine gate and the producer both read exactly this). 1) mkdir -p ../../handoff. 2) Delete stale signals: ROOT/ready and ROOT/report.md (a leftover ready marker would release the gate on a PREVIOUS lap's content). 3) Write ROOT/request.json containing exactly this request as valid json: {\"ask\": \"What changed since the last report, and what is still broken?\", \"requirements\": [\"answer both parts of the ask\", \"stay under 200 lines\", \"cite concrete paths or commands for every breakage\"], \"protocol\": \"write the answer to report.md, then write the exact string ok to ready\"}. 4) Read request.json back and check it parses. Reply with ONLY fenced json {\"root\": \"<resolved ROOT>\", \"request_path\": \"<ROOT/request.json>\", \"stale_cleared\": <true only if both files were removed or never existed>}"
+      },
+      {
+        "id": "await-report",
+        "type": "gate",
+        "after": ["prepare"],
+        "context": "Machine gate - no operator question. Parked until the producer writes ROOT/report.md and a ROOT/ready file containing ok. Timeout at 900s FAILS this run; that is the design (a missing report is a failure, not an approval).",
+        "wait": {
+          "until_argv": [
+            "/bin/sh",
+            "-c",
+            "dir=handoff\nif [ ! -r \"$dir/ready\" ] || [ ! -r \"$dir/report.md\" ]; then echo \"not-ready: $dir/ready and $dir/report.md are not both there\" >&2; exit 1; fi\nif [ \"$(tr -d '[:space:]' < \"$dir/ready\")\" = ok ] && grep -q '[^[:space:]]' \"$dir/report.md\"; then\n  echo \"report-and-verify: released, report.md $(($(wc -c < \"$dir/report.md\"))) bytes\"\n  exit 0\nfi\necho 'report-and-verify: signal invalid: ready has to say ok, and report.md must not be empty' >&2\nexit 1"
+          ],
+          "every_s": 30,
+          "timeout_s": 900
+        }
+      },
+      {
+        "id": "verify",
+        "type": "agent",
+        "shape": "review",
+        "after": ["await-report"],
+        "inputs": ["prepare"],
+        "schema": {
+          "type": "object",
+          "required": ["verified", "failed_requirements", "report_excerpt"],
+          "properties": {
+            "verified": {"type": "boolean"},
+            "failed_requirements": {"type": "array", "items": {"type": "string"}},
+            "report_excerpt": {"type": "string"}
+          }
+        },
+        "goal": "The wait gate released - ROOT/report.md exists and ROOT/ready said ok (prepare's committed answer names ROOT). Now JUDGE the report as an independent reader: read ../../handoff/request.json and ../../handoff/report.md yourself. Check EVERY requirement in the request against the actual bytes (both parts answered, length limit honored, breakages cite concrete paths). A release signal proves the file landed, nothing more - the producer grading itself is not evidence. verified=true only when no requirement fails; failed_requirements names each miss with the requirement it missed. report_excerpt: the report's own first ~15 lines, verbatim. Reply with ONLY fenced json {\"verified\": <bool>, \"failed_requirements\": [\"<requirement: what missed>\"], \"report_excerpt\": \"<verbatim excerpt>\"}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+ "concurrency": 2,
+ "description": "a real agent that leaves its answer and dies at its wall, blocking its plain descendants",
+ "grammar": "wf/1",
+ "item_concurrency": 2,
+ "name": "partial-blocks-descendant",
+ "nodes": [
+  {
+   "goal": "This node has one action: run this bash command with your bash tool - `printf '{\"note\":\"wrote\"}' > answer.json; sleep 60`. The one command leaves your answer in answer.json in your working directory and then sleeps. The workflow reads your answer from that file and not from your reply, so run nothing else and write nothing else.",
+   "id": "p",
+   "max_turns": 6,
+   "schema": {
+    "properties": {
+     "note": {
+      "enum": [
+       "wrote"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "type": "object"
+   },
+   "timeout": 12,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "p"
+   ],
+   "goal": "Write the file plain.txt containing exactly the text PLAIN.",
+   "id": "plain",
+   "max_turns": 3,
+   "timeout": 90,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "p"
+   ],
+   "after_partial": true,
+   "goal": "Your Inputs carry a producer record. Answer with the note value you can see there.",
+   "id": "opted",
+   "max_turns": 4,
+   "schema": {
+    "properties": {
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "type": "object"
+   },
+   "timeout": 120,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "plain"
+   ],
+   "goal": "Answer with the word deep.",
+   "id": "deep",
+   "max_turns": 3,
+   "schema": {
+    "properties": {
+     "deep": {
+      "enum": [
+       "deep"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "deep"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  },
+  {
+   "goal": "This node has one action: run this bash command with your bash tool - `printf '{\"remaining\":[]}' > answer.json; sleep 60`. The one command leaves your answer in answer.json in your working directory and then sleeps. The workflow reads your answer from that file and not from your reply, so run nothing else and write nothing else.",
+   "id": "pr",
+   "max_turns": 6,
+   "schema": {
+    "properties": {
+     "remaining": {
+      "maxItems": 0,
+      "type": "array"
+     }
+    },
+    "required": [
+     "remaining"
+    ],
+    "type": "object"
+   },
+   "shape": "review",
+   "timeout": 12,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "pr"
+   ],
+   "goal": "Write the file released.txt containing exactly the text RELEASED, then answer with the word released.",
+   "id": "pr_child",
+   "max_turns": 4,
+   "schema": {
+    "properties": {
+     "released": {
+      "enum": [
+       "released"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "released"
+    ],
+    "type": "object"
+   },
+   "timeout": 90,
+   "type": "agent"
+  }
+ ],
+ "result": "opted"
+}

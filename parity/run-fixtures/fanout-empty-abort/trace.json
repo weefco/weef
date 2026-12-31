@@ -1,0 +1,35 @@
+{
+ "events_order": [
+  "gate.held g",
+  "gate.released g",
+  "node.failed f",
+  "run.blocked"
+ ],
+ "nodes": {
+  "d": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "f": {
+   "error": "fanout resolved to no items",
+   "error_class": "fanout_empty",
+   "output": {
+    "items": []
+   },
+   "status": "failed",
+   "type": "agent"
+  },
+  "g": {
+   "output": {
+    "answer": "ok",
+    "answer_detail": null,
+    "answer_raw": "ok"
+   },
+   "status": "done",
+   "type": "gate"
+  }
+ },
+ "runner_exit": "aborted by f",
+ "skipped": [],
+ "verdict": "failed"
+}

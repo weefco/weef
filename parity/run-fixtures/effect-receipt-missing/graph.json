@@ -1,0 +1,16 @@
+{
+ "name": "effect-receipt-missing",
+ "nodes": [
+  {
+   "effects": [
+    {
+     "file": "notes/a.md"
+    }
+   ],
+   "goal": "write the note",
+   "id": "writer",
+   "type": "agent"
+  }
+ ],
+ "result": "writer"
+}

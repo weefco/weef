@@ -1,0 +1,29 @@
+{
+ "name": "consolidate-batch-one",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "do {item}",
+    "items": [
+     "a",
+     "b"
+    ]
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "consolidate": {
+    "batch": 2,
+    "from": "fan"
+   },
+   "goal": "fold the batch",
+   "id": "tal",
+   "type": "agent"
+  }
+ ],
+ "result": "tal"
+}

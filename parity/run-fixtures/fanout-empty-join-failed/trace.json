@@ -1,0 +1,43 @@
+{
+ "events_order": [
+  "gate.held g",
+  "gate.released g",
+  "node.failed f",
+  "node.failed j",
+  "run.blocked"
+ ],
+ "nodes": {
+  "f": {
+   "error": "fanout resolved to no items",
+   "error_class": "fanout_empty",
+   "output": {
+    "items": []
+   },
+   "status": "failed",
+   "type": "agent"
+  },
+  "g": {
+   "output": {
+    "answer": "ok",
+    "answer_detail": null,
+    "answer_raw": "ok"
+   },
+   "status": "done",
+   "type": "gate"
+  },
+  "j": {
+   "error": "join parent failed: f",
+   "error_class": "precondition",
+   "status": "failed",
+   "type": "join"
+  }
+ },
+ "result": {
+  "node": "j",
+  "output": null,
+  "status": "failed"
+ },
+ "runner_exit": "aborted by f",
+ "skipped": [],
+ "verdict": "failed"
+}

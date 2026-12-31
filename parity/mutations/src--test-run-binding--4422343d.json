@@ -1,0 +1,1 @@
+{"name":"prompt-fan","nodes":[{"fanout":{"items":[{"item":"one"},{"item":"two"}]},"goal":"MISSION key={run.key} item={item}","id":"f","type":"agent"}]}

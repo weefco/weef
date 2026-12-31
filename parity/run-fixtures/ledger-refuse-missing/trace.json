@@ -1,0 +1,20 @@
+{
+ "events_order": [],
+ "nodes": {
+  "fan": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "seed": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "tail": {
+   "status": "pending",
+   "type": "agent"
+  }
+ },
+ "runner_exit": "crashed: ledger admission",
+ "skipped": [],
+ "verdict": "pending"
+}

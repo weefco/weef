@@ -1,0 +1,1 @@
+{"name":"w","nodes":[{"fanout":{"goal":"SLEEP 0.6 {item}","items":["i1","i2","i3","i4","i5"]},"id":"w","type":"agent"}]}

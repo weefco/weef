@@ -1,0 +1,1 @@
+{"name":"cap","nodes":[{"goal":"unused (seeded)","id":"big","type":"agent"},{"after":["big"],"goal":"CAPHOP","id":"down","type":"agent"}]}

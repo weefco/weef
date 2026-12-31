@@ -1,0 +1,36 @@
+{
+ "name": "fanout-goal-drift",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "{lane} ship",
+    "items": [
+     {
+      "goal": "ship gamma",
+      "lane": "beta"
+     },
+     {
+      "lane": "gamma"
+     },
+     {
+      "goal": "carry delta",
+      "lane": "delta"
+     }
+    ],
+    "quorum": 3
+   },
+   "goal": "MISSION",
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

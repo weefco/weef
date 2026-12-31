@@ -1,0 +1,1 @@
+{"name":"blocked100","nodes":[{"id":"seed","output":{"seed":1},"type":"echo"},{"goal":"FAILME please","id":"bad","type":"agent"},{"after":["seed","bad"],"id":"join","output":2,"type":"echo"},{"after":["join"],"id":"later","output":3,"type":"echo"},{"id":"unrelated","output":4,"type":"echo"}]}

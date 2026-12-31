@@ -1,0 +1,23 @@
+{
+ "name": "minimal",
+ "nodes": [
+  {
+   "id": "e",
+   "type": "agent",
+   "goal": "goal of e",
+   "fanout": {
+    "goal": "do {item}",
+    "items": [
+     "item 0",
+     "item 1"
+    ]
+   },
+   "effects": [
+    {
+     "file": "out/e.md"
+    }
+   ]
+  }
+ ],
+ "result": "e"
+}

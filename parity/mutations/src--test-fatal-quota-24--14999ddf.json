@@ -1,0 +1,1 @@
+{"name":"fq-a1","nodes":[{"goal":"DONE","id":"done1","model":"sol","type":"agent"},{"goal":"GO","id":"live1","model":"m-live","type":"agent"}]}

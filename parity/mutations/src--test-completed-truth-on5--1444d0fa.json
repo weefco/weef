@@ -1,0 +1,1 @@
+{"defaults":{"seat":"s"},"id":"g","nodes":[{"id":"a","output":{"ok":true},"seat":"s","task":"t","type":"echo"},{"depends_on":["a"],"id":"b","output":{"ok":true},"seat":"s","task":"t","type":"echo"}],"title":"t"}

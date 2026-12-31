@@ -1,0 +1,71 @@
+{
+ "events_order": [
+  "node.finished up",
+  "item.finished fan#0",
+  "item.finished fan#1",
+  "item.finished fan#2",
+  "node.finished fan",
+  "node.finished after",
+  "run.done"
+ ],
+ "nodes": {
+  "after": {
+   "output": {
+    "n": "after"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "fan": {
+   "output": {
+    "all_results": [
+     {
+      "item": "i0",
+      "output": {
+       "item": "i0"
+      },
+      "status": "done"
+     },
+     {
+      "error": "child exited rc=7: item 1 died",
+      "error_class": "unknown",
+      "item": "i1",
+      "status": "failed"
+     },
+     {
+      "item": "i2",
+      "output": {
+       "item": "i2"
+      },
+      "status": "done"
+     }
+    ],
+    "cancelled_items": null,
+    "failed_items": 1
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "up": {
+   "output": {
+    "list": [
+     "i0",
+     "i1",
+     "i2"
+    ]
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "after",
+  "output": {
+   "n": "after"
+  },
+  "status": "done"
+ },
+ "runner_exit": "done",
+ "skipped": [],
+ "verdict": "done"
+}

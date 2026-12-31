@@ -1,0 +1,45 @@
+{
+ "events_order": [
+  "node.finished seed",
+  "node.failed dead",
+  "node.spliced past",
+  "node.finished past",
+  "run.blocked"
+ ],
+ "nodes": {
+  "data": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "dead": {
+   "error": "child exited rc=3: dead lane",
+   "error_class": "unknown",
+   "status": "failed",
+   "type": "agent"
+  },
+  "past": {
+   "output": {
+    "n": "past"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "seed": {
+   "output": {
+    "n": "seed"
+   },
+   "status": "done",
+   "type": "agent"
+  }
+ },
+ "result": {
+  "node": "past",
+  "output": {
+   "n": "past"
+  },
+  "status": "done"
+ },
+ "runner_exit": "blocked by failed dead",
+ "skipped": [],
+ "verdict": "failed"
+}

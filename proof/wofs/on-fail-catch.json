@@ -1,0 +1,138 @@
+{
+  "concurrency": 2,
+  "description": "a turn-cap death and a wall death, one caught by a fallback and one skipped",
+  "grammar": "wf/1",
+  "item_concurrency": 2,
+  "name": "on-fail-catch",
+  "nodes": [
+    {
+      "goal": "Do this in two steps, each a bash command of its own. First run `date +%s` and read the number it prints. Then run `sleep 5 && echo N`, with that number plus one in place of N. Only after the second command has finished, answer with the word ok.",
+      "id": "cap",
+      "max_turns": 1,
+      "on_fail": "fb",
+      "retry": {
+        "bounded": 0
+      },
+      "schema": {
+        "properties": {
+          "ok": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "cap"
+      ],
+      "goal": "Use your write tool to create FALLBACK.txt holding exactly 'FALLBACK' (no trailing newline) and nothing else. Then answer {\"fb\":\"fb\"}.",
+      "id": "fb",
+      "max_turns": 4,
+      "schema": {
+        "properties": {
+          "fb": {
+            "enum": [
+              "fb"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "fb"
+        ],
+        "type": "object"
+      },
+      "timeout": 120,
+      "type": "agent"
+    },
+    {
+      "goal": "Run the bash command `sleep 25`, then answer with the word ok.",
+      "id": "wall",
+      "max_turns": 3,
+      "on_fail": "skip",
+      "retry": {
+        "bounded": 0
+      },
+      "schema": {
+        "properties": {
+          "ok": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "timeout": 12,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "wall"
+      ],
+      "goal": "Write the file never.txt containing exactly the text NEVER.",
+      "id": "dep",
+      "max_turns": 3,
+      "timeout": 90,
+      "type": "agent"
+    },
+    {
+      "after": [
+        "fb"
+      ],
+      "goal": "Answer with the word next.",
+      "id": "next",
+      "max_turns": 3,
+      "schema": {
+        "properties": {
+          "next": {
+            "enum": [
+              "next"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "next"
+        ],
+        "type": "object"
+      },
+      "timeout": 90,
+      "type": "agent"
+    },
+    {
+      "after": [],
+      "goal": "Restate the run facts you were given, in your answer alone: the run status in `run_status`. Do not use any tool and do not read any file: the facts are already in your instructions.",
+      "id": "post",
+      "max_turns": 5,
+      "schema": {
+        "properties": {
+          "run_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_status"
+        ],
+        "type": "object"
+      },
+      "timeout": 90,
+      "type": "agent"
+    }
+  ],
+  "on_exit": "post",
+  "result": "next"
+}

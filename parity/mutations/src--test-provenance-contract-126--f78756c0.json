@@ -1,0 +1,1 @@
+{"name":"contract-probe","nodes":[{"goal":"Process {run.target} and report.","id":"a","type":"agent"}]}

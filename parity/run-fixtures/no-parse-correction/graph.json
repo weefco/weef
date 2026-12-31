@@ -1,0 +1,12 @@
+{
+ "name": "no-parse-correction",
+ "nodes": [
+  {
+   "goal": "n",
+   "id": "n",
+   "schema": {"properties": {"code": {"type": "integer"}}, "required": ["code"], "type": "object"},
+   "type": "agent"
+  }
+ ],
+ "result": "n"
+}

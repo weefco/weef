@@ -1,0 +1,1 @@
+{"name":"r6","nodes":[{"goal":"SLEEP 3","id":"a","type":"agent"},{"after":["a"],"goal":"after","id":"b","type":"agent"}]}

@@ -1,0 +1,32 @@
+{
+ "agents": {
+  "cap": {
+   "exit": 3,
+   "stderr": "over_token_budget"
+  },
+  "dep": {
+   "answer": {
+    "n": "dep"
+   }
+  },
+  "fb": {
+   "answer": {
+    "n": "fb"
+   }
+  },
+  "next": {
+   "answer": {
+    "n": "next"
+   }
+  },
+  "post": {
+   "answer": {
+    "run_status": "done"
+   }
+  },
+  "wall": {
+   "sleep_before": 30
+  }
+ },
+ "node_timeout": 20
+}

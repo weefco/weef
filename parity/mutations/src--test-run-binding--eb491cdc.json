@@ -1,0 +1,1 @@
+{"name":"seed","nodes":[{"id":"gate","options":["y"],"question":"start?","type":"gate"},{"after":["gate"],"goal":"a","id":"a","type":"agent"},{"after":["gate"],"goal":"b","id":"b","type":"agent"}]}

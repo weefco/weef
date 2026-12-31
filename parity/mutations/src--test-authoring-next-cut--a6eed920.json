@@ -1,0 +1,1 @@
+{"name":"bad","nodes":[{"id":"task","type":"agent"},{"bogus":1,"id":"gate","question":"Q","type":"gate"}],"surprise":true}

@@ -1,0 +1,1684 @@
+{
+ "cases": [
+  {
+   "answer_file": {
+    "n": "b",
+    "ok": true
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b",
+     "ok": true
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "bare-object",
+   "text": "{\"n\": \"b\", \"ok\": true}\n"
+  },
+  {
+   "answer_file": {
+    "n": "b"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "bare-object-indented",
+   "text": "  {\n    \"n\": \"b\"\n  }  \n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": [
+     1,
+     2
+    ]
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "bare-list",
+   "text": "[1, 2]\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": "just a string"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "bare-scalar",
+   "text": "\"just a string\""
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b",
+     "ok": true
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "prose-around-object",
+   "text": "Working through it.\n\n{\"n\": \"b\", \"ok\": true}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "object-then-prose",
+   "text": "{\"n\": \"b\"}\n\nThat is the answer.\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": 2
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "prose-two-objects",
+   "text": "first {\"n\": 1} then {\"n\": 2} done\n"
+  },
+  {
+   "answer_file": {
+    "a": {
+     "b": 1
+    },
+    "c": [
+     1,
+     {
+      "d": 2
+     }
+    ]
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "a": {
+      "b": 1
+     },
+     "c": [
+      1,
+      {
+       "d": 2
+      }
+     ]
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "nested-parent-wins",
+   "text": "{\"a\": {\"b\": 1}, \"c\": [1, {\"d\": 2}]}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "brace-in-string",
+   "text": "note {not an object} and then {\"n\": \"b\"}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "unbalanced-then-object",
+   "text": "{ oops {\"n\": \"b\"}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "result": "Nothing here fits a shape, so the answer is the text itself."
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "prose-no-object",
+   "text": "Nothing here fits a shape, so the answer is the text itself.\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "no json fence found",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "empty",
+   "text": ""
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "no json fence found",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "whitespace",
+   "text": "\n\n \t \n"
+  },
+  {
+   "answer_file": {
+    "n": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "one"
+    }
+   },
+   "death": {
+    "n": "one"
+   },
+   "death_schema": {
+    "n": "one"
+   },
+   "name": "one-fence",
+   "text": "```json\n{\"n\": \"one\"}\n```\n"
+  },
+  {
+   "answer_file": {
+    "n": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "one"
+    }
+   },
+   "death": {
+    "n": "one"
+   },
+   "death_schema": {
+    "n": "one"
+   },
+   "name": "fence-blank-lines",
+   "text": "```json\n\n{\"n\": \"one\"}\n```\n"
+  },
+  {
+   "answer_file": {
+    "n": "second"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "second"
+    }
+   },
+   "death": {
+    "n": "second"
+   },
+   "death_schema": {
+    "n": "second"
+   },
+   "name": "fence-last-wins",
+   "text": "```json\n{\"n\": \"first\"}\n```\n\nmore:\n\n```json\n{\"n\": \"second\"}\n```\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "good"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "fence-last-broken-walks-back",
+   "text": "```json\n{\"n\": \"good\"}\n```\n\nthen:\n\n```json\n{\"n\": \"bad\",}\n```\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "trailing"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "fence-broken-object-trailing",
+   "text": "```json\n{\"n\": \"broken\",}\n```\n\nretried inline: {\"n\": \"trailing\"}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "refused",
+    "reason": "decode-failed"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "fence-broken-no-object",
+   "text": "```json\n{\"n\": \"broken\",}\n```\nplain prose after it\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": [
+     1,
+     2
+    ]
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "fence-list-body",
+   "text": "```json\n[1, 2]\n```\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "refused",
+    "reason": "decode-failed"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "fence-prose-body",
+   "text": "```json\nnot json at all\n```\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "reply is a serialized tool call rendered as text (tool-call-as-text; typed malformed turn; not harvestable)",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "tool-call-as-text",
+   "text": "<invoke name=\"bash\">\n<parameter name=\"command\">ls</invoke>\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "reply is a serialized tool call rendered as text (tool-call-as-text; typed malformed turn; not harvestable)",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "tool-call-two-tags",
+   "text": "I will run it now.\n\n<parameter name=\"command\">ls\n</function>\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "reply is a serialized tool call rendered as text (tool-call-as-text; typed malformed turn; not harvestable)",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "tool-call-open-tag",
+   "text": "prose then <parameter name=\"command\">ls\n"
+  },
+  {
+   "answer_file": {
+    "n": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "one"
+    }
+   },
+   "death": {
+    "n": "one"
+   },
+   "death_schema": {
+    "n": "one"
+   },
+   "name": "tool-call-but-fence-valid",
+   "text": "```json\n{\"n\": \"one\"}\n```\n<invoke name=\"bash\">\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "reply is a serialized tool call rendered as text (tool-call-as-text; typed malformed turn; not harvestable)",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "tool-call-broken-fence",
+   "text": "```json\n{\"a\": },\n```\n<invoke name=\"bash\">\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "result": "The invoke and parameter words alone are prose, not a call."
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "markup-words-only",
+   "text": "The invoke and parameter words alone are prose, not a call.\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "a": "{"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "prose-object-open-brace-in-string",
+   "text": "note {\"a\": \"{\"} tail\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "a": "}"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "prose-object-close-brace-in-string",
+   "text": "note {\"a\": \"}\"} tail\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "c": 3
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "prose-object-braces-in-string-last-wins",
+   "text": "x {\"a\": \"{ }\", \"b\": 2} y {\"c\": 3}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "error": "reply is a serialized tool call rendered as text (tool-call-as-text; typed malformed turn; not harvestable)",
+    "kind": "refused"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "tool-call-broken-fence-trailing-object",
+   "text": "```json\n{\"a\": }\n```\nprose <invoke name=\"bash\"> {\"n\": \"x\"}\n"
+  },
+  {
+   "answer_file": {
+    "n": "b"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b"
+    }
+   },
+   "death": {
+    "n": "b"
+   },
+   "death_schema": {
+    "n": "b"
+   },
+   "name": "tool-call-markup-with-parseable-fence",
+   "text": "```json\n{\"n\": \"b\"}\n```\nprose <parameter name=\"x\">y</parameter>\n"
+  },
+  {
+   "answer_file": {
+    "n": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "one"
+    }
+   },
+   "death": {
+    "n": "one"
+   },
+   "death_schema": {
+    "n": "one"
+   },
+   "name": "schema-fence-ok",
+   "text": "```json\n{\"n\": \"one\"}\n```\n"
+  },
+  {
+   "answer_file": {
+    "n": 1
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": 1
+    }
+   },
+   "death": {
+    "n": 1
+   },
+   "death_schema": null,
+   "name": "schema-fence-wrong-type",
+   "text": "```json\n{\"n\": 1}\n```\n"
+  },
+  {
+   "answer_file": {
+    "m": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "m": "one"
+    }
+   },
+   "death": {
+    "m": "one"
+   },
+   "death_schema": null,
+   "name": "schema-fence-missing-key",
+   "text": "```json\n{\"m\": \"one\"}\n```\n"
+  },
+  {
+   "answer_file": {
+    "extra": 1,
+    "n": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "extra": 1,
+     "n": "one"
+    }
+   },
+   "death": {
+    "extra": 1,
+    "n": "one"
+   },
+   "death_schema": {
+    "extra": 1,
+    "n": "one"
+   },
+   "name": "schema-fence-extra-key",
+   "text": "```json\n{\"n\": \"one\", \"extra\": 1}\n```\n"
+  },
+  {
+   "answer_file": {
+    "n": "one"
+   },
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "one"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "schema-bare-dict-not-fenced",
+   "text": "{\"n\": \"one\"}\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": [
+     1
+    ]
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "schema-fence-list",
+   "text": "```json\n[1]\n```\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "good"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "schema-fence-last-broken-declines",
+   "text": "```json\n{\"n\": \"good\"}\n```\nthen:\n```json\n{\"n\": },\n```\n"
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "result_len": 262155
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "oversized-prose-with-trailing-object",
+   "pad": {
+    "chunk": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "tail": " {\"n\": \"b\"}\n",
+    "times": 64
+   }
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "refused",
+    "reason": "scan-skipped"
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "oversized-broken-fence",
+   "pad": {
+    "chunk": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "tail": " ```json\n{\"n\": },\n```\n",
+    "times": 64
+   }
+  },
+  {
+   "answer_file": null,
+   "clean": {
+    "kind": "answer",
+    "value": {
+     "n": "b"
+    }
+   },
+   "death": null,
+   "death_schema": null,
+   "name": "at-limit-prose-with-trailing-object",
+   "pad": {
+    "chunk": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "tail": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy {\"n\": \"b\"}\n",
+    "times": 63
+   }
+  }
+ ],
+ "generator": "parity/gen/harvest_cases.py",
+ "no_fence_error": "no json fence found",
+ "prompt": [
+  {
+   "kind": "shape",
+   "len": 71,
+   "name": "shape-small-schema",
+   "note": "\n\n## Required answer shape\n```json\n{\"properties\":{\"n\":{\"type\":\"string\"}},\"required\":[\"n\"],\"type\":\"object\"}\n```",
+   "schema": {
+    "properties": {
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ],
+    "type": "object"
+   },
+   "slimmed": false
+  },
+  {
+   "kind": "shape",
+   "len": 3999,
+   "name": "shape-under-cap",
+   "note": "\n\n## Required answer shape\n```json\n{\"properties\":{\"n\":{\"description\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"type\":\"string\"}},\"type\":\"object\"}\n```",
+   "schema": {
+    "properties": {
+     "n": {
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "slimmed": false
+  },
+  {
+   "kind": "shape",
+   "len": 4000,
+   "name": "shape-at-cap",
+   "note": "\n\n## Required answer shape\n```json\n{\"properties\":{\"n\":{\"description\":\"ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"type\":\"string\"}},\"type\":\"object\"}\n```",
+   "schema": {
+    "properties": {
+     "n": {
+      "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "slimmed": false
+  },
+  {
+   "kind": "shape",
+   "len": 4001,
+   "name": "shape-over-cap",
+   "note": "\n\n## Required answer shape\n```json\n{\"required\":[],\"properties\":{\"n\":null}}\n```",
+   "schema": {
+    "properties": {
+     "n": {
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "slimmed": true
+  },
+  {
+   "kind": "shape",
+   "len": 0,
+   "name": "shape-empty-schema",
+   "note": "",
+   "schema": {},
+   "slimmed": false
+  },
+  {
+   "kind": "contract",
+   "name": "contract-typed-keys",
+   "schema": {
+    "properties": {
+     "m": {},
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "m"
+    ],
+    "type": "object"
+   },
+   "text": "Reply with ONLY a fenced ```json block whose keys are: n, m (types: n=string, m=any)."
+  },
+  {
+   "kind": "contract",
+   "name": "contract-without-properties",
+   "schema": {
+    "required": [
+     "a",
+     "b"
+    ],
+    "type": "object"
+   },
+   "text": "Reply with ONLY a fenced ```json block whose keys are: a, b (types: a=any, b=any)."
+  },
+  {
+   "kind": "contract",
+   "name": "contract-non-dict-property-is-any",
+   "schema": {
+    "properties": {
+     "a": 5,
+     "b": "x"
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   },
+   "text": "Reply with ONLY a fenced ```json block whose keys are: a, b (types: a=any, b=any)."
+  },
+  {
+   "kind": "contract",
+   "name": "contract-blank-and-non-string-keys-dropped",
+   "schema": {
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "",
+     "a",
+     5,
+     null
+    ]
+   },
+   "text": "Reply with ONLY a fenced ```json block whose keys are: a (types: a=string)."
+  },
+  {
+   "kind": "contract",
+   "name": "contract-empty-required",
+   "schema": {
+    "properties": {
+     "n": {}
+    },
+    "required": [],
+    "type": "object"
+   },
+   "text": ""
+  },
+  {
+   "kind": "contract",
+   "name": "contract-no-required-key",
+   "schema": {
+    "properties": {
+     "n": {}
+    },
+    "type": "object"
+   },
+   "text": ""
+  },
+  {
+   "kind": "contract",
+   "name": "contract-empty-schema",
+   "schema": {},
+   "text": ""
+  },
+  {
+   "kind": "shape",
+   "len": 2994,
+   "name": "shape-2994-whole",
+   "note": "\n\n## Required answer shape\n```json\n{\"properties\":{\"n\":{\"description\":\"ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"type\":\"string\"}},\"type\":\"object\"}\n```",
+   "schema": {
+    "properties": {
+     "n": {
+      "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "slimmed": false
+  },
+  {
+   "kind": "shape",
+   "len": 4500,
+   "name": "shape-4500-slim-nulls",
+   "note": "\n\n## Required answer shape\n```json\n{\"required\":[],\"properties\":{\"n\":null}}\n```",
+   "schema": {
+    "properties": {
+     "n": {
+      "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "slimmed": true
+  },
+  {
+   "kind": "shape",
+   "len": 2100,
+   "name": "shape-array-2100-whole",
+   "note": "\n\n## Required answer shape\n```json\n{\"items\":{\"properties\":{\"n\":{\"description\":\"ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"type\":\"string\"}},\"required\":[\"n\"],\"type\":\"object\"},\"type\":\"array\"}\n```",
+   "schema": {
+    "items": {
+     "properties": {
+      "n": {
+       "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+       "type": "string"
+      }
+     },
+     "required": [
+      "n"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "slimmed": false
+  }
+ ],
+ "prompt_cap": 4000,
+ "ref_commit": "74a5e0bbfce3fa44aff38b706e6f0f7a7c723d9b",
+ "reference": "wf.py extract_json / _harvest_death / _harvest_workdir parse gate; wfcommon.validate; wf.py schema_prompt_block + derived_contract at the rebound cap 4000",
+ "scan_max_bytes": 262144,
+ "tool_call_error": "reply is a serialized tool call rendered as text (tool-call-as-text; typed malformed turn; not harvestable)",
+ "validate": [
+  {
+   "answer": "x",
+   "issues": [],
+   "name": "enum-empty-ignored",
+   "schema": {
+    "enum": []
+   }
+  },
+  {
+   "answer": "b",
+   "issues": [],
+   "name": "enum-heterogeneous-ignored",
+   "schema": {
+    "enum": [
+     "a",
+     1
+    ]
+   }
+  },
+  {
+   "answer": "stop",
+   "issues": [
+    "$: not an allowed value (got 'stop'; allowed: 'go', 'no')"
+   ],
+   "name": "enum-miss-names-the-domain",
+   "schema": {
+    "enum": [
+     "go",
+     "no"
+    ]
+   }
+  },
+  {
+   "answer": "go",
+   "issues": [],
+   "name": "enum-hit",
+   "schema": {
+    "enum": [
+     "go",
+     "no"
+    ]
+   }
+  },
+  {
+   "answer": true,
+   "issues": [],
+   "name": "enum-bool-never-hits-the-integer-rung",
+   "schema": {
+    "enum": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "answer": 1.0,
+   "issues": [],
+   "name": "enum-integral-float-hits-its-rung",
+   "schema": {
+    "enum": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "answer": 2,
+   "issues": [
+    "$: not an allowed value (got 2; allowed: 0, 1)"
+   ],
+   "name": "enum-integer-miss",
+   "schema": {
+    "enum": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [
+    "$: expected at least 2 item(s), got [1] (1 items)"
+   ],
+   "name": "minitems-violated",
+   "schema": {
+    "minItems": 2,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [
+    1,
+    2
+   ],
+   "issues": [],
+   "name": "minitems-exactly-met",
+   "schema": {
+    "minItems": 2,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [],
+   "name": "minitems-on-an-untyped-list-ignored",
+   "schema": {
+    "minItems": 2
+   }
+  },
+  {
+   "answer": {
+    "a": 1
+   },
+   "issues": [],
+   "name": "minitems-on-a-non-list-ignored",
+   "schema": {
+    "minItems": 2,
+    "type": "object"
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [],
+   "name": "minitems-fractional-float-ignored",
+   "schema": {
+    "minItems": 1.5,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [],
+   "issues": [],
+   "name": "minitems-bool-floor-ignored",
+   "schema": {
+    "minItems": true,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [],
+   "issues": [],
+   "name": "minitems-negative-ignored",
+   "schema": {
+    "minItems": -1,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [
+    1,
+    2
+   ],
+   "issues": [
+    "$: expected at most 1 item(s), got [1, 2] (2 items)"
+   ],
+   "name": "maxitems-violated",
+   "schema": {
+    "maxItems": 1,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [
+    1,
+    2
+   ],
+   "issues": [],
+   "name": "maxitems-exactly-met",
+   "schema": {
+    "maxItems": 2,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [],
+   "name": "maxitems-on-an-untyped-list-ignored",
+   "schema": {
+    "maxItems": 0
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [],
+   "name": "maxitems-negative-ignored",
+   "schema": {
+    "maxItems": -1,
+    "type": "array"
+   }
+  },
+  {
+   "answer": [
+    2
+   ],
+   "issues": [],
+   "name": "maxitems-fractional-float-ignored",
+   "schema": {
+    "maxItems": 1.5,
+    "type": "array"
+   }
+  },
+  {
+   "answer": "ab",
+   "issues": [
+    "$: expected at least 3 non-blank char(s), got 2: 'ab'"
+   ],
+   "name": "minlength-violated",
+   "schema": {
+    "minLength": 3,
+    "type": "string"
+   }
+  },
+  {
+   "answer": "  ab  ",
+   "issues": [
+    "$: expected at least 3 non-blank char(s), got 2: '  ab  '"
+   ],
+   "name": "minlength-blank-padding-does-not-count",
+   "schema": {
+    "minLength": 3,
+    "type": "string"
+   }
+  },
+  {
+   "answer": "ab  c",
+   "issues": [],
+   "name": "minlength-inner-blanks-count",
+   "schema": {
+    "minLength": 3,
+    "type": "string"
+   }
+  },
+  {
+   "answer": 5,
+   "issues": [
+    "$: expected string, got 5"
+   ],
+   "name": "minlength-on-a-non-string-is-only-the-type-error",
+   "schema": {
+    "minLength": 3,
+    "type": "string"
+   }
+  },
+  {
+   "answer": "",
+   "issues": [],
+   "name": "minlength-zero-met-by-blank",
+   "schema": {
+    "minLength": 0,
+    "type": "string"
+   }
+  },
+  {
+   "answer": "3",
+   "issues": [
+    "$: expected number, got '3'"
+   ],
+   "name": "number-rejects-a-string",
+   "schema": {
+    "type": "number"
+   }
+  },
+  {
+   "answer": null,
+   "issues": [
+    "$: expected number, got None"
+   ],
+   "name": "number-rejects-null",
+   "schema": {
+    "type": "number"
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [
+    "$: expected number, got [1] (1 items)"
+   ],
+   "name": "number-rejects-a-list",
+   "schema": {
+    "type": "number"
+   }
+  },
+  {
+   "answer": {},
+   "issues": [
+    "$: expected number, got {}"
+   ],
+   "name": "integer-rejects-an-object",
+   "schema": {
+    "type": "integer"
+   }
+  },
+  {
+   "answer": 2.0,
+   "issues": [],
+   "name": "integer-accepts-an-integral-float",
+   "schema": {
+    "type": "integer"
+   }
+  },
+  {
+   "answer": 2.5,
+   "issues": [
+    "$: expected number, got 2.5"
+   ],
+   "name": "integer-rejects-a-fraction",
+   "schema": {
+    "type": "integer"
+   }
+  },
+  {
+   "answer": 1,
+   "issues": [
+    "$: expected boolean, got 1"
+   ],
+   "name": "boolean-rejects-a-number",
+   "schema": {
+    "type": "boolean"
+   }
+  },
+  {
+   "answer": [
+    1
+   ],
+   "issues": [
+    "$: expected object, got [1] (1 items)"
+   ],
+   "name": "object-rejects-a-list",
+   "schema": {
+    "type": "object"
+   }
+  },
+  {
+   "answer": [
+    "a",
+    2
+   ],
+   "issues": [
+    "$[1]: expected string, got 2"
+   ],
+   "name": "items-errors-carry-their-index",
+   "schema": {
+    "items": {
+     "type": "string"
+    },
+    "minItems": 1,
+    "type": "array"
+   }
+  },
+  {
+   "answer": {
+    "a": {
+     "b": 1
+    }
+   },
+   "issues": [
+    "$.a.b: expected string, got 1"
+   ],
+   "name": "nested-properties-carry-their-path",
+   "schema": {
+    "properties": {
+     "a": {
+      "properties": {
+       "b": {
+        "type": "string"
+       }
+      },
+      "type": "object"
+     }
+    },
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "count": 2,
+    "proposal": "p"
+   },
+   "issues": [
+    "$: missing required 'id' (you wrote 'proposal'? the schema needs 'id')"
+   ],
+   "name": "rename-short-name-names-the-one-typed-sibling",
+   "schema": {
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "count": 2,
+    "proposal": 3
+   },
+   "issues": [
+    "$: missing required 'id' (the object has {'count', 'proposal'})"
+   ],
+   "name": "rename-short-name-refuses-the-ambiguous-pair",
+   "schema": {
+    "properties": {
+     "id": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "count": "x",
+    "proposal": 3
+   },
+   "issues": [
+    "$: missing required 'id' (you wrote 'proposal'? the schema needs 'id')"
+   ],
+   "name": "rename-short-name-picks-the-typed-sibling",
+   "schema": {
+    "properties": {
+     "id": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "other": "x"
+   },
+   "issues": [
+    "$: missing required 'id' (you wrote 'other'? the schema needs 'id')"
+   ],
+   "name": "rename-through-a-null-property-schema-still-suggests",
+   "schema": {
+    "properties": {
+     "id": null
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "zz": 1
+   },
+   "issues": [
+    "$: missing required 'score' (the object has {'zz'})"
+   ],
+   "name": "rename-no-similarity-keeps-the-object-shape",
+   "schema": {
+    "properties": {},
+    "required": [
+     "score"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "aaaaaaaa_total": "a",
+    "bbbbbbbb_total": "b"
+   },
+   "issues": [
+    "$: missing required 'total' (you wrote 'aaaaaaaa_total'? the schema needs 'total')"
+   ],
+   "name": "rename-substring-rule-takes-the-shortest-first-name",
+   "schema": {
+    "properties": {
+     "total": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "total"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "team": "x"
+   },
+   "issues": [
+    "$: missing required 'aa' (you wrote 'team'? the schema needs 'aa')"
+   ],
+   "name": "rename-short-name-suggestion-survives-a-candidate-without-similarity",
+   "schema": {
+    "properties": {
+     "aa": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "aa"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "a": "s",
+    "account": "x",
+    "coun": 1
+   },
+   "issues": [
+    "$: missing required 'count' (the object has {'a', 'account', 'coun'})"
+   ],
+   "name": "rename-best-candidate-fails-the-type-so-no-suggestion",
+   "schema": {
+    "properties": {
+     "count": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "count"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "mean_rank": 1
+   },
+   "issues": [
+    "$: missing required 'mean_ranking' (you wrote 'mean_rank'? the schema needs 'mean_ranking')"
+   ],
+   "name": "rename-ratio-names-the-candidate-whole-not-its-first-letter",
+   "schema": {
+    "properties": {
+     "mean_ranking": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "mean_ranking"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "lists": [
+     1
+    ]
+   },
+   "issues": [
+    "$: missing required 'items' (the object has {'lists'})"
+   ],
+   "name": "rename-ratio-scores-the-candidate-against-the-name",
+   "schema": {
+    "properties": {
+     "items": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "items": [
+     1
+    ]
+   },
+   "issues": [
+    "$: missing required 'lists' (you wrote 'items'? the schema needs 'lists')"
+   ],
+   "name": "rename-ratio-cutoff-is-inclusive-and-not-symmetric",
+   "schema": {
+    "properties": {
+     "lists": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "lists"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "cate": "x",
+    "rate": "y"
+   },
+   "issues": [
+    "$: missing required 'date' (you wrote 'rate'? the schema needs 'date')"
+   ],
+   "name": "rename-ratio-tie-names-the-alphabetically-last-candidate",
+   "schema": {
+    "properties": {
+     "date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "date"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "answer": {
+    "other": "x"
+   },
+   "decided": [
+    "$.properties.id: property schema must be an object",
+    "$: missing required 'id' (the object has {'other'})"
+   ],
+   "name": "rename-truthy-non-object-property-schema-is-refused-as-a-schema",
+   "raises": "AttributeError",
+   "schema": {
+    "properties": {
+     "id": "note"
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   },
+   "why": "the reference raises AttributeError on this declaration, so there is no verdict to pin; the door's refusal of the declaration is the outcome that reproduces its own"
+  },
+  {
+   "answer": {
+    "name": "x"
+   },
+   "decided": [
+    "$.properties.id: property schema must be an object",
+    "$: missing required 'id' (the object has {'name'})"
+   ],
+   "issues": [
+    "$: missing required 'id' (the object has {'name'})"
+   ],
+   "name": "rename-truthy-non-object-schema-is-refused-without-an-extra-key",
+   "schema": {
+    "properties": {
+     "id": "note",
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   },
+   "why": "the reference answers this one without reading the fragment (`if not extra` returns first), so the recorded refusal is ours: the schema is as broken here as in the case above, and a refusal that depends on difflib finding a candidate would be luck"
+  },
+  {
+   "answer": {
+    "id": "y"
+   },
+   "decided": [
+    "$.properties.id: property schema must be an object"
+   ],
+   "name": "type-rung-truthy-non-object-property-schema-refused",
+   "raises": "AttributeError",
+   "schema": {
+    "properties": {
+     "id": "note"
+    },
+    "type": "object"
+   },
+   "why": "the reference raises on `props.get(k, {}).get(\"type\")` here, so the type rung answers nothing at all: the declared type cannot be read, and the refusal is of the schema"
+  },
+  {
+   "answer": {
+    "a": {
+     "b": 1
+    }
+   },
+   "decided": [
+    "$.a.properties.b: property schema must be an object"
+   ],
+   "name": "type-rung-nested-truthy-non-object-schema-carries-its-path",
+   "raises": "AttributeError",
+   "schema": {
+    "properties": {
+     "a": {
+      "properties": {
+       "b": "note"
+      },
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "why": "same refusal, and the path is the fragment's own: the door reports a nested one as `<field>.properties.<key>` too, so the reader can find the broken declaration"
+  },
+  {
+   "answer": {
+    "id": "y"
+   },
+   "decided": [],
+   "name": "type-rung-falsy-property-schema-declares-nothing",
+   "raises": "AttributeError",
+   "schema": {
+    "properties": {
+     "id": null
+    },
+    "type": "object"
+   },
+   "why": "the reference raises on `None.get(\"type\")` here, but its own `or {}` (7479) says what a falsy fragment means: an unspecified property, which refuses no value and vouches for any rename — the reading the null case above already records"
+  },
+  {
+   "answer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "issues": [
+    "$: expected number, got 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+   ],
+   "name": "fmt-names-a-long-string-truncated",
+   "schema": {
+    "type": "number"
+   }
+  },
+  {
+   "answer": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "issues": [
+    "$: expected string, got [1, 2, 3, ...] (4 items)"
+   ],
+   "name": "fmt-names-a-list-by-its-shape",
+   "schema": {
+    "type": "string"
+   }
+  },
+  {
+   "answer": {
+    "k0": 0,
+    "k1": 1,
+    "k2": 2,
+    "k3": 3,
+    "k4": 4,
+    "k5": 5,
+    "k6": 6,
+    "k7": 7,
+    "k8": 8,
+    "k9": 9
+   },
+   "issues": [
+    "$: expected string, got {'k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', ...} (only 10 keys)"
+   ],
+   "name": "fmt-names-a-wide-dict-by-eight-keys",
+   "schema": {
+    "type": "string"
+   }
+  },
+  {
+   "answer": {
+    "k0": 0,
+    "k1": 1,
+    "k2": 2,
+    "k3": 3,
+    "k4": 4,
+    "k5": 5,
+    "k6": 6,
+    "k7": 7
+   },
+   "issues": [
+    "$: expected string, got {'k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7'}"
+   ],
+   "name": "fmt-counts-an-exactly-eight-key-dict",
+   "schema": {
+    "type": "string"
+   }
+  },
+  {
+   "answer": {
+    "k0": 0,
+    "k1": 1,
+    "k2": 2,
+    "k3": 3,
+    "k4": 4,
+    "k5": 5,
+    "k6": 6
+   },
+   "issues": [
+    "$: expected string, got {'k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6'}"
+   ],
+   "name": "fmt-names-a-seven-key-dict-without-a-count",
+   "schema": {
+    "type": "string"
+   }
+  },
+  {
+   "answer": {
+    "a": 1
+   },
+   "issues": [],
+   "name": "empty-schema-has-no-shape-to-fail",
+   "schema": {}
+  },
+  {
+   "answer": {
+    "a": 1
+   },
+   "issues": [],
+   "name": "no-schema-at-all",
+   "schema": null
+  }
+ ]
+}

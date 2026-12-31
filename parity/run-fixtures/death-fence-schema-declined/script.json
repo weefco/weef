@@ -1,0 +1,15 @@
+{
+ "agents": {
+  "bad": {
+   "exit": 3,
+   "reply": "```json\n{\"code\": \"not-a-number\"}\n```\n",
+   "stderr": "boom"
+  },
+  "good": {
+   "exit": 3,
+   "reply": "```json\n{\"code\": 7}\n```\n",
+   "stderr": "boom"
+  }
+ },
+ "node_timeout": 20
+}

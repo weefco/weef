@@ -1,0 +1,15 @@
+{
+ "agents": {
+  "after": {
+   "answer": {
+    "n": "after"
+   }
+  },
+  "n": {
+   "answer": {
+    "note": "no code here"
+   }
+  }
+ },
+ "node_timeout": 20
+}

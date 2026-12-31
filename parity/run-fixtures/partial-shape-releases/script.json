@@ -1,0 +1,17 @@
+{
+ "agents": {
+  "d": {
+   "answer": {
+    "n": "d"
+   }
+  },
+  "p": {
+   "answer": {
+    "n": "p"
+   },
+   "exit": 1,
+   "stderr": "died after the answer"
+  }
+ },
+ "node_timeout": 20
+}

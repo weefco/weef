@@ -1,0 +1,1 @@
+{"name":"stopme","nodes":[{"goal":"OK","id":"a","type":"agent"},{"after":["a"],"id":"hold","type":"gate","wait":{"wait_s":30}},{"after":["hold"],"goal":"OK","id":"b","type":"agent"}]}

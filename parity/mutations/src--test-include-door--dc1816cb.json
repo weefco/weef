@@ -1,0 +1,1 @@
+{"name":"scratchlib","nodes":[{"goal":"work in /tmp/wf-inc-shared keep {run.VERDICT}","id":"work","type":"agent"}]}

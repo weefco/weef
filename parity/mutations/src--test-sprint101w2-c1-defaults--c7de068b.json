@@ -1,0 +1,1 @@
+{"defaults":{"bogus":1,"max_turns":0},"name":"bad-d","nodes":[{"goal":"x","id":"a","type":"agent"}]}

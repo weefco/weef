@@ -1,0 +1,29 @@
+{
+ "item_concurrency": 1,
+ "name": "fanout-quorum-partial-not-served",
+ "nodes": [
+  {
+   "fanout": {
+    "goal": "do {item} at {index}",
+    "items": [
+     "p",
+     "q",
+     "r",
+     "s"
+    ],
+    "quorum": 2
+   },
+   "id": "fan",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fan"
+   ],
+   "goal": "after",
+   "id": "after",
+   "type": "agent"
+  }
+ ],
+ "result": "after"
+}

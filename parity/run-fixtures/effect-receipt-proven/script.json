@@ -1,0 +1,13 @@
+{
+ "agents": {
+  "writer": {
+   "answer": {
+    "n": "writer"
+   },
+   "files": {
+    "notes/a.md": "seed"
+   }
+  }
+ },
+ "node_timeout": 20
+}

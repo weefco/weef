@@ -1,0 +1,27 @@
+{
+ "events_order": [
+  "node.finished a",
+  "gate.held g",
+  "gate.expired g"
+ ],
+ "nodes": {
+  "a": {
+   "output": {
+    "n": "a"
+   },
+   "status": "done",
+   "type": "agent"
+  },
+  "b": {
+   "status": "pending",
+   "type": "agent"
+  },
+  "g": {
+   "status": "pending",
+   "type": "gate"
+  }
+ },
+ "runner_exit": "crashed (no exit record)",
+ "skipped": [],
+ "verdict": "held"
+}

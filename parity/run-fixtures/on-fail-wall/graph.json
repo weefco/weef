@@ -1,0 +1,52 @@
+{
+ "name": "on-fail-wall",
+ "nodes": [
+  {
+   "goal": "cap",
+   "id": "cap",
+   "on_fail": "fb",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "cap"
+   ],
+   "goal": "fb",
+   "id": "fb",
+   "type": "agent"
+  },
+  {
+   "goal": "wall",
+   "id": "wall",
+   "on_fail": "skip",
+   "retry": {
+    "bounded": 0
+   },
+   "timeout": 2,
+   "type": "agent"
+  },
+  {
+   "after": [
+    "wall"
+   ],
+   "goal": "dep",
+   "id": "dep",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "fb"
+   ],
+   "goal": "next",
+   "id": "next",
+   "type": "agent"
+  },
+  {
+   "goal": "post",
+   "id": "post",
+   "type": "agent"
+  }
+ ],
+ "on_exit": "post",
+ "result": "next"
+}

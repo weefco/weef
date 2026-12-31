@@ -1,0 +1,20 @@
+{
+ "name": "partial-shape-releases",
+ "nodes": [
+  {
+   "goal": "p",
+   "id": "p",
+   "shape": "review",
+   "type": "agent"
+  },
+  {
+   "after": [
+    "p"
+   ],
+   "goal": "d",
+   "id": "d",
+   "type": "agent"
+  }
+ ],
+ "result": "d"
+}
