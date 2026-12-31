@@ -22,8 +22,8 @@ weef is no sandbox. It runs your harness and lets its agents work with your righ
   itself.
 - `read_only` holds as far as the harness holds it. Claude Code gets `--tools Read,Grep,Glob` and `--strict-mcp-config`, Codex
   runs in its read-only sandbox without your `config.toml`, Pi gets `--tools read,grep,find,ls`, and Hermes Agent is kept to
-  reading by its weef plugin, which answers `hermes weef-plugin` with `fences: true` where it is loaded for the home or
-  profile that runs the step. A plugin that does not answer is refused, whatever it is called. Pi Durable gets only its
-  `read` tool. Arguments of your own that you gave an adapter come last, and can lift it.
+  reading by a plugin that is not part of this repository, hermes-workflows from its version 3.0 on. The adapter asks for it
+  with `hermes weef-plugin`, in the home or profile that runs the step. Without the answer `fences: true` the step is
+  refused. Pi Durable gets only its `read` tool. Arguments of your own that you gave an adapter come last, and can lift it.
 - `~/.weef` (or `WEEF_HOME`) is where everything a run knows is kept, in plain text and for its owner alone: the folder is made
   `0700`, and it holds the prompts, the answers, the tool output and the values given at launch.

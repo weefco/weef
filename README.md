@@ -8,23 +8,25 @@ Then weef runs the graph. Code decides what happens next, not a model. The engin
 
 You use it from the agent session that you already have open. Ask for something like this:
 
-> Use weef to review the last ten commits side by side. Show me the findings and ask me which ones to fix. Then fix those and run the tests.
+> Use weef to move every service in this repository to Node 26. First find all services and what stands in the way of each. Show me the risky ones and ask which to leave out. Then upgrade the others side by side, one agent for each service, and have a second agent review each change. Repair what the reviews reject. Wait until CI is green, and ask me before you merge.
+
+Your agent turns this into one graph: a search, a question to you, an upgrade and a review for each service that the search finds, a repair that runs only when a review rejects something, a wait for CI, and a last question before the merge.
 
 - **The agent writes a workflow for this one job.** It writes the graph, checks it with `weef validate` and starts it with `weef run`. The language fits on one page, [a skill for agents](packages/core/skills/weef-graphs/SKILL.md) that people can read too.
 - **The run reports back.** It works in the background while the session does something else. weef tells the session when a question comes up, when a step fails and when the run is over. The session can look at every step at any time and answer a question. It can also send a text to an agent at work, or change the plan of a run that is under way.
-- **Good workflows are kept.** `weef save` puts a graph, or the graph of a run that went well, into your library. `weef run --from <name>` starts it again, with new values. weef brings [some along](packages/host/library/general/README.md), such as `general/pr-review-light` and `general/issue-triage`.
-- **One install serves all your harnesses.** A harness is the program that runs an agent: Claude Code, Codex, Pi or Hermes Agent. weef starts agents through an adapter for each one. All harnesses on a machine share one engine, one library and one list of runs.
+- **You can save a workflow and use it again.** `weef save` puts a graph, or the graph of an earlier run, into your library. `weef run --from <name>` starts it again, with new values. weef also comes with [graphs to start from](packages/host/library/general/README.md), such as `general/pr-review-light` and `general/issue-triage`.
+- **One install serves all your harnesses.** A harness is the program that runs an agent, such as Claude Code or Codex. weef starts agents through an adapter for each harness. [Five adapters](#the-harnesses) are ready, and you can write one for any other. All harnesses on a machine share one engine, one library and one list of runs.
 - **The session and the workers are separate choices.** A Pi session can start a run whose agents are Codex or Hermes. A Codex session can start one whose agents are Pi. You can also start a run yourself in a shell and name the harness with `--on`. All agents of one run work on the same harness.
 - **You can build your own client on it.** Every command prints one JSON object. `weef mcp` serves the same requests as an MCP tool, and `weef ask` takes them as JSON on stdin. A program that draws runs as they work reads them with the module `weef/watch`.
 
-Do not use weef for one question to one model, or for a conversation that you have by hand. Your harness does that without it.
+Let your agent use weef for work that is too long or too complex for one session. That is work with many steps that depend on each other, a fan-out over dozens of items, branches that follow from a result, or approvals by a person. Save the workflows that you will need again, and every agent on the machine can run them, whichever harness it uses.
 
 ## What it needs
 
 - Bun 1.5.0 or newer, on Linux or macOS. Install it with `curl -fsSL https://bun.com/install | bash` ([Bun's instructions](https://bun.com/docs/installation)).
 - One of the [harnesses](#the-harnesses) below, and your login for it.
 
-The adapters were tested with Claude Code 2.1.358, Pi Durable 1.12.0 and Hermes Agent 1.0.3. For the Codex CLI and the Pi coding agent, the tested version was not recorded.
+The adapters were tested with Claude Code 2.1.358, Codex 0.180.0, Pi 1.12.0, Pi Durable 1.12.0 and Hermes Agent 1.0.3.
 
 ## Install
 
@@ -44,7 +46,7 @@ claude mcp add --scope user weef -- weef mcp
 codex mcp add weef -- weef mcp
 ```
 
-A session of Pi or Hermes Agent runs the `weef` command in its shell. A plugin that builds weef into Hermes Agent is not published yet.
+A session of Pi or Hermes Agent runs the `weef` command in its shell.
 
 The session that starts a run owns it. Over MCP, it gets the news of its runs with the reply to its next call. In a shell, it asks with `weef wait <run>` or `weef inbox`. To a session of Hermes Agent, weef sends the news at once.
 
@@ -102,7 +104,7 @@ To have the machine do this by itself, set a timer that calls `weef tick` every 
 - **Codex**: [`adapters/codex`](adapters/codex) (`@weefco/weef-codex`).
 - **Pi coding agent**: [`adapters/pi`](adapters/pi) (`@weefco/weef-pi`). This is the shortest adapter to read.
 - **Pi Durable**: [`adapters/pi-durable`](adapters/pi-durable) (`@weefco/weef-pi-durable`). This harness is a library, and [its README](adapters/pi-durable/README.md) says how to set up a model.
-- **Hermes Agent**: [`adapters/hermes`](adapters/hermes) (`@weefco/weef-hermes`).
+- **Hermes Agent**: [`adapters/hermes`](adapters/hermes) (`@weefco/weef-hermes`). This is the adapter only. The plugin that gives sessions of Hermes Agent a `workflow` tool is a project of its own, [hermes-workflows](https://github.com/jacobhausler/hermes-workflows), which moves to weef with its version 3.0.
 
 You can add another harness. If it is a program that reads a prompt on stdin and prints what it does, its adapter is one file: see [`docs/ADAPTERS.md`](docs/ADAPTERS.md). If it is a library, build on the engine: see [`packages/core/README.md`](packages/core/README.md). weef finds the adapters that are installed beside it. Add one from elsewhere with `weef harnesses --add <module>`.
 
@@ -145,7 +147,7 @@ bun test --timeout 300000 <file>   # one test file
 
 To run weef from a clone, call `packages/host/src/cli.ts`. It finds the adapters of the clone.
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) has the rules for a pull request and what CI checks. [`docs/ARCH.md`](docs/ARCH.md) explains how the engine works. If you come from hermes-workflows, [`docs/DIFFERENCES.md`](docs/DIFFERENCES.md) lists what weef does differently.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) has the rules for a pull request and what CI checks. [`docs/ARCH.md`](docs/ARCH.md) explains how the engine works.
 
 ## Security
 
