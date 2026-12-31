@@ -1,6 +1,8 @@
 # weef
 
-weef runs workflow graphs of agents on the harness you already have: Claude Code, Codex, Pi or Hermes Agent. A graph is one JSON file: steps for agents, questions for people, checks, fan-outs, and what waits for what. weef checks it before anything starts, runs it in the background, and goes on after a crash.
+weef lets AI agents write their own workflows, and runs them on the harness you already have: Claude Code, Codex, Pi or Hermes Agent.
+
+An agent describes a job as a graph (a DAG) in one JSON file: agents, questions for people, fan-outs over a list, commands and waits. weef checks the graph before anything starts, runs it in the background, tells the session that started it when a question comes up or a step fails, and goes on after a crash. A workflow that went well is saved and run again, from any harness on the same machine.
 
 ```sh
 bun add -g weef @weefco/weef-claude
