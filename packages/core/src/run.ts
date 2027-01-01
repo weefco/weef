@@ -160,7 +160,7 @@ export type Receipt =
       readonly step?: NodeId;
       /** `kill`, `stop`, `amend`: what it ended, by step and item; stored receipts hold a child key (`a#0`) here. */
       readonly ended?: readonly (EndedStep | string)[];
-      /** `kill`, `stop`: what follows when nothing was at work. */
+      /** `kill`, `stop`: what follows when it ended nothing. */
       readonly says?: string;
       /** `amend`, `retry`: the steps that start over, each once the steps before it let it. */
       readonly again?: readonly NodeId[];

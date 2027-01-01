@@ -13,19 +13,23 @@ import { readingEdges } from "./inputs.ts";
 import { readView } from "./plan.ts";
 import { unmetPartial } from "./release.ts";
 import { idsOf, refNodeId } from "./resolve.ts";
-import { decodeWave, encodeWave, liveChildOf, putRow, type ChildKey, type LiveChild, type Paid, type RunWave, type WaveState } from "./run-state.ts";
+import { decodeWave, dropLive, encodeWave, liveChildOf, putRow, type ChildKey, type LiveChild, type Paid, type RunWave, type WaveState } from "./run-state.ts";
 import { abortedBy, closerText, recordFrom, served, type NodeRecord } from "./state.ts";
 
 /** What a child that is still at work has metered by now. */
 export type Spent = (child: ChildKey) => Paid;
 
-/** A run with nothing at work, in which only `on_exit` still starts; what was at work leaves no record, so an amendment may start
- * it again. */
-export function stopped(stored: RunWave, graph: Graph, spent: Spent): RunWave {
+/** A run with nothing at work but its `on_exit` step, when that is among the `begun`, and in which only that step still starts; what
+ * else was at work leaves no record, so an amendment may start it again. */
+export function stopped(stored: RunWave, graph: Graph, begun: readonly ChildKey[], spent: Spent): RunWave {
   const wave = decodeWave(stored, graph);
-  for (const child of wave.live.values()) payLive(wave, child, spent);
+  for (const child of [...wave.live.values()]) {
+    if (child.node.id === graph.on_exit && begun.includes(child.childKey)) continue;
+    payLive(wave, child, spent);
+    dropLive(wave, child);
+  }
   wave.drain.clear();
-  return encodeWave(settled({ ...wave, live: new Map(), stopped: true }, []));
+  return encodeWave(settled({ ...wave, stopped: true }, []));
 }
 
 const KILLED = settleChild({ death: { kind: "killed" } });

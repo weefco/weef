@@ -2,7 +2,7 @@ import { assert, choice, host, test, type Choice } from "@anomaly/tear/mbt";
 import { answerFence } from "../src/engine/answer.ts";
 import { runLaunch } from "../src/engine/run-state.ts";
 import type { JsonObject } from "../src/grammar/types.ts";
-import { hostEnv, amendment, spoke, tell, type Command, type ProbeResult, type Round, type Run } from "../src/index.ts";
+import { hostEnv, amendment, spoke, tell, view, type Command, type ProbeResult, type Round, type Run } from "../src/index.ts";
 import { openLaunch } from "../src/run.ts";
 
 import { readBack, running, want } from "./support/run-host.ts";
@@ -14,8 +14,9 @@ const GRAPH = {
     { id: "x", type: "exec", argv: ["/bin/sh", "-c", "do x"], parse: "json", after: ["a"] }, agent("last", { after: ["b", "fan", "tally", "x"] })],
   result: "last",
 } as const satisfies JsonObject;
-const STEPS = ["a", "fan", "b", "x"];
-const LAUNCH = runLaunch({ graph: GRAPH }, { model: { provider: "tear", modelId: "tear" }, restartLimit: 1, caps: { maxConcurrency: 3, maxItemConcurrency: 3 } });
+/** A run that soon comes to its `on_exit` step, and is told things then too. */
+const SHORT = { name: "short", nodes: [agent("a"), agent("bye")], on_exit: "bye" } as const satisfies JsonObject;
+const launchOf = (graph: JsonObject) => runLaunch({ graph }, { model: { provider: "tear", modelId: "tear" }, restartLimit: 1, caps: { maxConcurrency: 3, maxItemConcurrency: 3 } });
 const ENV = { ...hostEnv(), serves: { exec: true } } as const;
 
 /** What of a step an owner edits here. */
@@ -34,6 +35,8 @@ function batchOf(prompt: string): readonly Fold[] | undefined {
   const rows = JSON.parse(prompt.slice(from + "```json\n".length, to)) as { readonly index: number; readonly output?: { readonly gen?: number } }[];
   return rows.map((row) => ({ index: row.index, gen: row.output?.gen ?? 0 }));
 }
+/** What an agent has said, and how many tokens it has used by then. */
+const says = (text: string, tokens: number): Round["turns"] => spoke(text).map((turn) => ({ ...turn, inputTokens: tokens }));
 /** What a command leaves that printed this. */
 const left = (text: string, exit: number): ProbeResult =>
   ({ lastExit: null, stdoutTail: "", stderrTail: "", command: { kind: "ran", exit, timedOut: false, durationMs: 1, stdout: { bytes: text.length, head: text }, stderr: { bytes: 0, head: "" } } });
@@ -60,7 +63,7 @@ type Snap = {
 class Owner {
   nowMs = 1000;
   stored = "";
-  readonly rounds = new Map<string, { readonly key: string; readonly text: string; round: Round }>();
+  readonly rounds = new Map<string, { readonly key: string; readonly text: string; round: Round; used: number }>();
   /** The commands that the driver there is has started, and what each has left once it is gone. */
   readonly commands = new Map<string, { readonly step: string; readonly text: string; left?: ProbeResult }>();
   readonly inbox: Command[] = [];
@@ -79,8 +82,8 @@ class Owner {
   /** Which answer of its item each item of the fan-out has given last. */
   gens: number[] = [];
 
-  constructor() {
-    this.save(openLaunch(LAUNCH, "/run", this.host()));
+  constructor(graph: JsonObject) {
+    this.save(openLaunch(launchOf(graph), "/run", this.host()));
     this.act();
   }
 
@@ -122,7 +125,9 @@ class Owner {
     const at = /^fan#(\d+)/u.exec(id)?.[1];
     const gen = at === undefined || dies ? undefined : (this.gens[Number(at)] ?? 0) + 1;
     if (at !== undefined && gen !== undefined) this.gens[Number(at)] = gen;
-    sent.round = { state: "ended", endedAtMs: this.nowMs, turns: spoke(dies ? "no" : answerFence({ to: sent.text, ...(gen === undefined ? {} : { gen }) })).map((turn) => ({ ...turn, inputTokens: 5 })), ...(dies ? { death: { kind: "exit", code: 1, capture: "broke" } } : {}) };
+    // One that the run has let go, and whose driver died before it could end it, is heard no more.
+    if (want(this.run()).prompts.some((prompt) => prompt.id === id)) sent.used = 5;
+    sent.round = { state: "ended", endedAtMs: this.nowMs, turns: says(dies ? "no" : answerFence({ to: sent.text, ...(gen === undefined ? {} : { gen }) }), 5), ...(dies ? { death: { kind: "exit", code: 1, capture: "broke" } } : {}) };
   }
 
   exit(id: string, code: 0 | 1): void {
@@ -186,7 +191,7 @@ class Owner {
         continue;
       }
       if (this.running().some((other) => this.rounds.get(other)?.key.split("@")[0] === key.split("@")[0])) this.broken.push(`${id} while an earlier life of it runs`);
-      this.rounds.set(id, { key, text, round: { state: "running", turns: [] } });
+      this.rounds.set(id, { key, text, round: { state: "running", turns: says("so far", 2) }, used: 2 });
       const asked = key.startsWith(`${FOLD}#`) ? batchOf(text) : undefined;
       if (asked !== undefined && !this.told.has(id)) {
         this.told.add(id);
@@ -204,11 +209,17 @@ class Owner {
       rest.wake();
       if (rest.broken.length > 0) return rest.broken.join("; ");
       const { result } = want(rest.run());
-      if (result?.verdict === "done") return rest.answered();
+      if (result?.verdict === "done") return rest.counted() ?? rest.answered();
       if (result?.verdict === "failed") rest.tell("retry");
       if (result?.verdict === "stopped") rest.tell("amend");
     }
     return "never done";
+  }
+
+  /** Nothing when the run counts what its agents have used. */
+  counted(): string | undefined {
+    const [counts, used] = [view(this.run()).spend ?? 0, [...this.rounds.values()].reduce((total, sent) => total + sent.used, 0)];
+    return counts === used ? undefined : `the run counts ${String(counts)} tokens, and its agents have used ${String(used)}`;
   }
 
   /** Every step was last asked what the graph says now, and its answer is the one that is recorded. */
@@ -217,8 +228,8 @@ class Owner {
     type Row = { readonly item?: string; readonly status: string; readonly output?: unknown };
     const wrong = (graph as unknown as { nodes: Goal[] }).nodes.filter((node) => {
       const { id } = node;
-      // A consolidate step answers with a tally, not with a goal.
-      if (node.consolidate !== undefined) return false;
+      // A consolidate step answers with a tally, not with a goal. An `on_exit` step fails no run, so nobody asks it again.
+      if (node.consolidate !== undefined || id === graph["on_exit"]) return false;
       const record = (records as unknown as Record<string, Row & { readonly output: { readonly all_results?: readonly Row[] } }>)[id];
       // A fan-out may be done without an item that failed.
       const rows: readonly Row[] = record?.output.all_results?.filter(({ status }) => status === "done") ?? (record === undefined ? [] : [record]);
@@ -228,14 +239,14 @@ class Owner {
   }
 }
 
-export default test<Act, undefined, { owner: ReturnType<typeof owner> }>({
-  id: "told",
+const toldOf = (id: string, graph: JsonObject, steps: readonly string[]) => test<Act, undefined, { owner: ReturnType<typeof owner> }>({
+  id,
   description: "a run that is stopped, killed in parts, retried and amended, with its drivers dying, in any order",
   maxSteps: 40,
-  hosts: { owner: owner() },
+  hosts: { owner: owner(graph) },
   choices: (w): Choice<Act>[] => {
     const { running, commanding, told } = w.snapshots.owner;
-    const tellings: readonly Telling[] = told > 8 ? [] : ["stop", "retry", "retry whole", "retry", "amend", ...STEPS.flatMap((step) => [`kill ${step}`, `edit ${step}`] as const)];
+    const tellings: readonly Telling[] = told > 8 ? [] : ["stop", "retry", "retry whole", "retry", "amend", ...steps.flatMap((step) => [`kill ${step}`, `edit ${step}`] as const)];
     return [
       choice<Act>({ op: "wake" }, 10), choice<Act>({ op: "die", side: "before" }, 2), choice<Act>({ op: "die", side: "after" }, 2),
       ...running.flatMap((id) => [choice<Act>({ op: "end", id, dies: false }, 5), choice<Act>({ op: "end", id, dies: true })]),
@@ -261,9 +272,12 @@ export default test<Act, undefined, { owner: ReturnType<typeof owner> }>({
   },
 });
 
-function owner() {
+export default toldOf("told", GRAPH, ["a", "fan", "b", "x"]);
+export const short = toldOf("told-short", SHORT, ["a", "bye"]);
+
+function owner(graph: JsonObject) {
   return host<Owner & { ends?: string }, Act, null, Snap>({
-    open: () => new Owner(),
+    open: () => new Owner(graph),
     act: (app, act) => {
       if (act.op === "end") app.end(act.id, act.dies);
       else if (act.op === "exit") app.exit(act.id, act.code);

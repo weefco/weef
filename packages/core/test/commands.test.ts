@@ -29,6 +29,8 @@ function openedRun(graph: JsonObject, host: Host, runDir = "/tmp/weef-commands")
 class World {
   run: Run;
   nowMs = 1_000_000;
+  /** The agents that have a seat, where not all of them do. */
+  seats?: readonly string[];
   /** Every prompt that was ever sent, in order. */
   readonly sent: Prompt[] = [];
   readonly rounds: Record<string, Round> = {};
@@ -49,6 +51,7 @@ class World {
       nowMs: this.nowMs, draw: () => 0,
       files: { ...NO_FILES, read: (path) => this.files[path] === undefined ? undefined : Buffer.from(this.files[path]) },
       unkept: (promise) => "repo" in promise && this.dirty.has(promise.repo) ? "it has uncommitted changes" : undefined,
+      ...(this.seats === undefined ? {} : { seats: this.seats }),
     };
   }
   get view(): View { return view(this.run); }
@@ -161,6 +164,39 @@ test("a stopped run ends once its on_exit step has run, and that step runs once"
   world.amend(() => {});
   world.end("side#0@1").end("b#0@1").end("c#0@1");
   assert.equal(world.view.state === "over" && world.view.verdict, "done");
+});
+
+test("a stop leaves an `on_exit` step that is at work alone: what it costs counts once, and the receipt does not say that it ended", () => {
+  const world = new World({ name: "bye", budget: { tokens: 100 }, nodes: [agent("bye")], on_exit: "bye" });
+  world.says("bye#0", 30);
+  const receipt = world.tell({ do: "stop" });
+  world.end("bye#0", { ok: 1 }, 40);
+  assert.deepEqual([world.view.state === "over" && world.view.verdict, world.view.spend, world.sent.length], ["stopped", 40, 1]);
+  assert.deepEqual(receipt, { says: "the on_exit step goes on, and nothing more will start", revision: 0 });
+  world.amend((graph) => { graph.nodes.push(agent("more") as Record<string, JsonValue>); });
+  assert.deepEqual(world.atWork, ["more#0@1"], "a step was refused that the budget has room for");
+
+  const beside = new World({ name: "bye", nodes: [agent("bye")], on_exit: "bye" });
+  beside.amend((graph) => { graph.nodes.push(agent("more") as Record<string, JsonValue>); });
+  beside.says("bye#0", 30);
+  beside.says("more#0@1", 7);
+  assert.deepEqual(beside.tell({ do: "stop" }), { ended: [{ step: "more" }], revision: 1 });
+  assert.deepEqual(beside.atWork, ["bye#0"]);
+  beside.end("bye#0", { ok: 1 }, 40);
+  assert.deepEqual([beside.view.state === "over" && beside.view.verdict, beside.view.spend], ["stopped", 47]);
+});
+
+test("an `on_exit` step that still waits for a seat when its run is stopped is told that it was", () => {
+  const world = new World({ name: "bye", nodes: [agent("a"), agent("bye")], on_exit: "bye" });
+  world.seats = ["a#0"];
+  world.end("a#0");
+  assert.deepEqual([want(world.run).queued.map(({ key }) => key), world.sent.length], [["bye#0"], 1]);
+  world.tell({ do: "stop" });
+  world.seats = ["bye#0"];
+  assert.equal(refused(world.tell({ do: "stop" })), "over");
+  assert.match(world.sent.at(-1)?.text ?? "", /"run_status": "stopped"/u);
+  world.end("bye#0");
+  assert.equal(world.view.state === "over" && world.view.verdict, "stopped");
 });
 
 test("a gate cannot be killed, and still takes its answer", () => {

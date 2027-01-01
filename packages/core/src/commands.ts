@@ -47,7 +47,7 @@ function factsOf({ added, changed, removed, changedFields, keepRunning, invalida
 export type Command = { readonly id: string; readonly revision?: number } & (
   /** Answers a gate, also one that has not asked yet: it takes the answer once it would ask. */
   | { readonly do: "answer"; readonly gate: string; readonly value: string }
-  /** Ends everything at work, and the run once its `on_exit` step has run. Only an amendment takes it up again. */
+  /** Ends everything at work but the `on_exit` step, and the run once that has run. Only an amendment takes it up again. */
   | { readonly do: "stop" }
   /** Ends one agent or one command, whose step fails, or fails it before it starts. The others go on. */
   | { readonly do: "kill"; readonly step: string }
@@ -155,9 +155,11 @@ function obey(run: Run, command: Command, seen: Seen, nowMs: number): Told {
     case "stop": {
       if (over !== undefined) return no("over", over);
       if (run.wave.stopped === true) return no("over", "the run is being stopped");
-      const wave = stopped(run.wave, toGraph(run.launch.graph), spent);
-      const ended = endedSteps(run.launch.graph, startedIn(run, run.wave.live));
-      return { run: { ...withWave(run, wave, nowMs), held: false, wakeAtMs: nowMs }, receipt: ended.length === 0 ? { says: "nothing was at work, and nothing more will start" } : { ended } };
+      const begun = startedIn(run, run.wave.live);
+      const wave = stopped(run.wave, toGraph(run.launch.graph), begun, spent);
+      const ended = endedSteps(run.launch.graph, begun.filter((key) => !wave.live.includes(key)));
+      const says = `${wave.live.length === 0 ? "nothing was at work" : "the on_exit step goes on"}, and nothing more will start`;
+      return { run: { ...withWave(run, wave, nowMs), held: false, wakeAtMs: nowMs }, receipt: ended.length === 0 ? { says } : { ended } };
     }
     case "kill": {
       if (over !== undefined) return no("over", over);
