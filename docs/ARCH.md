@@ -14,7 +14,7 @@ Two more read it at any time, whether or not a driver is at work. `view` says wh
 
 An adapter connects core to one harness. It stores the document, then starts what `want` lists, and reports how each thing ended. Because it stores before it acts, a killed run picks up where it stopped.
 
-One thing drives core: the host, the package `weef` in `packages/host`. It is for harnesses that are a program: it does all that is the same for each of them, and an adapter of it says only what is different (section 10). `@weefco/weef-pi-durable` is an adapter of the host for Pi Durable, a harness that is a library. The host has a command, `weef`; core has none: it is a library. `packages/core/README.md` says how to build another one of those, and `docs/ADAPTERS.md` how to write an adapter of the host.
+One thing drives core: the host, the package `@weefco/weef` in `packages/host`. It is for harnesses that are a program: it does all that is the same for each of them, and an adapter of it says only what is different (section 10). `@weefco/weef-pi-durable` is an adapter of the host for Pi Durable, a harness that is a library. The host has a command, `weef`; core has none: it is a library. `packages/core/README.md` says how to build another one of those, and `docs/ADAPTERS.md` how to write an adapter of the host.
 
 The grammar came from hermes-workflows and keeps its wire names. The behaviour is weef's own, pinned by its tests.
 
@@ -23,7 +23,7 @@ The grammar came from hermes-workflows and keeps its wire names. The behaviour i
 ```mermaid
 flowchart TB
   subgraph ADAPTERS["Adapters: they do things"]
-    HO["the host, package weef<br/>the weef command and its MCP tool,<br/>on Claude Code, Codex, Pi, Pi Durable and Hermes"]
+    HO["the host, package @weefco/weef<br/>the weef command and its MCP tool,<br/>on Claude Code, Codex, Pi, Pi Durable and Hermes"]
   end
   subgraph CORE["@weefco/weef-core: it decides"]
     FIVE["open · want · next · answer · trace<br/>view · detail · tell · amendment"]
@@ -233,7 +233,7 @@ Section 4 says where a thing is decided, and section 5 which test guards it. The
 
 ## 10. The host
 
-The host, the package `weef`, runs graphs on any harness that is a program which takes a prompt and prints what it does. Everything that is the same for such harnesses is in it: where runs are kept, the process that drives one, the processes of its agents, shared seats, commands and who allowed them, saved graphs, news for the session that asked, the `weef` command and the MCP tool.
+The host, the package `@weefco/weef`, runs graphs on any harness that is a program which takes a prompt and prints what it does. Everything that is the same for such harnesses is in it: where runs are kept, the process that drives one, the processes of its agents, shared seats, commands and who allowed them, saved graphs, news for the session that asked, the `weef` command and the MCP tool.
 
 ```mermaid
 flowchart TB

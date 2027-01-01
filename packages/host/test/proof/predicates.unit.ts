@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import type { Adapter } from "weef";
+import type { Adapter } from "@weefco/weef";
 import { answerFence } from "../../../core/src/engine/answer.ts";
 import scripted from "../support/scripted-adapter.ts";
 import { bareEnv } from "../support/env.ts";

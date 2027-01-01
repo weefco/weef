@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import type { Adapter, Agent, Judging, Objection } from "weef";
+import type { Adapter, Agent, Judging, Objection } from "@weefco/weef";
 import { rootOf } from "./homes.ts";
 import { asked } from "./models.ts";
 

@@ -1,4 +1,4 @@
-import { linesOf, notLoggedIn, type Adapter, type ChildDeath, type Heard, type Printed, type Turn } from "weef";
+import { linesOf, notLoggedIn, type Adapter, type ChildDeath, type Heard, type Printed, type Turn } from "@weefco/weef";
 
 type Obj = Readonly<Record<string, unknown>>;
 type Part = Turn["parts"][number];

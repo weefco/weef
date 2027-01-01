@@ -29,7 +29,7 @@ them, as the nightly run does.
 ## Layers
 
 `packages/core` is `@weefco/weef-core`, the product: the grammar, then the pure engine. It names no harness and depends on no package.
-`packages/host` is the host, the package `weef`: what a machine needs to run graphs on any harness, with the `weef` command and its MCP tool; it
+`packages/host` is the host, the package `@weefco/weef`: what a machine needs to run graphs on any harness, with the `weef` command and its MCP tool; it
 names no harness either. `adapters/claude`, `adapters/codex`, `adapters/pi`, `adapters/pi-durable` and `adapters/hermes` are its adapters and import
 nothing of ours but the host. A
 file imports its own layer or a lower one, and only through the `exports` in that `package.json`; tests take a file by its path. The planner and the steppers are

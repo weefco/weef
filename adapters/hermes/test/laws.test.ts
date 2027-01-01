@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
-import { adapterLaws, type CommandLines, type Recorded } from "weef/laws";
+import { adapterLaws, type CommandLines, type Recorded } from "@weefco/weef/laws";
 import hermes from "../src/index.ts";
 
 const printed = (name: string): Pick<Recorded, "name" | "stdout" | "stderr"> => {

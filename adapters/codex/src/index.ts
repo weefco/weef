@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { linesOf, notLoggedIn, type Adapter, type Agent, type Ask, type ChildDeath, type Heard, type Printed, type Program, type Session, type Turn, type Used } from "weef";
+import { linesOf, notLoggedIn, type Adapter, type Agent, type Ask, type ChildDeath, type Heard, type Printed, type Program, type Session, type Turn, type Used } from "@weefco/weef";
 
 const PROVIDER = "openai-codex";
 

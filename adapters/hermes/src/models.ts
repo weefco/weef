@@ -3,7 +3,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Adapter, Door, Objection } from "weef";
+import type { Adapter, Door, Objection } from "@weefco/weef";
 import { hermesBin, homeOf, rootOf } from "./homes.ts";
 
 type Names = NonNullable<Door["models"]>;

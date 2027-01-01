@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { deathClass } from "../../../packages/core/src/engine/children.ts";
 import adapter from "../src/index.ts";
 import { isAskedAgain } from "../../../packages/host/test/early-end.ts";
-import { adapterLaws, type CommandLines, type Recorded } from "weef/laws";
+import { adapterLaws, type CommandLines, type Recorded } from "@weefco/weef/laws";
 
 const file = (name: string): string => readFileSync(new URL(`./recorded/${name}`, import.meta.url), "utf8");
 

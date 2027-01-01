@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { Unreached, type Session, type Talk } from "weef";
+import { Unreached, type Session, type Talk } from "@weefco/weef";
 import { hermesBin, homeOf, homeOr } from "./homes.ts";
 
 /** The gateway is not there, does not answer or says no. `reason` is its own word for its no. */

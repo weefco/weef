@@ -85,7 +85,7 @@ test("a stranger's first run with the installed packages", async (t) => {
     assert.equal(done.status, 0, `install in ${at}:\n${done.stdout}\n${done.stderr}`);
   };
   const weef = (at: string, env: Record<string, string>, cwd: string, ...args: readonly string[]): Said => {
-    const given = spawnSync(process.execPath, [join(at, "node_modules/weef/src/cli.ts"), ...args], { cwd, env, encoding: "utf8", timeout: 120_000 });
+    const given = spawnSync(process.execPath, [join(at, "node_modules/@weefco/weef/src/cli.ts"), ...args], { cwd, env, encoding: "utf8", timeout: 120_000 });
     let out: any;
     try {
       out = JSON.parse(given.stdout);
@@ -104,9 +104,9 @@ test("a stranger's first run with the installed packages", async (t) => {
     const host = tgz("packages/host");
     const claude = tgz("adapters/claude");
     const at1 = join(root, "installed");
-    install(at1, { "@weefco/weef-core": `file:${core}`, "weef": `file:${host}`, "@weefco/weef-claude": `file:${claude}` });
+    install(at1, { "@weefco/weef-core": `file:${core}`, "@weefco/weef": `file:${host}`, "@weefco/weef-claude": `file:${claude}` });
     const at2 = join(root, "bare");
-    install(at2, { "@weefco/weef-core": `file:${core}`, "weef": `file:${host}` });
+    install(at2, { "@weefco/weef-core": `file:${core}`, "@weefco/weef": `file:${host}` });
 
     const bin = join(root, "bin");
     const noBin = join(root, "no-bin");
@@ -278,7 +278,7 @@ test("a stranger's first run with the installed packages", async (t) => {
 
     await t.test("a package from the folder one stands in is added, and its adapter needs no program member", () => {
       const world = join(root, "world");
-      packageDir(world, "@weefco/weef-mine", "mine", { "weef": "0.0.0" });
+      packageDir(world, "@weefco/weef-mine", "mine", { "@weefco/weef": "0.0.0" });
       const home = join(root, "home-mine");
       mkdirSync(home);
       const env = cleanEnv(home, "/usr/bin:/bin");
@@ -308,7 +308,7 @@ test("a stranger's first run with the installed packages", async (t) => {
 
     await t.test("only installed adapters are found without the config; a package without the host peer is not one", () => {
       packageDir(at2, "@weefco/weef-nope", "nope", undefined);
-      packageDir(at2, "@weefco/weef-alpha", "alpha", { "weef": "0.0.0" });
+      packageDir(at2, "@weefco/weef-alpha", "alpha", { "@weefco/weef": "0.0.0" });
       const home = join(root, "home-installed");
       mkdirSync(home);
       const work = join(root, "work-installed");
@@ -326,7 +326,7 @@ test("a stranger's first run with the installed packages", async (t) => {
       const nope = weef(at2, env, work, "run", hello, "--on", "nope");
       assert.deepEqual([nope.code, nope.error], [2, "this machine has no harness 'nope' for weef: installed alpha; bun add -g @weefco/weef-nope"], nope.text);
 
-      packageDir(at2, "@weefco/weef-beta", "beta", { "weef": "0.0.0" });
+      packageDir(at2, "@weefco/weef-beta", "beta", { "@weefco/weef": "0.0.0" });
       const two = weef(at2, env, work, "run", hello);
       assert.equal(two.code, 2, two.text);
       assert.match(two.error ?? "", /say which harness is to run it, with --on: installed alpha, beta$/u, two.text);
@@ -393,7 +393,7 @@ test("a stranger's first run with the installed packages", async (t) => {
       const dir = join(at1, "node_modules/@weefco/weef-broken");
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, "package.json"), JSON.stringify({
-        name: "@weefco/weef-broken", version: "1.0.0", type: "module", exports: { ".": "./index.ts" }, peerDependencies: { "weef": "0.0.0" },
+        name: "@weefco/weef-broken", version: "1.0.0", type: "module", exports: { ".": "./index.ts" }, peerDependencies: { "@weefco/weef": "0.0.0" },
       }));
       writeFileSync(join(dir, "index.ts"), "throw new Error(\"boom in adapter\");\n");
       const home = join(root, "home-broken");

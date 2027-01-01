@@ -53,7 +53,7 @@ const STANDIN = [
 
 const ADAPTER = [
   'import { join } from "node:path";',
-  'import { linesOf, type Adapter, type Turn } from "weef";',
+  'import { linesOf, type Adapter, type Turn } from "@weefco/weef";',
   "",
   "export default {",
   '  name: "stranger",',
@@ -195,7 +195,7 @@ test("the packed packages install in an empty folder and do the work", async (t)
       name: "stranger",
       version: "1.0.0",
       type: "module",
-      dependencies: { "@weefco/weef-core": `file:${core}`, "weef": `file:${host}`, "@weefco/weef-claude": `file:${claude}`, "@weefco/weef-pi-durable": `file:${piDurable}`, "@weefco/weef-hermes": `file:${hermes}` },
+      dependencies: { "@weefco/weef-core": `file:${core}`, "@weefco/weef": `file:${host}`, "@weefco/weef-claude": `file:${claude}`, "@weefco/weef-pi-durable": `file:${piDurable}`, "@weefco/weef-hermes": `file:${hermes}` },
       // The host names core by version; only core is overridden to its tarball, so another host version is not answered here.
       overrides: { "@weefco/weef-core": `file:${core}` },
     }));
@@ -283,7 +283,7 @@ test("the packed packages install in an empty folder and do the work", async (t)
     });
 
     await t.test("there is one copy of the host and one of core below node_modules", () => {
-      assert.equal(copiesOf(at, "weef").length, 1, copiesOf(at, "weef").join(", "));
+      assert.equal(copiesOf(at, "@weefco/weef").length, 1, copiesOf(at, "@weefco/weef").join(", "));
       assert.equal(copiesOf(at, "@weefco/weef-core").length, 1, copiesOf(at, "@weefco/weef-core").join(", "));
     });
 
@@ -327,7 +327,7 @@ test("the packed packages install in an empty folder and do the work", async (t)
         private: true,
         dependencies: {
           "@weefco/weef-core": `file:${core}`,
-          "weef": `file:${host}`,
+          "@weefco/weef": `file:${host}`,
           "@weefco/weef-claude": `file:${tgzIn(tars, "adapters/claude")}`,
           "@weefco/weef-codex": `file:${tgzIn(tars, "adapters/codex")}`,
           "@weefco/weef-pi": `file:${tgzIn(tars, "adapters/pi")}`,
@@ -338,7 +338,7 @@ test("the packed packages install in an empty folder and do the work", async (t)
       }));
       const installed = run([process.execPath, "install", "--prefer-offline", "--ignore-scripts"], pair, env, 300_000);
       assert.equal(installed.status, 0, `install:\n${installed.stdout}\n${installed.stderr}`);
-      assert.equal(copiesOf(pair, "weef").length, 1, copiesOf(pair, "weef").join(", "));
+      assert.equal(copiesOf(pair, "@weefco/weef").length, 1, copiesOf(pair, "@weefco/weef").join(", "));
     });
   } finally {
     for (let round = 0; round < 3; round += 1) {

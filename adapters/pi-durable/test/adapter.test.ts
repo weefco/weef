@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { adapterLaws, type CommandLines, type Recorded } from "weef/laws";
+import { adapterLaws, type CommandLines, type Recorded } from "@weefco/weef/laws";
 import adapter from "../src/index.ts";
 import { credentialVariable, modelsFor, ModelFailure, redactSecrets } from "../src/models.ts";
 

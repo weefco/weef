@@ -1,4 +1,4 @@
-import { notLoggedIn, type ChildDeath, type Turn, type Used } from "weef";
+import { notLoggedIn, type ChildDeath, type Turn, type Used } from "@weefco/weef";
 
 type Part = Turn["parts"][number];
 

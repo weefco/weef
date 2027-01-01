@@ -1,6 +1,6 @@
 # Writing an adapter for a program
 
-The host is the package `weef`. It runs graphs on any harness that is a program: it takes a prompt on stdin, prints what it does, and ends. An adapter is one file that says how that program is started and what its output means. The host does the rest.
+The host is the package `@weefco/weef`. It runs graphs on any harness that is a program: it takes a prompt on stdin, prints what it does, and ends. An adapter is one file that says how that program is started and what its output means. The host does the rest.
 
 Read `packages/host/src/adapter.ts` first. It has every member with its contract, and this page has what the types cannot say. `packages/host/test/support/standin-adapter.ts` is as small as an adapter gets. The two to read are `adapters/pi/src/index.ts` (an ordinary harness, one file) and `adapters/pi-durable`, with its `src/program.ts` (a harness that is a library). A harness that is no program needs an adapter on core instead: `packages/core/README.md`.
 
@@ -8,7 +8,7 @@ A **round** is one prompt and the process that works on it. An agent has one rou
 
 ## How weef finds an adapter
 
-- **A package under `@weefco`**, weef's own scope, that has `weef` in its `peerDependencies` is found by itself where weef is installed: `bun add -g @weefco/weef-codex`, then `--on codex`. The name after `--on` is the `name` of the adapter.
+- **A package under `@weefco`**, weef's own scope, that has `@weefco/weef` in its `peerDependencies` is found by itself where weef is installed: `bun add -g @weefco/weef-codex`, then `--on codex`. The name after `--on` is the `name` of the adapter.
 - **Any other** is added once, by its file or the name of its package: `weef harnesses --add <module>`. What stands there goes before an installed one of the same name.
 
 In `config.json`, `args` under a harness goes to every command line of it, and `paceS` starts agents that many seconds apart, whatever run they are of, for a harness whose agents contend on one lock.
@@ -107,7 +107,7 @@ At a limit, a `stop` or a `kill`, the process tree of the program is ended acros
 3. Name the adapter in `README.md`, in `docs/ARCH.md` section 10, and under "Layers" in `CONTRIBUTING.md`.
 4. Record real output. In an empty folder, run the command line that your `start` gives, with a prompt on stdin, and keep what it printed in `test/recorded/`. Take a tool call, a second prompt in the same session, a model that does not exist, and the turn limit if the harness keeps one. weef keeps the same for each round of a real run, in `$WEEF_HOME/runs/<run>/rounds/<round>/` as `stdout`, `stderr` and `exit`. The fields and flags an adapter reads are those of the versions named in the root `README.md`.
    Before a recording is committed, take out account and organisation ids, how much of a plan was used, home folders, host names and addresses of servers, and ports.
-5. Give the recordings to `adapterLaws` from `weef/laws`, as `adapters/codex/test/adapter.test.ts` does, with the command line of your harness for each thing that a step can ask, or `"refused"`. Count the replies and tokens in the file by hand, and take the command lines from the help of the harness, not from your adapter. The laws cannot see a failed reply that says `answered`, or a `read_only` that does not hold. Try those.
+5. Give the recordings to `adapterLaws` from `@weefco/weef/laws`, as `adapters/codex/test/adapter.test.ts` does, with the command line of your harness for each thing that a step can ask, or `"refused"`. Count the replies and tokens in the file by hand, and take the command lines from the help of the harness, not from your adapter. The laws cannot see a failed reply that says `answered`, or a `read_only` that does not hold. Try those.
 
 ```sh
 bun test --timeout 300000 adapters/<name>/test/adapter.test.ts

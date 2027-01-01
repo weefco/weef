@@ -1,5 +1,5 @@
 import { dirname, join } from "node:path";
-import { linesOf, NO_FOLDER_FILES, type Adapter, type Agent, type ChildDeath, type Heard, type Printed, type Turn, type Used } from "weef";
+import { linesOf, NO_FOLDER_FILES, type Adapter, type Agent, type ChildDeath, type Heard, type Printed, type Turn, type Used } from "@weefco/weef";
 
 const PROGRAM = join(import.meta.dirname, "program.ts");
 

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import type { StepView } from "@weefco/weef-core";
 import { bareEnv } from "../../../packages/host/test/support/env.ts";
-import type { Status } from "weef/watch";
+import type { Status } from "@weefco/weef/watch";
 import { CLI, driversOf, life, logOf, scratch } from "./support.ts";
 
 /** The words that the tool `weef` of a Hermes session has where the host has another. */

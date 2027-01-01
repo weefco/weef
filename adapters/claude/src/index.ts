@@ -1,4 +1,4 @@
-import { linesOf, notLoggedIn, type Adapter, type Agent, type Ask, type Heard, type Printed, type Program, type Turn, type Used } from "weef";
+import { linesOf, notLoggedIn, type Adapter, type Agent, type Ask, type Heard, type Printed, type Program, type Turn, type Used } from "@weefco/weef";
 
 const READ_ONLY_TOOLS = "Read,Grep,Glob";
 /** The model name of an assistant message that is the program's own text about an error, and no reply of a model. */

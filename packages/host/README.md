@@ -5,7 +5,7 @@ weef lets AI agents write their own workflows, and runs them on the harness you 
 An agent describes a job as a graph (a DAG) in one JSON file: agents, questions for people, fan-outs over a list, commands and waits. weef checks the graph before anything starts, runs it in the background, tells the session that started it when a question comes up or a step fails, and goes on after a crash. You can save a workflow that you want to use again, and run it from any harness on the same machine.
 
 ```sh
-bun add -g weef @weefco/weef-claude
+bun add -g @weefco/weef @weefco/weef-claude
 weef run graph.json --on claude
 ```
 

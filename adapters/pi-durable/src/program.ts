@@ -11,7 +11,7 @@ import { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
 import type { ExecutionError, Result, ShellExecOptions, ShellExecResult } from "@earendil-works/pi-durable/env";
 import type { AssistantMessage, Models, ModelThinkingLevel, ToolResultMessage } from "@earendil-works/pi-ai";
 import type { Context } from "@earendil-works/chord/context";
-import { notLoggedIn, type ChildDeath } from "weef";
+import { notLoggedIn, type ChildDeath } from "@weefco/weef";
 import { ModelFailure, NO_MODEL, credentialVariable, modelsFor, redactSecrets, secretFreeEnv } from "./models.ts";
 
 type Args = {

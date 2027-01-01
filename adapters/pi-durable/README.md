@@ -8,7 +8,7 @@ around a harness that is already a program, see `adapters/pi` (one file).
 ## Install
 
 ```sh
-bun add -g weef @weefco/weef-pi-durable
+bun add -g @weefco/weef @weefco/weef-pi-durable
 weef run graph.json --on pi-durable --model <provider>/<model>
 ```
 

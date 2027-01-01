@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { hostEnv, localFiles, next, open, trace, want } from "@weefco/weef-core";
 import { deathClass } from "../../../packages/core/src/engine/children.ts";
 import { isAskedAgain } from "../../../packages/host/test/early-end.ts";
-import { adapterLaws, type CommandLines, type Recorded } from "weef/laws";
+import { adapterLaws, type CommandLines, type Recorded } from "@weefco/weef/laws";
 import adapter from "../src/index.ts";
 
 const text = (name: string): string => readFileSync(new URL(`./recorded/${name}.jsonl`, import.meta.url), "utf8");

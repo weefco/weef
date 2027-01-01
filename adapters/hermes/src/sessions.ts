@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { Used } from "weef";
+import type { Used } from "@weefco/weef";
 
 export type Bill = {
   readonly input: number; readonly output: number; readonly cached: number; readonly replies: number; readonly calls: number;

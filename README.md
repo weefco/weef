@@ -17,7 +17,7 @@ Your agent turns this into one graph: a search, a question to you, an upgrade an
 - **You can save a workflow and use it again.** `weef save` puts a graph, or the graph of an earlier run, into your library. `weef run --from <name>` starts it again, with new values. weef also comes with [graphs to start from](packages/host/library/general/README.md), such as `general/pr-review-light` and `general/issue-triage`.
 - **One install serves all your harnesses.** A harness is the program that runs an agent, such as Claude Code or Codex. weef starts agents through an adapter for each harness. [Five adapters](#the-harnesses) are ready, and you can write one for any other. All harnesses on a machine share one engine, one library and one list of runs.
 - **The session and the workers are separate choices.** A Pi session can start a run whose agents are Codex or Hermes. A Codex session can start one whose agents are Pi. You can also start a run yourself in a shell and name the harness with `--on`. All agents of one run work on the same harness.
-- **You can build your own client on it.** Every command prints one JSON object. `weef mcp` serves the same requests as an MCP tool, and `weef ask` takes them as JSON on stdin. A program that draws runs as they work reads them with the module `weef/watch`.
+- **You can build your own client on it.** Every command prints one JSON object. `weef mcp` serves the same requests as an MCP tool, and `weef ask` takes them as JSON on stdin. A program that draws runs as they work reads them with the module `@weefco/weef/watch`.
 
 Let your agent use weef for work that is too long or too complex for one session. That is work with many steps that depend on each other, a fan-out over dozens of items, branches that follow from a result, or approvals by a person. Save the workflows that you will need again, and every agent on the machine can run them, whichever harness it uses.
 
@@ -31,7 +31,7 @@ The adapters were tested with Claude Code 2.1.358, Codex 0.180.0, Pi 1.12.0, Pi 
 ## Install
 
 ```sh
-bun add -g weef @weefco/weef-claude
+bun add -g @weefco/weef @weefco/weef-claude
 weef harnesses                    # the adapters that weef has found
 ```
 
@@ -108,7 +108,7 @@ To have the machine do this by itself, set a timer that calls `weef tick` every 
 
 You can add another harness. If it is a program that reads a prompt on stdin and prints what it does, its adapter is one file: see [`docs/ADAPTERS.md`](docs/ADAPTERS.md). If it is a library, build on the engine: see [`packages/core/README.md`](packages/core/README.md). weef finds the adapters that are installed beside it. Add one from elsewhere with `weef harnesses --add <module>`.
 
-The repository has the same parts. `packages/core` is the graph language and the engine, and it knows no harness and depends on no package. `packages/host` is the package `weef`, with the command and the MCP tool. The adapters are in `adapters`.
+The repository has the same parts. `packages/core` is the graph language and the engine, and it knows no harness and depends on no package. `packages/host` is the package `@weefco/weef`, with the command and the MCP tool. The adapters are in `adapters`.
 
 ## What weef may do on your machine
 

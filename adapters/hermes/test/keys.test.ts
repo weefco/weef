@@ -8,7 +8,7 @@ import test from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import type { StepView } from "@weefco/weef-core";
 import { environOf } from "../../../packages/host/test/support/procs.ts";
-import type { Status } from "weef/watch";
+import type { Status } from "@weefco/weef/watch";
 import hermes from "../src/index.ts";
 import { agent } from "./home.ts";
 import { asked, CLI, life, logOf, scratch } from "./support.ts";

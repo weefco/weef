@@ -7,9 +7,9 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { deathClass } from "../../../packages/core/src/engine/children.ts";
 import { isAskedAgain } from "../../../packages/host/test/early-end.ts";
-import { adapterLaws, type CommandLines, type Recorded } from "weef/laws";
+import { adapterLaws, type CommandLines, type Recorded } from "@weefco/weef/laws";
 import { validate, hostEnv } from "@weefco/weef-core";
-import type { Agent } from "weef";
+import type { Agent } from "@weefco/weef";
 import adapter from "../src/index.ts";
 
 const DIR = fileURLToPath(new URL("./recorded/", import.meta.url));

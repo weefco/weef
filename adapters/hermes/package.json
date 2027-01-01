@@ -23,6 +23,6 @@
     "./reading": "./src/reading.ts"
   },
   "peerDependencies": {
-    "weef": "0.0.0"
+    "@weefco/weef": "0.0.0"
   }
 }
