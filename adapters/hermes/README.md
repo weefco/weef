@@ -16,4 +16,6 @@ Two things need that plugin:
 - A step with `read_only`. The plugin keeps the agent to reading. Without it, weef refuses the step before the run starts.
 - The check of a `provider` name before the run starts. Without the plugin, a name that Hermes Agent does not know shows only when the step fails.
 
+Where the gateway is a systemd service, a run that an agent started in the background of its terminal loses its driver when weef cuts that agent off or stops its run. It then reads `interrupted`, and `weef tick` takes it up again.
+
 A program that shows runs can read what Hermes Agent kept of a session with `@weefco/weef-hermes/reading`.

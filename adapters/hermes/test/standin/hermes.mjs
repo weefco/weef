@@ -121,6 +121,7 @@ process.stderr.write(`Session: ${session}\n`);
 if (known.lost) end(3, { error: `Your message was not sent. To continue, run \`hermes sessions discard ${session} --yes\`, or resume this session in an interactive chat and /discard the paused turn there; then send it again.` });
 
 known.prompts.push(prompt);
+Object.assign(known, { pid: process.pid, sinceMs: started });
 const step = key.replace(/#\d+(@\d+)?$/u, "");
 const item = key.replace(/@\d+$/u, "");
 const names = [key, ...(runs === undefined ? [] : [item]), step, "*"];

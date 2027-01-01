@@ -18,7 +18,7 @@ echo $? > "$dir/exit.tmp"; mv "$dir/exit.tmp" "$dir/exit"`;
 const SHELL_NAME = "weef";
 
 /** A prompt that was sent, with its place in the order they were sent in. */
-type Sent = Prompt & {
+export type Sent = Prompt & {
   readonly nth: number;
   /** What its session had used by then, when the harness keeps books of its own. */
   readonly used?: Used;
@@ -54,6 +54,8 @@ type Rounds = {
   /** Whether a prompt begins a new conversation: none of the earlier prompts of its key had a reply in a session. */
   readonly isNew: (prompt: Prompt) => boolean;
   readonly dirOf: (promptId: string) => string;
+  /** Whether `ended` of a round has been resolved: one that has not is at work for whoever follows it, whatever its process does now. */
+  readonly hasEnded: (promptId: string) => boolean;
 };
 
 const pidIn = (dir: string): number | undefined => existsSync(join(dir, "pid")) ? Number(readFileSync(join(dir, "pid"), "utf8")) || undefined : undefined;
@@ -83,10 +85,12 @@ export function endAll(root: string): void {
   for (const pid of look().allIn(root)) killTree(pid);
 }
 
-const roundIn = (root: string, id: string): string => join(root, encodeURIComponent(id));
+/** The step of an agent, by the key of its prompts or the id of one. */
+export const stepOf = (key: string): string => key.slice(0, key.lastIndexOf("#"));
+export const roundIn = (root: string, id: string): string => join(root, encodeURIComponent(id));
 
 /** Every prompt that was sent, the first one first. One in `known`, by the name of its folder, is not read again. */
-const sentIn = (root: string, known = new Map<string, Sent>()): readonly Sent[] => readdirSync(root).flatMap((name) => {
+export const sentIn = (root: string, known = new Map<string, Sent>()): readonly Sent[] => readdirSync(root).flatMap((name) => {
   const path = join(root, name, "prompt.json");
   const one = known.get(name) ?? (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) as Sent : undefined);
   if (one === undefined) return [];
@@ -94,12 +98,14 @@ const sentIn = (root: string, known = new Map<string, Sent>()): readonly Sent[] 
   return [one];
 }).sort((one, other) => one.nth - other.nth);
 
-const textIn = (root: string, id: string, name: string): string | undefined => {
+export const textIn = (root: string, id: string, name: string): string | undefined => {
   const path = join(roundIn(root, id), name);
   return existsSync(path) ? readFileSync(path, "utf8") : undefined;
 };
+/** When the first of these files of a round was last written, of those that are there. */
+export const timeOf = (dir: string, ...names: readonly string[]): number | undefined => names.map((name) => statSync(join(dir, name), { throwIfNoEntry: false })?.mtimeMs).find((at) => at !== undefined);
 /** What the adapter hears of the round of a prompt, for one that asks more than once. */
-function hears(root: string, adapter: Adapter): (id: string) => Heard {
+export function hears(root: string, adapter: Adapter): (id: string) => Heard {
   const printed = printedSoFar(adapter.skips);
   return (id) => adapter.hear({ stdout: printed(join(roundIn(root, id), "stdout")), stderr: textIn(root, id, "stderr") ?? "" });
 }
@@ -115,8 +121,9 @@ export function workingIn(root: string, adapter: Adapter, key: string): Session 
   return id === undefined ? undefined : { id, ...(profile === undefined ? {} : { profile }) };
 }
 
-/** `args` go to every program of this harness, `home` is the one that they use, and `envOf` is what one has in its environment. */
-export function roundsIn(root: string, adapter: Adapter, args: readonly string[], envOf: (prompt: Prompt) => NodeJS.ProcessEnv, home?: string): Rounds {
+/** `args` go to every program of this harness, `home` is the one that they use, `envOf` is what one has in its environment, and `ending`
+ *  hears of a round before its program is ended. */
+export function roundsIn(root: string, adapter: Adapter, args: readonly string[], envOf: (prompt: Prompt) => NodeJS.ProcessEnv, home?: string, ending?: (id: string) => void): Rounds {
   makeDir(root);
   const text = (id: string, name: string): string | undefined => textIn(root, id, name);
   const heard = hears(root, adapter);
@@ -172,7 +179,9 @@ export function roundsIn(root: string, adapter: Adapter, args: readonly string[]
     const dir = roundIn(root, id);
     yield* Effect.sync(() => isOver(id) || pidIn(dir) !== undefined).pipe(Effect.repeat({ until: (is) => is, schedule: Schedule.spaced(POLL) }));
     const pid = pidIn(dir);
-    if (pid !== undefined && roundLives(dir)) killTree(pid);
+    if (pid === undefined || !roundLives(dir)) return;
+    ending?.(id);
+    killTree(pid);
   });
 
   /** Ends a round that goes on past its turn limit. Its folder keeps that, for a driver that comes later. */
@@ -188,15 +197,17 @@ export function roundsIn(root: string, adapter: Adapter, args: readonly string[]
     );
   };
 
+  const heardOf = new Set<string>();
   const over = (prompt: Prompt): Effect.Effect<RoundEnd> => {
     const { id } = prompt;
     return Effect.sync(() => isOver(id)).pipe(
       Effect.repeat({ until: (is) => is, schedule: Schedule.spaced(POLL) }),
       Effect.raceFirst(capped(prompt)),
       Effect.andThen(Effect.sync(() => {
+        heardOf.add(id);
         const death = deathOf(prompt);
         // A program that was killed left no `exit`, and the last it wrote is the nearest there is to its end.
-        const last = ["exit", "stdout", "pid"].map((name) => statSync(join(roundIn(root, id), name), { throwIfNoEntry: false })?.mtimeMs).find((at) => at !== undefined);
+        const last = timeOf(roundIn(root, id), "exit", "stdout", "pid");
         return { turns: conversation(id), endedAtMs: Math.floor(last ?? Date.now()), ...(death === undefined ? {} : { death }) };
       })),
     );
@@ -204,7 +215,7 @@ export function roundsIn(root: string, adapter: Adapter, args: readonly string[]
 
   const follow = (prompt: Prompt): Running => {
     const ended = Effect.runPromise(over(prompt));
-    const sentAtMs = statSync(join(roundIn(root, prompt.id), "prompt.json"), { throwIfNoEntry: false })?.mtimeMs;
+    const sentAtMs = timeOf(roundIn(root, prompt.id), "prompt.json");
     return { sentAtMs, ended, said: () => conversation(prompt.id), end: async () => { await Effect.runPromise(end(prompt.id)); await ended; } };
   };
 
@@ -222,6 +233,7 @@ export function roundsIn(root: string, adapter: Adapter, args: readonly string[]
 
   return {
     dirOf: (id) => roundIn(root, id),
+    hasEnded: (id) => heardOf.has(id),
     resumes,
     isNew: (prompt) => sessionFor(prompt) === undefined,
     send: (prompt) => {

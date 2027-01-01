@@ -6,7 +6,9 @@ import { DatabaseSync } from "node:sqlite";
 import type { PlatformAdapter, RuntimeAdapter } from "@anomaly/tear/host/system";
 import { assert, choice, g, generated, test, type Choice, type Gen, type ProcessHost } from "@anomaly/tear/mbt";
 import { view, type Run } from "@weefco/weef-core";
+import { killGroup, startOf } from "../src/processes.ts";
 import { bareEnv } from "./support/env.ts";
+import { rowsIn } from "./support/left-adapter.ts";
 import { processes, sleep } from "./support/procs.ts";
 
 const LAST_STEP = 8;
@@ -24,17 +26,20 @@ const GRAPH = {
     { id: "after", type: "agent", goal: "answer", after: ["gate"] },
   ],
 };
+/** It works beside them in some runs, so that one goes on when a step of it was killed. */
+const BESIDE = "beside";
 /** More restarts than a trial has steps is what core allows by default for an agent that is lost; here none is, it outlives its driver. */
-const SCRIPT = Object.fromEntries(AGENTS.map((id) => [`${id}#0`, { says: { n: id }, waitsFor: id }]));
+const SCRIPT = Object.fromEntries([...AGENTS, BESIDE].map((id) => [`${id}#0`, { says: { n: id }, waitsFor: id, leaves: 1 }]));
 
 /** How the session of the owner is to be had. At first it is gone. */
 const CHAT = ["idle", "busy", "gone", "slow"] as const;
+const OVER = ["done", "stopped", "failed"];
 
 type Dies = { readonly dies?: { readonly at: number; readonly after: boolean } };
-type Command = ({ readonly op: "run" | "wait" | "inbox" | "stop" | "steer" } | { readonly op: "release"; readonly option: "yes" | "no" | "perhaps" }) & Dies;
+type Command = ({ readonly op: "run"; readonly beside?: true } | { readonly op: "wait" | "inbox" | "stop" | "steer" } | { readonly op: "release"; readonly option: "yes" | "no" | "perhaps" } | { readonly op: "cut"; readonly agent: (typeof AGENTS)[number] }) & Dies;
 type Act = Command | { readonly op: "kill" | "finish" } | { readonly op: "letGo"; readonly agent: (typeof AGENTS)[number] } | { readonly op: "chat"; readonly is: (typeof CHAT)[number] };
 
-type End = { readonly how: "exit" | "killed" | "hung"; readonly code: number | null; readonly out: string; readonly err: string; /** Agents at work once `stop` was through. */ readonly left?: number };
+type End = { readonly how: "exit" | "killed" | "hung"; readonly code: number | null; readonly out: string; readonly err: string; /** What was at work once `stop` or `kill` was through: agents, and what agents had left in the background. */ readonly left?: number };
 type Snap = {
   readonly run: string | undefined;
   /** How often each agent of each run was started. */
@@ -81,9 +86,10 @@ class Home {
   tellerDied = false;
 
   constructor() {
-    writeFileSync(join(this.dir, "config.json"), JSON.stringify({ harnesses: { talker: { module: join(import.meta.dirname, "support/talker-adapter.ts") } }, seats: 0 }));
+    writeFileSync(join(this.dir, "config.json"), JSON.stringify({ harnesses: { talker: { module: join(import.meta.dirname, "support/left-adapter.ts") } }, seats: 0 }));
     writeFileSync(this.script, JSON.stringify(SCRIPT));
     writeFileSync(join(this.dir, "graph.json"), JSON.stringify(GRAPH));
+    writeFileSync(join(this.dir, "beside.json"), JSON.stringify({ ...GRAPH, nodes: [...GRAPH.nodes, { id: BESIDE, type: "agent", goal: "answer" }] }));
   }
 
   weef(args: readonly string[], { dies }: Dies = {}): Promise<End> {
@@ -91,7 +97,7 @@ class Home {
       ...bareEnv(), WEEF_HOME: this.dir, WEEF_STANDIN: this.script, TALKER_HOME: this.dir,
       // What the owner of a run has looked at is no news to him any more, so somebody else looks here and `inbox` has to tell it all.
       TALKER_SESSION: args[0] === "wait" || args[0] === "status" ? "another" : "me",
-      ...(dies === undefined ? {} : { BUN_OPTIONS: `--preload ${join(import.meta.dirname, "support/die-at-commit.mjs")}`, WEEF_DIE_AT: String(dies.at), WEEF_DIE_AFTER: dies.after ? "1" : "0" }),
+      ...(dies === undefined ? {} : { BUN_OPTIONS: `--preload ${join(import.meta.dirname, "support/die-at-commit.mjs")}`, WEEF_DIE_AT: String(dies.at), WEEF_DIE_AFTER: dies.after ? "1" : "0", ...(args[0] === "kill" ? { WEEF_DIED: join(this.dir, "died") } : {}) }),
     };
     return new Promise((done) => {
       const child = spawn(process.execPath, [join(import.meta.dirname, "../src/cli.ts"), ...args], { env, stdio: ["ignore", "pipe", "pipe"] });
@@ -116,6 +122,11 @@ class Home {
   drivers(): readonly number[] { const all = this.runs(); return processes((args) => args.includes("drive") && all.some((run) => args.includes(run))); }
   agents(): readonly number[] { return processes((args) => args.some((arg) => arg.startsWith(join(this.dir, "runs")) && arg.includes("/rounds/"))); }
 
+  /** What the agents of a run left in the background that is at work, or that of one of them. */
+  left(run: string | undefined, agent?: string): readonly { readonly key: string; readonly pid: number }[] {
+    return rowsIn(this.dir).filter((row) => row.run === run && (agent === undefined || row.key === `${agent}#0`) && startOf(row.pid) !== undefined);
+  }
+
   lines<T>(name: string): readonly T[] {
     const file = join(this.dir, name);
     return existsSync(file) ? readFileSync(file, "utf8").split("\n").filter((line) => line !== "").map((line) => JSON.parse(line) as T) : [];
@@ -126,7 +137,8 @@ class Home {
     for (const text of [...this.told, ...this.lines<{ readonly text: string }>("heard").map((one) => one.text)]) {
       for (const news of text.split(/(?=News of run )/u)) {
         const run = /^News of run ".*" \((\S+)\)/u.exec(news)?.[1];
-        for (const [what] of news.matchAll(/^(?:Gate gate asks|Step \S+ failed|The run is over)/gmu)) times[`${String(run)} ${what}`] = (times[`${String(run)} ${what}`] ?? 0) + 1;
+        // Each piece begins after an empty line, and that of the end names the steps that failed once more.
+        for (const [what] of news.matchAll(/(?<=\n\n)(?:Gate gate asks|Step \S+ failed|The run is over)/gu)) times[`${String(run)} ${what}`] = (times[`${String(run)} ${what}`] ?? 0) + 1;
       }
     }
     return times;
@@ -144,7 +156,10 @@ class Home {
     const text = `TEXT-${String(this.steers)}.`;
     if (act.op === "steer") this.steers += 1;
     if (act.dies !== undefined) this.tellerDied = true;
-    const args = act.op === "steer" ? ["steer", run, "after", text] : act.op === "release" ? ["release", run, "gate", act.option] : act.op === "run" ? ["run", join(this.dir, "graph.json"), "--lane-key", "one"]
+    // The driver that dies is to be the one that carries it out, and the next one goes on.
+    if (act.op === "cut" && act.dies !== undefined) for (const pid of this.drivers()) try { process.kill(pid, "SIGKILL"); } catch { /* It was over by then. */ }
+    rmSync(join(this.dir, "died"), { force: true });
+    const args = act.op === "steer" ? ["steer", run, "after", text] : act.op === "release" ? ["release", run, "gate", act.option] : act.op === "cut" ? ["kill", run, act.agent] : act.op === "run" ? ["run", join(this.dir, act.beside ? "beside.json" : "graph.json"), "--lane-key", "one"]
       : act.op === "wait" ? ["wait", run, "--timeout", "0.3"] : act.op === "stop" ? ["stop", run] : ["inbox"];
     const end = await this.weef(args, act);
     // An inbox that exits cleanly leaves the news it could not tell with a mark for the next look.
@@ -155,27 +170,32 @@ class Home {
     // One that an agent at work has missed is kept for a next prompt, which may never come.
     if (act.op === "steer" && end.code === 0 && !("missed" in JSON.parse(end.out))) this.texts.push(text);
     if (act.op === "steer" && end.how === "killed") this.killed.push(text);
-    if (act.op === "stop" && end.how === "exit") return { ...end, left: this.agents().length };
+    if (act.op === "stop" && end.how === "exit") return { ...end, left: this.agents().length + this.left(run).length };
+    if (act.op === "cut" && end.how === "exit") return { ...end, left: this.left(run, act.agent).length };
     if (act.op === "inbox" && end.out !== "") this.told.push((JSON.parse(end.out) as { readonly text: string }).text);
     return end;
   }
 
   /** What an owner does with a home in any state: let the agents go, start the run, answer its question, and hear how it ended. */
   async finish(): Promise<string> {
-    for (const id of AGENTS) writeFileSync(join(this.dir, `${id}.go`), "");
+    for (const id of [...AGENTS, BESIDE]) writeFileSync(join(this.dir, `${id}.go`), "");
     if (this.run() === undefined) {
       const { code, how, out, err } = await this.command({ op: "run" });
       if (code !== 0) return `run: ${how} ${err}${out}`;
     }
     for (const run of this.runs()) {
-      let status = "";
-      for (let tries = 0; tries < 4 && status !== "done" && status !== "stopped"; tries += 1) {
+      let [status, steps]: [string, Readonly<Record<string, { readonly errorClass?: string }>>] = ["", {}];
+      for (let tries = 0; tries < 4 && !OVER.includes(status); tries += 1) {
         const end = await this.weef(["wait", run, "--timeout", "6"]);
         if (end.how !== "exit" || end.out === "") return `wait: ${end.how} ${end.err}`;
-        ({ status } = JSON.parse(end.out) as { readonly status: string });
+        ({ status, steps } = JSON.parse(end.out) as { readonly status: string; readonly steps: typeof steps });
         if (status === "held") await this.weef(["release", run, "gate", "yes"]);
       }
-      if (status !== "done" && status !== "stopped") return `it is ${status}`;
+      const isCut = (key: string): boolean => status === "stopped" || steps[key.replace("#0", "")]?.errorClass === "killed";
+      if (!OVER.includes(status) || (status === "failed" && !AGENTS.some(isCut))) return `it is ${status}`;
+      // What an agent left that ended by itself is its owner's.
+      const wrong = rowsIn(this.dir).find((row) => row.run === run && isCut(row.key) === (startOf(row.pid) !== undefined));
+      if (wrong !== undefined) return `what ${wrong.key} left ${isCut(wrong.key) ? "is at work" : "is gone"}, and the run is ${status}`;
       if (status === "stopped") continue;
       // While its driver tells the session, `inbox` leaves that to it.
       for (let tries = 0; !(`${run} The run is over` in this.heard()); tries += 1) {
@@ -185,8 +205,8 @@ class Home {
       }
       // Only the first run was given texts.
       const read = run === this.run() ? this.read() : undefined;
-      const wrong = read === undefined ? undefined : this.texts.find((text) => read.split(text).length !== 2);
-      if (wrong !== undefined) return `${wrong} was not read once: ${String(read)}`;
+      const unread = read === undefined || status === "failed" ? undefined : this.texts.find((text) => read.split(text).length !== 2);
+      if (unread !== undefined) return `${unread} was not read once: ${String(read)}`;
       const twice = read === undefined ? undefined : this.killed.find((text) => read.split(text).length > 2);
       if (twice !== undefined) return `${twice} was read more than once: ${String(read)}`;
     }
@@ -216,6 +236,7 @@ class Home {
   }
 
   close(): void {
+    for (const { pid } of rowsIn(this.dir)) killGroup(pid);
     // An agent is a program and what it has started, which is one group.
     for (const pid of [...this.drivers(), ...this.agents().map((leader) => -leader)]) try { process.kill(pid, "SIGKILL"); } catch { /* It was over by then. */ }
     rmSync(this.dir, { recursive: true, force: true });
@@ -256,26 +277,29 @@ function homeHost(): ProcessHost {
 
 type Sent = { readonly weef: Act };
 const send = (act: Act, weight: number): Choice<Sent> => choice<Sent>({ weef: act }, weight);
-const sendDying = (command: Command, weight: number): Choice<Sent> => generated<Sent>(`${command.op} dying`,
-  g.object({ weef: g.object({ ...command, dies: g.object({ at: g.int(1, COMMITS), after: g.bool() }) }) as Gen<Act> }), weight);
+const sendDying = (command: Command, weight: number, last = COMMITS): Choice<Sent> => generated<Sent>(`${command.op} dying`,
+  g.object({ weef: g.object({ ...command, dies: g.object({ at: g.int(1, last), after: g.bool() }) }) as Gen<Act> }), weight);
 
 export default test<Sent>({
   id: "host-order",
-  description: "run, wait, release, steer, stop, inbox, a session that comes and goes, and a SIGKILL at any commit, in any order, over one weef home",
+  description: "run, wait, release, steer, stop, kill, inbox, a session that comes and goes, and a SIGKILL at any commit, in any order, over one weef home",
   maxSteps: LAST_STEP + 1,
   hosts: { weef: homeHost() },
   choices: (w): Choice<Sent>[] => {
     if (w.step > LAST_STEP) return [];
     if (w.step === LAST_STEP) return [send({ op: "finish" }, 1)];
-    const { run, status } = w.snapshots["weef"] as Snap;
+    const { run, status, starts } = w.snapshots["weef"] as Snap;
+    /** Most is to be found in a run that is not over by the end of one step. */
+    const goesOn = `${String(run)} ${BESIDE}#0` in starts;
     const chats = [send({ op: "chat", is: "idle" }, 2), send({ op: "chat", is: "busy" }, 1), send({ op: "chat", is: "gone" }, 1), send({ op: "chat", is: "slow" }, 6)];
-    if (run === undefined) return [...chats, send({ op: "run" }, 3), sendDying({ op: "run" }, 4), send({ op: "inbox" }, 1)];
+    if (run === undefined) return [...chats, send({ op: "run" }, 3), send({ op: "run", beside: true }, 3), sendDying({ op: "run" }, 4), send({ op: "inbox" }, 1)];
     const asks = status === "held" ? 6 : 1;
     return [
       ...chats, send({ op: "steer" }, 3), sendDying({ op: "steer" }, 1),
       send({ op: "run" }, 1), send({ op: "wait" }, 2), sendDying({ op: "wait" }, 3), send({ op: "inbox" }, 5), sendDying({ op: "inbox" }, 1), send({ op: "kill" }, 2),
       send({ op: "release", option: "yes" }, asks), send({ op: "release", option: "no" }, 1), send({ op: "release", option: "perhaps" }, 1), sendDying({ op: "release", option: "yes" }, asks),
       send({ op: "letGo", agent: "before" }, 4), send({ op: "letGo", agent: "after" }, 2), send({ op: "stop" }, 1), sendDying({ op: "stop" }, 2),
+      ...AGENTS.flatMap((agent) => [send({ op: "cut", agent }, 1), sendDying({ op: "cut", agent }, goesOn ? 8 : 1, 3)]),
     ];
   },
   reply: (_, { action }, reply) => {
@@ -289,8 +313,8 @@ export default test<Sent>({
     if (how === "killed") assert(isDying, "dies-only-when-killed", heard);
     if (how !== "exit") return;
     // 4 is a run whose every driver was killed, and 1 of `wait` one that did not end well.
-    assert(code === 0 || (act.op === "wait" && code === 1 && out.includes('"status": "stopped"')) || ((act.op === "release" || act.op === "stop" || act.op === "steer") && code === 3) || (act.op !== "run" && code === 4 && isDying), "does-what-it-says", heard);
-    if (act.op === "stop" && code === 0) assert(left === 0, "a-stopped-run-is-quiet", `${String(left)} agents are at work`);
+    assert(code === 0 || (act.op === "wait" && code === 1 && /"status": "(?:stopped|failed)"/u.test(out)) || (["release", "stop", "steer", "cut"].includes(act.op) && code === 3) || (act.op !== "run" && code === 4 && isDying), "does-what-it-says", heard);
+    if ((act.op === "stop" || act.op === "cut") && code === 0) assert(left === 0, "a-stopped-run-is-quiet", `${String(left)} are at work: ${heard}`);
     if (act.op === "release" && act.option === "perhaps") assert(code === 3, "only-its-options", heard);
   },
   check: (w) => {

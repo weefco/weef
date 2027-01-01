@@ -6,7 +6,7 @@ For whoever keeps runs going: what happens when a driver dies, a timer that take
 
 An agent, a command and a check outlive the driver that started them. A run whose driver has died is `interrupted` in `weef list`: nothing moves it until somebody asks. `weef wait` or `weef amend` on it starts a new driver, which takes up the same agents and commands, and nothing is lost.
 
-Nobody is told of an `interrupted` run: the news of a run is told by its driver, and that one is dead. `weef tick` closes that gap. It looks at every run, starts a driver for each one that is running or interrupted and has none, and prints how many runs are going and which it started:
+Nobody is told of an `interrupted` run: the news of a run is told by its driver, and that one is dead. `weef tick` closes that gap. It looks at every run, starts a driver for each one that is running or interrupted and has none, and for a day also for each one whose `atWork` names what could not be ended, and prints how many runs are going and which it started:
 
 ```sh
 weef tick

@@ -255,6 +255,7 @@ An adapter says how its program is started and what its output means. What only 
 | how a run starts, and what refuses it | `launch.ts` |
 | what drives it, and what starts the next driver | `driver.ts` |
 | how an agent is started, found again, counted and ended | `rounds.ts` |
+| who ends what agents leave running in their harness | `left.ts` |
 | what a run is on disk | `store.ts`, `places.ts` |
 | which commands may run, and what they get | `approval.ts`, `exec.ts` |
 | who hears of what, and when | `news.ts`, and `tell.ts` for a session that can be spoken to |
@@ -271,6 +272,7 @@ An adapter says how its program is started and what its output means. What only 
 | Its owner hears each piece of news, once, whether he asks or is told | `host.system.ts`: `news-is-told-once`, `always-finishes`; `talk.test.ts` |
 | A text to a step is read once | `host.system.ts`: `always-finishes`; `talk.test.ts` |
 | What a command left in the background lives on, and a command at work does not | `cli.test.ts`, `exec.test.ts` |
+| What an agent left in its harness is ended once weef has cut it off or stopped its run, or is named, whenever a driver dies | `host.system.ts`: `a-stopped-run-is-quiet`, `always-finishes`; `left.test.ts`, `adapters/hermes/test/left.test.ts` |
 | The command of an `exec` step and the check of a gate run only when somebody allowed exactly that one | `exec.test.ts`, `cli.test.ts`, `mcp.test.ts` |
 | A check gets the variables that the yes to it names, and a later yes takes none away | `approve-env.test.ts` |
 | A run is over when nothing of it is at work | `host.system.ts`: `a-stopped-run-is-quiet`, `cli.test.ts` |

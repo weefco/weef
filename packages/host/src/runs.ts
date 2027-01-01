@@ -6,6 +6,7 @@ import * as Result from "effect/Result";
 import { view, outputs, trace, type Run, type StepView, type View } from "@weefco/weef-core";
 import { inRun, nodeFile, runDirOf, runIds, runsRoot } from "./places.ts";
 import { isObject } from "./json.ts";
+import { leftNotes } from "./left.ts";
 import { because, Refused } from "./refused.ts";
 import { isDriven, openStore, type About, type Store } from "./store.ts";
 
@@ -163,6 +164,7 @@ type Brief = Times & {
   readonly steps: Readonly<Record<string, StepLine>>;
   readonly questions?: readonly Question[];
   readonly failed?: readonly string[];
+  readonly atWork?: readonly { readonly step: string; readonly why: string }[];
   /** The answer of the step that the graph names as its result, once the run is over and that step is done. */
   readonly result?: { readonly step: string } & Answer;
 };
@@ -193,6 +195,7 @@ export function brief(status: Status, dir: string, document: Run): Brief {
     ...(step.defaultOption === undefined ? {} : { default: step.defaultOption }), ...(step.dueAtMs === undefined ? {} : { dueAtMs: step.dueAtMs }),
   }]);
   const failed = view.steps.filter(({ state }) => state === "failed").map(({ id }) => id);
+  const atWork = leftNotes(dir);
   return {
     run, ...(view.name === undefined ? {} : { name: view.name }), on: harness, status: wordOf(status), ...(view.state === "over" ? { why: view.why } : {}),
     ...timesOf(view, dir),
@@ -200,6 +203,7 @@ export function brief(status: Status, dir: string, document: Run): Brief {
     ...(owner === undefined ? {} : { owner }), ...(laneKey === undefined ? {} : { laneKey }), ...(team === undefined ? {} : { team }), revision,
     steps: Object.fromEntries(view.steps.map((step) => [step.id, lineOf(step)])),
     ...(questions.length === 0 ? {} : { questions }), ...(failed.length === 0 ? {} : { failed }),
+    ...(atWork.length === 0 ? {} : { atWork }),
     ...(result === undefined ? {} : { result }),
   };
 }
@@ -209,8 +213,9 @@ export function brief(status: Status, dir: string, document: Run): Brief {
 export function detailed(status: Status, dir: string, document: Run) {
   const { about: { values: _values, seed: _seed, ...about } } = status;
   const printed = outputs(document);
+  const atWork = leftNotes(dir);
   return {
-    ...status, ...timesOf(status.view, dir),
+    ...status, ...timesOf(status.view, dir), ...(atWork.length === 0 ? {} : { atWork }),
     view: {
       ...status.view,
       steps: status.view.steps.map((step) => {

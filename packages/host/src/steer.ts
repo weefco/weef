@@ -7,11 +7,9 @@ import { staleRevision, view, type Prompt, type Run, type StepView } from "@weef
 import { harnessOf } from "./harnesses.ts";
 import { inRun } from "./places.ts";
 import { Refused } from "./refused.ts";
-import { workingIn } from "./rounds.ts";
+import { stepOf, workingIn } from "./rounds.ts";
 import { dirOf } from "./runs.ts";
 import { isDriven, openStore, type Store } from "./store.ts";
-
-export const stepOf = (key: string): string => key.slice(0, key.lastIndexOf("#"));
 
 /** Whether a prompt carries the whole task, alone or behind the note of a re-drive. */
 export const carriesTask = (text: string, task: string): boolean => text === task || text.endsWith(`\n\n${task}`);

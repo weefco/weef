@@ -6,8 +6,9 @@ import { amendment, staleRevision, type Receipt } from "@weefco/weef-core";
 import { allowedIn, NEEDED, type Yes } from "./approval.ts";
 import { readConfig } from "./config.ts";
 import { dispatch } from "./dispatch.ts";
-import { keeper, RUN_ENV, tellRun } from "./driver.ts";
+import { keeper, RUN_ENV, startDriver, tellRun } from "./driver.ts";
 import { harnessOf, installedHarnesses } from "./harnesses.ts";
+import { leftNotes, STILL } from "./left.ts";
 import { inRun, weefHome } from "./places.ts";
 import { runOf as runOfLane } from "./lanes.ts";
 import { amending, diskHere, envOf, judged, startable, refusedBy, refuseFolded, refuseJudged, refuseUnserved, started, sourceIn, type Launch } from "./launch.ts";
@@ -18,7 +19,7 @@ import { Refused } from "./refused.ts";
 import type { Request } from "./request.ts";
 import { brief, detailed, dirOf, lineOf, newestRuns, runOf, wordOf, type Kept, type Status } from "./runs.ts";
 import { steerStep } from "./steer.ts";
-import { openStore } from "./store.ts";
+import { isDriven, openStore } from "./store.ts";
 import { paramsOf, type Param } from "./values.ts";
 import { isObject, type Json } from "./json.ts";
 
@@ -199,6 +200,17 @@ const waited = (request: Request, caller: Caller): Effect.Effect<Reply, Refused>
 });
 
 const receiptOf = (receipt: Receipt): Reply => ({ said: receipt, code: "refused" in receipt ? 3 : 0 });
+/** The receipt with what the run's rounds still name: `still being ended` while empty, else the reason it could not. */
+const withLeft = (id: string, receipt: Receipt): Effect.Effect<Reply, Refused> => Effect.gen(function* () {
+  if ("refused" in receipt) return receiptOf(receipt);
+  const dir = yield* dirOf(id);
+  // A driver that dies meanwhile leaves the rest to the next one.
+  const look = Effect.sync(() => leftNotes(dir)).pipe(
+    Effect.tap((all) => all.some(({ why }) => why === STILL) && !isDriven(dir) ? Effect.ignore(startDriver(id)) : Effect.void));
+  yield* Effect.repeat(look, { until: (all) => !all.some(({ why }) => why === STILL), schedule: Schedule.spaced(LOOK) }).pipe(Effect.timeoutOption("10 seconds"));
+  const left = yield* look;
+  return { said: { ...receipt, ...(left.length === 0 ? {} : { atWork: left }) }, code: 0 as const };
+});
 const revisionOf = ({ revision }: Request): { readonly revision?: number } => revision === undefined ? {} : { revision };
 /** An agent works for one run: it may not stop, kill, amend, retry or release that run, nor one above it in the chain of runs that started it. */
 const ownRun = (id: string, doing: string): Effect.Effect<void, Refused> => Effect.gen(function* () {
@@ -215,7 +227,9 @@ const told = (request: Request, telling: Parameters<typeof tellRun>[1]): Effect.
   if (telling.do === "stop") yield* ownRun(id, "stop");
   if (telling.do === "kill") yield* ownRun(id, "kill a step of");
   if (telling.do === "answer") yield* ownRun(id, "release");
-  return receiptOf(yield* tellRun(id, telling));
+  const receipt = yield* tellRun(id, telling);
+  if (telling.do === "stop" || telling.do === "kill") return yield* withLeft(id, receipt);
+  return receiptOf(receipt);
 }));
 
 /** Nothing starts again while other steps are at work, so only then does the harness say what speaks against it. */
@@ -261,7 +275,7 @@ const amended = (request: Request, { approve }: Caller): Effect.Effect<Reply, Re
     const store = yield* openStore(yield* dirOf(id));
     return yield* Effect.fromResult(allowedIn(launch.graph, approve, (command) => store.variablesFor(command) !== undefined));
   }));
-  return receiptOf(yield* tellRun(id, { do: "amend", launch, accept: accepted, ...revisionOf(request) }, allowed));
+  return yield* withLeft(id, yield* tellRun(id, { do: "amend", launch, accept: accepted, ...revisionOf(request) }, allowed));
 });
 
 /** A graph is judged with those that it includes and saved without them, so that it follows them when they change. */

@@ -15,12 +15,13 @@ import { capOf, readConfig } from "./config.ts";
 import { endLeft, runCheck, runCommand } from "./exec.ts";
 import { harnessOf, sessionVariables } from "./harnesses.ts";
 import { isObject } from "./json.ts";
-import { inRun, weefHome } from "./places.ts";
+import { enderOf, owes } from "./left.ts";
+import { inRun, runDirOf, runIds, weefHome } from "./places.ts";
 import { Refused } from "./refused.ts";
-import { agentOf, endAll, roundsIn } from "./rounds.ts";
+import { agentOf, endAll, roundsIn, stepOf } from "./rounds.ts";
 import { dirOf, newestRuns } from "./runs.ts";
 import { seatOf, seatsOf } from "./seats.ts";
-import { carriesTask, stepOf, withTexts } from "./steer.ts";
+import { carriesTask, withTexts } from "./steer.ts";
 import { isDriven, openStore, takeDuty, type Store } from "./store.ts";
 import { tellerOf } from "./tell.ts";
 
@@ -37,7 +38,7 @@ export const RUN_ENV = "WEEF_RUN";
 export const SEAT_ENV = "WEEF_SEAT";
 
 /** What `drive` is given for a run: its store, harness, checks, commands and seats; this process is set for that run from then on. */
-export const harnessFor = (id: string, dir: string, store: Store): Effect.Effect<Harness, Refused> => Effect.gen(function* () {
+export const harnessFor = (id: string, dir: string, store: Store): Effect.Effect<Harness & { readonly through: (isCalled: () => boolean) => Effect.Effect<void> }, Refused> => Effect.gen(function* () {
   const { adapter, args } = yield* harnessOf(store.about.harness);
   // Nothing that is started for the run is to take itself for the session that started this process.
   for (const name of yield* sessionVariables) delete process.env[name];
@@ -53,7 +54,8 @@ export const harnessFor = (id: string, dir: string, store: Store): Effect.Effect
   Object.assign(process.env, vars);
   // A command or a check is of this run, and is lent no seat of whoever started it.
   delete process.env[SEAT_ENV];
-  const rounds = roundsIn(root, adapter, args, ({ key }) => ({ ...process.env, [SEAT_ENV]: seatOf(dir, key) }), home);
+  const ender = enderOf(dir, adapter, home);
+  const rounds = roundsIn(root, adapter, args, ({ key }) => ({ ...process.env, [SEAT_ENV]: seatOf(dir, key) }), home, ender?.ending);
   /** The stored run as it is now; a document core refuses is a refusal of this run, not a fault of the driver. */
   const loadRun = (): Run | undefined => {
     const loaded = store.load();
@@ -77,9 +79,14 @@ export const harnessFor = (id: string, dir: string, store: Store): Effect.Effect
   };
   const isAllowed = (step: string): boolean => variablesFor(step) !== undefined;
   return {
-    load: loadRun,
-    save: store.save,
-    send: (prompt) => rounds.send(outgoing(prompt)),
+    through: (isCalled) => ender?.through(isCalled) ?? Effect.void,
+    load: () => {
+      const run = loadRun();
+      if (run !== undefined) ender?.loaded(run);
+      return run;
+    },
+    save: (run) => { ender?.storing(run, rounds.hasEnded); store.save(run); },
+    send: async (prompt) => { await ender?.ready(prompt.key); return rounds.send(outgoing(prompt)); },
     resumes: (key) => rounds.resumes(key),
     ...(adapter.unkept === undefined ? {} : { unkept: adapter.unkept(seen) }),
     // What a dead driver has left of its commands is of no use: one that is still wanted is run again from its start.
@@ -124,6 +131,8 @@ export const driveRun = (id: string): Effect.Effect<Want | undefined, Refused> =
     if (isCalled()) continue;
     // The check of a gate that was answered while it ran is still at work.
     yield* endLeft(realpathSync(dir));
+    yield* harness.through(isCalled);
+    if (isCalled()) continue;
     store.settle();
     // The owner hears of the end once it is settled, also when this driver took up a run that another one left over.
     const ended = yield* Effect.fromResult(store.load());
@@ -188,10 +197,14 @@ export const startDriver = (id: string): Effect.Effect<void, Refused> => Effect.
   }
 });
 
-/** Starts a driver for every run that has lost its own; a run that cannot be read is not going and is not started. */
+/** Starts a driver for every run that has lost its own, and for one that is over and still names what could not be ended; a run
+ *  that cannot be read is not going and is not started. */
 export const tick: Effect.Effect<{ readonly going: number; readonly started: readonly string[]; readonly refused?: readonly { readonly run: string; readonly reason: string }[] }, Refused> = Effect.gen(function* () {
-  const going = (yield* newestRuns(0, ({ run, state }) => ({ run, state }))).rows.flatMap((one) => "state" in one && (one.state === "running" || one.state === "interrupted") ? [one] : []);
+  const { rows } = yield* newestRuns(0, ({ run, state }) => ({ run, state }));
+  const going = rows.flatMap((one) => "state" in one && (one.state === "running" || one.state === "interrupted") ? [one] : []);
   const lost = going.filter(({ state }) => state === "interrupted").map(({ run }) => run);
+  const rest = new Set([...going, ...rows.filter((one) => "unreadable" in one)].map(({ run }) => run));
+  for (const run of yield* Effect.fromResult(runIds())) if (!rest.has(run) && owes(runDirOf(run) ?? "")) lost.push(run);
   // One that no driver can move is named, and keeps no other from starting.
   const tried = yield* Effect.forEach(lost, (run) => Effect.map(Effect.result(startDriver(run)), (done) => ({ run, done })));
   const started = tried.filter(({ done }) => Result.isSuccess(done)).map(({ run }) => run);
