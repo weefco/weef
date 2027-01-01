@@ -342,6 +342,59 @@ test("a retried fan-out runs only the items that failed", () => {
   assert.match(last?.text ?? "", /fan#0.*fan#1@1.*fan#3@1/su, "the step after it does not get every answer");
 });
 
+/** What lets a step run although `a` before it has failed: it is only ordered after that one, or a join between them took what there was. */
+const BEHIND: readonly { readonly what: string; readonly between: readonly JsonObject[]; readonly where: JsonObject }[] = [
+  { what: "order_only", between: [], where: { after: ["a"], order_only: ["a"] } },
+  { what: "a join that waits for any", between: [agent("c"), { id: "any", type: "join", after: ["a", "c"], wait: "any", keys: { of: "c.ok" } }], where: { after: ["any"] } },
+];
+
+test("a retry counts what a step had cost that died behind a failure and was caught, and so does the budget", () => {
+  for (const { what, between, where } of BEHIND) for (const budget of [1000, 65]) {
+    const world = new World({ name: "behind", budget: { tokens: budget }, nodes: [agent("a"), ...between, agent("b", { ...where, on_fail: "skip" })] });
+    world.end("a#0", "dies", 10);
+    if (world.atWork.includes("c#0")) world.end("c#0");
+    world.end("b#0", "dies", 50);
+    assert.deepEqual([world.state("a"), world.state("b"), world.view.spend], ["failed", "skipped", 60], what);
+    assert.deepEqual(steps(world.tell({ do: "retry" })), ["a", "b"], what);
+    assert.deepEqual([world.view.spend, world.atWork.includes("a#0@1")], [60, budget === 1000], what);
+    if (budget === 65) assert.deepEqual([world.record("a")["errorClass"], world.view.state === "over" && world.view.verdict], ["budget_exhausted", "partial"], what);
+  }
+});
+
+test("a retry keeps the answers of a fan-out that died behind a failure and was caught, unless `whole` asks", () => {
+  for (const { what, between, where } of BEHIND) for (const whole of [false, true]) {
+    const world = new World({ name: "behind", nodes: [
+      agent("a"), ...between, { id: "fan", type: "agent", goal: "do {item}", ...where, on_fail: "skip", retry: { transient: 0, bounded: 0 }, fanout: { goal: "do {item}", items: ["p", "q"], quorum_mode: "all" } },
+    ] });
+    world.end("a#0", "dies", 10);
+    if (world.atWork.includes("c#0")) world.end("c#0");
+    world.end("fan#0", { ok: "first" }, 50).end("fan#1", "dies", 5);
+    assert.deepEqual([world.state("fan"), world.view.spend], ["skipped", 65], what);
+    world.tell({ do: "retry", whole });
+    world.end("a#0@1", { ok: 1 }, 10);
+    assert.deepEqual([[...world.atWork].sort(), world.view.spend], [whole ? ["fan#0@1", "fan#1@1"] : ["fan#1@1"], 75], what);
+    if (whole) world.end("fan#0@1", { ok: "second" }, 50);
+    world.end("fan#1@1", { ok: "second" }, 5);
+    const rows = (world.record("fan")["output"] as unknown as { all_results: { output: JsonValue }[] }).all_results;
+    assert.deepEqual(rows.map(({ output }) => output), [{ ok: whole ? "second" : "first" }, { ok: "second" }], what);
+    assert.deepEqual([world.view.state === "over" && world.view.verdict, world.view.spend], ["done", whole ? 130 : 80], what);
+  }
+});
+
+test("a retry starts a caught fan-out whole when its list is made anew, and counts what it had cost", () => {
+  const world = new World({ name: "fold", item_concurrency: 1, nodes: [
+    { id: "fan", type: "agent", goal: "do {item}", fanout: { goal: "do {item}", items: ["p", "q", "r", "s"], quorum_mode: "all" } },
+    agent("fold", { after: ["fan"], consolidate: { from: "fan", batch: 1 } }),
+    agent("redo", { after: ["fold"], after_partial: true, on_fail: "skip", fanout: { goal: "redo {item}", items_from: "fold.missing", quorum: 2 } }), agent("next", { after: ["fold"] }),
+  ] });
+  for (const at of [0, 1, 2, 3]) world.end(`fan#${String(at)}`, { ok: at });
+  world.end("fold#1").end("fold#2", "dies").end("fold#3", "dies").end("fold#4").end("redo#0", { redid: 1 }, 20).end("redo#1", "dies", 3);
+  assert.deepEqual([world.state("redo"), world.state("next"), steps(world.tell({ do: "retry" })), world.view.spend], ["skipped", "failed", ["fold", "next", "redo"], 23]);
+  world.end("fold#5@1").end("fold#6@1", "dies");
+  assert.deepEqual(world.atWork, ["redo#0@1"]);
+  assert.match(world.sent.at(-1)?.text ?? "", /redo 2/u, "an answer to an item of the old list stands for one of the new");
+});
+
 test("an amendment runs an edited step again and what stands behind it, once that is accepted", () => {
   const world = new World(CHAIN);
   world.end("a#0").end("b#0");
@@ -1185,6 +1238,8 @@ class Played {
   readonly #tape: Readonly<Record<string, { readonly answer?: JsonObject }>>;
   readonly #r: Rng;
   #commands = 0;
+  /** What its agents have used: five tokens a round. */
+  used = 0;
 
   /** The run dir is a name only: nothing is written below it. */
   constructor(graph: JsonObject, tape: Played["tape"], r: Rng) {
@@ -1217,7 +1272,10 @@ class Played {
     if (asked !== undefined) assert.ok(!("refused" in this.tell({ do: "answer", gate: asked.id, value: asked.options?.[0] ?? "ok" })));
     else if (open_.length > 0 && (!due || this.#r.chance(0.8))) {
       const prompt = this.#r.pick(open_);
-      const turns = dies(stepOfKey(prompt.key)) ? spoke("no") : spoke(answerFence(this.#answer(prompt)));
+      // A later round goes on in the same conversation, which has used what the rounds before it did too.
+      const inputTokens = 5 * Number(prompt.id.slice(prompt.id.lastIndexOf("/") + 1));
+      const turns = spoke(dies(stepOfKey(prompt.key)) ? "no" : answerFence(this.#answer(prompt))).map((turn) => ({ ...turn, inputTokens }));
+      this.used += 5;
       this.#rounds[prompt.id] = { state: "ended", turns, endedAtMs: this.nowMs, ...(dies(stepOfKey(prompt.key)) ? { death: { kind: "exit", code: 1, capture: "it broke" } } : {}) };
       this.#next([]);
     } else {
@@ -1253,20 +1311,22 @@ class Played {
 }
 
 test("a run that failed, was killed, stopped, amended and retried ends as a clean run of the graph it ended with", () => {
-  const met: Record<string, number> = { compared: 0, killed: 0, stopped: 0, amended: 0, retried: 0, discarded: 0, removed: 0, items: 0, answered: 0 };
-  for (let seed = SEED; seed < SEED + CASES; seed += 1) {
+  const met: Record<string, number> = { compared: 0, behind: 0, killed: 0, stopped: 0, amended: 0, retried: 0, discarded: 0, removed: 0, items: 0, answered: 0 };
+  for (let seed = SEED; seed < SEED + CASES; seed += 1) for (const goesOn of [false, true]) {
     const made = gauntletCase(seed, 4 + seed % 12);
     const graph = structuredClone(made.graph) as unknown as Doc;
     // Steps that go on over a failure keep what they made of it, so their graphs have no one end to compare with.
-    if (graph.nodes.some((node) => ["on_fail", "after_partial", "order_only", "consolidate", "rework"].some((key) => key in node) || node["wait"] === "any" || (node["fanout"] as JsonObject | undefined)?.["quorum"] !== undefined)) continue;
+    if (graph.nodes.some((node) => ["after_partial", "consolidate", "rework", ...(goesOn ? [] : ["on_fail", "order_only"])].some((key) => key in node) || node["wait"] === "any" || (node["fanout"] as JsonObject | undefined)?.["quorum"] !== undefined)) continue;
     // Else a fan-out starts no more once most of its items have answered, and which ones those are is a matter of order.
     for (const { fanout } of graph.nodes) if (fanout !== undefined) (fanout as Record<string, JsonValue>)["quorum_mode"] = "all";
     const r = rng((seed ^ 0x0c0a_11ed) >>> 0);
+    // A step that runs behind a failure and is caught has both of these, and a drawn graph has one of them at most.
+    if (goesOn) for (const node of graph.nodes) if (node["type"] === "agent" && Array.isArray(node["after"]) && r.chance(0.35)) Object.assign(node, { order_only: [r.pick(node["after"])], on_fail: "skip" });
     const tape = (made.tape as { agents?: Played["tape"] }).agents ?? {};
     const where = `GAUNTLET_SEED=${String(seed)} GAUNTLET_CASES=1`;
     try {
       const played = new Played(graph, tape, r);
-      const doomed = new Set(graph.nodes.filter(() => r.chance(0.2)).map(idOf));
+      const doomed = new Set(graph.nodes.filter(() => r.chance(goesOn ? 0.4 : 0.2)).map(idOf));
       const dies = (step: string): boolean => doomed.has(step);
       for (let acts = 0; acts < 40; acts += 1) {
         if (!played.over) played.step(dies);
@@ -1276,9 +1336,11 @@ test("a run that failed, was killed, stopped, amended and retried ends as a clea
         if (what === 0 && !("refused" in played.tell({ do: "kill", step: idOf(r.pick(now.nodes)) }))) count("killed");
         if (what === 1 && r.chance(0.3) && !("refused" in played.tell({ do: "stop" }))) count("stopped");
         if (what === 2) {
+          const caught = Object.entries(played.run.wave.records).flatMap(([id, record]) => record?.status === "skipped" && record.spend !== undefined ? [id] : []);
           const receipt = played.tell({ do: "retry" });
           if ("again" in receipt) {
             count("retried");
+            if (receipt.again.some((id) => caught.includes(id))) count("behind");
             if (receipt.again.some((id) => played.run.wave.rows[id] !== undefined)) count("items");
           }
         }
@@ -1293,10 +1355,12 @@ test("a run that failed, was killed, stopped, amended and retried ends as a clea
       for (let tries = 0; ; tries += 1) {
         assert.ok(tries < 4, "it does not come to its end");
         played.toEnd();
+        assert.equal(view(played.run).spend ?? 0, played.used, "the run does not count what its agents have used");
         const verdict = played.run.ended?.verdict;
         if (verdict === "stopped") amend(played, structuredClone(played.run.launch.graph) as unknown as Doc, undefined);
         else if (verdict !== "failed" || tries > 1 || "refused" in played.tell({ do: "retry" })) break;
       }
+      if (goesOn) continue;
       // A fan-out that is done without one of its items is done: no retry runs that item again.
       if (Object.values(played.run.wave.records).some((record) => record?.status === "done" && Number((record.output as JsonObject | null)?.["failed_items"] ?? 0) > 0)) continue;
       const clean = new Played(played.run.launch.graph, tape, rng(1)).toEnd();
