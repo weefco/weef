@@ -125,7 +125,9 @@ export function lintWarnings(baked: Dict, env: ValidateEnv, waits: NodeCtx["wait
     if (fo !== undefined) {
       const items = fo["items"];
       const q = fo["quorum"];
-      if (isArr(items) && isPyInt(q) && q > 0 && q < items.length) {
+      const drain = fo["quorum_drain_s"];
+      // With a window nothing is cancelled at the bar: the author has said how long the others may take.
+      if (isArr(items) && isPyInt(q) && q > 0 && q < items.length && !(isNum(drain) && drain > 0)) {
         out.push({
           node: nid,
           field: "fanout.quorum",
@@ -138,15 +140,16 @@ export function lintWarnings(baked: Dict, env: ValidateEnv, waits: NodeCtx["wait
         || declaredNonNull(fo, "quorum_mode") !== undefined;
       const sized = isArr(items) && items.length >= FANOUT_RACE_MIN_ITEMS;
       if (!policyAuthored && (sized || isStr(fo["items_from"]))) {
-        const drain = fo["quorum_drain_s"];
         const size = sized
           ? `the ${String((items as JsonValue[]).length)}-item wave races at the implicit majority (${String(fanoutMajority((items as JsonValue[]).length))} of ${String((items as JsonValue[]).length)} = n//2+1)`
           : "items_from sizes the wave at launch, so a wave of 3 or more items races at the implicit majority (n//2+1)";
         out.push({
           node: nid,
           field: "fanout",
-          msg: `fan-out: ${size}; the wave starts nothing more once that many answers land, and the lanes it leaves behind cancel un-started — author fanout.quorum to name the bar, or fanout.quorum_mode "all" to wait for every item`
-            + (isNum(drain) ? ` (fanout.quorum_drain_s ${pyStr(drain)}s bounds how long a lane already running may linger past that moment)` : ""),
+          msg: `fan-out: ${size}; `
+            + (isNum(drain) ? `once that many answers land, fanout.quorum_drain_s gives the other items ${pyStr(drain)}s more, those not started too, and what is not over by then is cancelled`
+              : "the wave starts nothing more once that many answers land, and the lanes it leaves behind cancel un-started")
+            + ' — author fanout.quorum to name the bar, or fanout.quorum_mode "all" to wait for every item',
         });
       }
     }

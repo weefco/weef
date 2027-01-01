@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { JsonObject } from "../src/grammar/types.ts";
 import { hostEnv, validate } from "../src/index.ts";
+import { rng } from "./support/gen.ts";
 import { simulate, typedGraph, type MemoryStore } from "./support/simulate.ts";
 
 const outputOf = (nodes: Record<string, JsonObject>, id: string): JsonObject =>
@@ -67,6 +68,26 @@ test("a dying item does not move the bar, and no lane is killed for a bar alread
   assert.deepEqual(shape((ran.output as JsonObject)["all_results"] as JsonObject[]), FIVE.map((item) => [item, "done"]));
 });
 
+test("a quorum of one with a long window waits for every item, and is done when one has answered, in whole or in part", () => {
+  const ends: Record<string, JsonObject> = { done: { answer: { ok: 1 } }, partial: { answer_json: '{"ok":1}', exit: 1 }, failed: { exit: 1 } };
+  const kinds = Object.keys(ends);
+  let [done, failed] = [0, 0];
+  for (let seed = 0; seed < 300; seed += 1) {
+    const r = rng(seed);
+    const fates = Array.from({ length: 1 + r.int(6) }, () => seed % 3 === 0 ? "failed" : r.pick(kinds));
+    if (seed % 6 === 0) fates[r.int(fates.length)] = "partial";
+    const agents = Object.fromEntries(fates.map((fate, index) => [`fan#${String(index)}`, { ...ends[fate], sleep_before: r.int(90) }]));
+    const { records } = fanRun("settled", { items: fates, quorum: 1, quorum_drain_s: 86_400 }, { item_concurrency: 1 + r.int(4) }, agents);
+    const fan = records.get("fan" as never) ?? assert.fail("no record");
+    const rows = (fan.output as JsonObject)["all_results"] as JsonObject[];
+    const label = `seed ${String(seed)}: ${fates.join()}`;
+    assert.deepEqual(rows.map((row) => row["status"]), fates, label);
+    assert.equal(fan.status, fates.every((fate) => fate === "failed") ? "failed" : "done", label);
+    if (fan.status === "done") done += 1; else failed += 1;
+  }
+  assert.ok(done > 50 && failed > 20, `${String(done)} done, ${String(failed)} failed`);
+});
+
 const door = (fanout: JsonObject) => {
   const graph: JsonObject = { name: "race", nodes: [{ id: "fan", type: "agent", fanout: { goal: "do {item}", ...fanout } }] };
   return validate(graph, hostEnv());
@@ -93,6 +114,8 @@ test("validate warns of a wave with no policy, and of one that races with a drai
   assert.deepEqual(warnRows(door({ items: ["a", "b", "c"], quorum: null })).map(({ node, field }) => [node, field]), [["fan", "fanout"]]);
   const drained = warnRows(door({ items: ["a", "b", "c"], quorum_drain_s: 5 }));
   assert.ok(drained.length === 1 && drained[0]?.msg.includes("quorum_drain_s") === true, JSON.stringify(drained));
+  assert.ok(drained[0].msg.includes("starts nothing more") === false, "the others still start while the window is open");
+  assert.deepEqual([0, 5].map((quorum_drain_s) => warnRows(door({ items: ["a", "b", "c"], quorum: 1, quorum_drain_s })).length), [1, 0], "only what is cut off at the bar is warned of");
   const dynamic = { name: "d", nodes: [{ id: "src", type: "agent", goal: "list" },
     { id: "fan", type: "agent", after: ["src"], fanout: { goal: "do {item}", items_from: "src.items" } }] };
   const dynamicResult = validate(dynamic, hostEnv());

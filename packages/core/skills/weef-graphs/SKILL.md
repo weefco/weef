@@ -44,7 +44,7 @@ An agent sees its `goal`, its `context`, its inputs, its work folder and the sha
 
 `fanout` runs one agent for each of `items`, or of `items_from`, a list in an earlier answer. `{item}` is the item and `{index}` its number. When an item is an object, `{file}` is its field `file`. A list that is empty fails the whole run (`fanout_empty`), also with `"on_fail": "skip"`; a `when` in front avoids it.
 
-**From three items on, a fan-out does not wait for all of them.** It is done once more than half have answered, and starts no more then. Say `"quorum_mode": "all"` when every item counts. `"quorum": 2` is a race: the first two answers count, and the agents still at work are ended. `all` is `done` when an item failed or never started: read `failed_items`, a number, to tell.
+**From three items on, a fan-out does not wait for all of them.** It is done once more than half have answered, and starts no more then. Say `"quorum_mode": "all"` when every item counts. `"quorum": 2` is a race: the first two answers count, and the agents still at work are ended. `all` is `done` when more than half have answered and `failed` otherwise: read `failed_items`, a number, to tell. When one answer is enough and the others should still finish, say `"quorum": 1, "quorum_drain_s": 86400`.
 
 Later nodes read `<id>.items`, the answers of the items that succeeded, or `<id>.all_results`, one row per item with its `status`.
 

@@ -85,9 +85,9 @@ A `join` takes `after_partial` and `order_only` too; see `## Joins and echoes`.
 | `items_from` | the list in an earlier answer. That node must be in `after`. An empty list fails the whole run (`fanout_empty`), also with `on_fail: skip` |
 | `goal` | the goal of each item: `{item}`, `{index}`, and `{field}` for a field of an object |
 | `schema` | what each answer must look like |
-| `quorum` | done after so many answers, and the items still at work are ended at once. Without it: done after more than half, from three items on, and those at work finish. One or two items are all waited for |
-| `quorum_mode` | `all`: waits for every item, and is `done` even when one failed or never started: read `failed_items`, a number |
-| `quorum_drain_s` | how long the items at work may go on after that |
+| `quorum` | done after so many answers, and the items still at work are ended at once, unless `quorum_drain_s` gives them time. Without it: done after more than half, from three items on, and those at work finish. One or two items are all waited for |
+| `quorum_mode` | `all`: waits for every item. It is `done` when more than half have answered, so read `failed_items`, a number. With fewer it is `failed`, and the steps behind it do not start |
+| `quorum_drain_s` | how many seconds the other items have from then on. Those at work go on, the rest still start, and the fan-out is over with its last item. What is not over in time is ended. `"quorum": 1, "quorum_drain_s": 86400` is `done` when one has answered, and waits for all of them, up to a day after the first answer |
 | `ledger` | one row per item that names its source: `"look.files"`, or `{"source": "look.files", "artifact": {"file": "...", "sha256": "..."}}`. A run does not start when such a file is missing or another one. `file` is a path in the run folder, which `weef run` makes itself and empty, so leave `artifact` out there |
 
 Its answer is `{"all_results": [{"item", "status", "output"}], "failed_items", "cancelled_items"}`, and `<id>.items` is the list of the outputs that are done.
