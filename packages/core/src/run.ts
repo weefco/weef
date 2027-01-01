@@ -390,7 +390,10 @@ export function next(run: Run, seen: Seen, host: Host): Run {
 
   // One that gets its seat in this wake has been sent nothing yet, so a wake that has no more need of it takes it back.
   const unstarted = new Set(Object.entries(run.children).flatMap(([key, child]) => startOf(child) === undefined ? [key] : []));
-  const move = wakeRun(run.launch, run.wave, { ends, said: (key) => saidBy(run, seen, key), attempts: (key) => attemptsOf(run, key), unstarted }, { nowMs, files, unkept, runDir });
+  // Only what has a child is at work. A run that its budget ended over an open gate or a command is stored with that in `live`,
+  // and once it goes on, the planner would wait for it for ever.
+  const wave = { ...run.wave, live: run.wave.live.filter((key) => run.children[key] !== undefined) };
+  const move = wakeRun(run.launch, wave, { ends, said: (key) => saidBy(run, seen, key), attempts: (key) => attemptsOf(run, key), unstarted }, { nowMs, files, unkept, runDir });
   // A drain window that opened in this wake stands already for what the agents of its step might be asked in it.
   if (Object.keys(move.wave.drain).some((id) => !Object.hasOwn(run.wave.drain, id))) {
     for (const [key, child] of Object.entries(run.children)) if (key in children) wake(key, child, move.wave.drain);

@@ -36,6 +36,8 @@ class World {
   readonly files: Record<string, string>;
   /** The repositories with work in them that nobody has committed. */
   readonly dirty = new Set<string>();
+  /** The steps whose check or command goes on. */
+  readonly slow = new Set<string>();
   #commands = 0;
 
   constructor(graph: JsonObject, files: Record<string, string> = {}) {
@@ -73,6 +75,11 @@ class World {
     this.rounds[prompt?.id ?? ""] = { state: "running", turns: spoke("so far").map((turn) => ({ ...turn, inputTokens: tokens })) };
   }
 
+  later(ms: number): void {
+    this.nowMs += ms;
+    this.#settle();
+  }
+
   /** Tells the run something, twice, as an adapter does that died before it knew it had been heard. */
   tell(command: Command extends infer C ? C extends Command ? Omit<C, "id"> : never : never): Receipt {
     this.#commands += 1;
@@ -102,7 +109,7 @@ class World {
         this.rounds[prompt.id] ??= { state: "running", turns: [] };
       }
       const before = JSON.stringify(this.run);
-      const probes = Object.fromEntries(want(this.run).probes.map(({ id }) => [id, PASSED]));
+      const probes = Object.fromEntries(want(this.run).probes.flatMap(({ id, gate }) => this.slow.has(gate) ? [] : [[id, PASSED]]));
       this.nowMs += 1;
       this.run = JSON.parse(JSON.stringify(tell(this.run, told, { rounds: this.rounds, probes }, this.host))) as Run;
       told = [];
@@ -301,6 +308,57 @@ test("a stopped run has nothing at work, and an amendment takes it up where it w
   world.end("side#0@1").end("b#0@1").end("c#0@1");
   assert.equal(world.view.state === "over" && world.view.verdict, "done");
   assert.equal(world.sent.filter(({ key }) => key.startsWith("a#")).length, 1, "a finished step ran again");
+});
+
+const ASKED = { type: "gate", question: "go on?", options: ["yes", "no"] };
+/** Each step that waits for something else than an agent, where it and its run stand then, and what ends the wait. */
+const WAITING: readonly { readonly what: string; readonly step: JsonObject; readonly is: readonly [string, string]; readonly ends: (world: World) => void }[] = [
+  { what: "a question", step: ASKED, is: ["asking", "held"], ends: (world) => { world.tell({ do: "answer", gate: "waits", value: "yes" }); } },
+  { what: "a question with a default", step: { ...ASKED, default_option: "no", hold_timeout: 60 }, is: ["asking", "running"], ends: (world) => { world.later(60_000); } },
+  { what: "a timer", step: { type: "gate", wait: { wait_s: 60 } }, is: ["running", "running"], ends: (world) => { world.later(60_000); } },
+  { what: "a check", step: { type: "gate", wait: { until_argv: ["/bin/sh", "-c", "exit 0"] } }, is: ["running", "running"], ends: (world) => { world.slow.clear(); world.later(0); } },
+  { what: "a command", step: { type: "exec", argv: ["/bin/sh", "-c", "exit 0"] }, is: ["running", "running"], ends: (world) => { world.slow.clear(); world.later(0); } },
+];
+
+/** A run that its budget ended while a step of it waited, as every weef so far has stored it: that step is listed as at work still. */
+function endedOver(step: JsonObject): World {
+  const world = new World({ name: "over", budget: { tokens: 100 }, nodes: [
+    agent("first"), { id: "waits", after: ["first"], ...step }, agent("costly"), agent("refused", { after: ["costly"] }),
+  ] });
+  world.slow.add("waits");
+  world.end("first#0").end("costly#0", { ok: 1 }, 100);
+  assert.deepEqual([world.view.state === "over" && world.view.verdict, world.state("waits")], ["partial", "pending"]);
+  world.run = JSON.parse(JSON.stringify({ ...world.run, wave: { ...world.run.wave, live: ["waits#0"] } })) as Run;
+  return world;
+}
+const withoutRefused = (graph: { nodes: Record<string, JsonValue>[] }): void => { graph.nodes = graph.nodes.filter(({ id }) => id !== "refused"); };
+
+test("a step that waited when the budget ended its run waits anew once the run is amended, and the run comes to its end", () => {
+  for (const { what, step, is, ends } of WAITING) {
+    const world = endedOver(step);
+    world.amend(withoutRefused);
+    assert.deepEqual([world.state("waits"), world.view.state], is, what);
+    ends(world);
+    assert.deepEqual([world.state("waits"), world.view.state === "over" && world.view.verdict], ["done", "done"], what);
+  }
+});
+
+test("a run that hangs since an earlier weef amended it goes on with the next thing that it is told, and its gate takes the answer that it was given", () => {
+  const hangs = (): World => {
+    const world = endedOver(ASKED);
+    world.amend(withoutRefused);
+    // Listed as at work, and nobody is asked.
+    world.run = { ...world.run, held: false, children: {} };
+    return world;
+  };
+  const answered = hangs();
+  answered.run = { ...answered.run, answers: { waits: "no" } };
+  answered.amend(() => {});
+  const asks = hangs();
+  asks.tell({ do: "answer", gate: "waits", value: "no" });
+  for (const world of [answered, asks]) {
+    assert.deepEqual([world.view.state === "over" && world.view.verdict, (world.record("waits")["output"] as JsonObject)["answer"]], ["done", "no"]);
+  }
 });
 
 test("a retry runs what failed again, with all that failed because of it, and nothing that was done", () => {
