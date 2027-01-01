@@ -13,7 +13,7 @@ import { rng } from "../../core/test/support/gen.ts";
 import { allowedIn, idIn, type Yes } from "../src/approval.ts";
 import { runCheck } from "../src/exec.ts";
 import { createStore, openStore } from "../src/store.ts";
-import { box, CLI, until } from "./support/box.ts";
+import { agent, box, CLI, until } from "./support/box.ts";
 
 const SEED = Number(process.env["GAUNTLET_SEED"] ?? "20261231") >>> 0;
 const CASES = Number(process.env["GAUNTLET_CASES"] ?? "60");
@@ -106,7 +106,8 @@ const WANTS = ["/bin/sh", "-c", 'echo "[$WEEF_T_KEY][$WEEF_T_B]" >> ../seen; [ -
 test("each door that takes a yes takes the variables of its checks, and the run keeps them from its driver on", async () => {
   const at = box();
   Object.assign(at.env, { WEEF_T_KEY: VALUE, WEEF_T_B: "b" });
-  const file = at.graph([{ id: "go", type: "gate", wait: { every_s: 1, timeout_s: 1, until_argv: WANTS } }]);
+  // The time of a gate begins when it opens, and behind an agent that is when a driver is at work. The start of one can take longer than this gate has.
+  const file = at.graph([agent("first"), { id: "go", type: "gate", after: ["first"], wait: { every_s: 1, timeout_s: 3, until_argv: WANTS } }]);
   const [{ approve }] = (await at.weef("run", file)).out.refused.commands;
   const yes = ["--approve", approve, "--approve-env", " WEEF_T_B, "];
   const asked = spawnSync(process.execPath, [CLI, "ask", ...yes], { env: at.env, encoding: "utf8", input: JSON.stringify({ action: "run", graph: JSON.parse(readFileSync(file, "utf8")) }) });
