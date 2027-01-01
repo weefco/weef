@@ -1,7 +1,8 @@
 import * as Result from "effect/Result";
-import type { Run } from "@weefco/weef-core";
+import { withValues, type Run } from "@weefco/weef-core";
 import { isObject, type Json } from "./json.ts";
 import { Refused } from "./refused.ts";
+import { valuesIn } from "./values.ts";
 
 /** The graph of a run, to be changed or saved. Its texts have their values, so its contract no longer requires any; the defaults stay
  *  for a text that is still to come. */
@@ -9,6 +10,14 @@ export function graphOf({ launch: { graph } }: Run): Json {
   const { run_context: contract, ...rest } = graph as Json;
   const defaults = isObject(contract) ? contract["defaults"] : undefined;
   return defaults === undefined ? rest : { ...rest, run_context: { defaults } };
+}
+
+/** The graph of a run, to be saved: the run's own `values` are in the context that the steps share too, as they are in the steps, so
+ *  that it starts with others or with none. */
+export function graphToSave(run: Run, values: unknown): Json {
+  const graph = graphOf(run);
+  const shared = graph["defaults"];
+  return isObject(shared) ? { ...graph, defaults: withValues(shared as Parameters<typeof withValues>[0], valuesIn(graph, values) as Readonly<Record<string, string>>) } : graph;
 }
 
 export function patched(run: Run, patch: unknown): Result.Result<Json, Refused> {

@@ -207,7 +207,7 @@ export function materialize(input: unknown, args: LaunchArgs, env: ValidateEnv):
 
   if (args.everyText !== undefined) delete concrete["run_context"];
   if (binding !== undefined) {
-    const bound = bindRunContext(concrete, binding, args);
+    const bound = bindRunContext({ ...concrete, nodes: structuredClone(judged.document)["nodes"] ?? [] }, binding, args);
     if ("refusal" in bound) return fail(bound.refusal);
     ({ graph: concrete, open } = bound);
     if (args.everyText !== undefined) {
@@ -446,9 +446,9 @@ const filledKeys = (graph: JsonObject, every: LaunchArgs["everyText"]): Set<stri
 
 /** A seed appends to every first-wave agent and may not leave a reference dangling; a map substitutes once over
  *  the surface its launch fills and never re-interpolates. `everyText` names the nodes whose every operative text a
- *  saved graph fills, besides the render surface every launch fills. */
+ *  saved graph fills, besides the render surface every launch fills. The steps of `graph` come without its defaults: only with
+ *  the values is it known which of them says the shared context itself. */
 function bindRunContext(graph: MutableJsonObject, told: RunContextTold, { everyText: every, guessedKeys = [] }: LaunchArgs): Bound {
-  const nodes = nodesOf(graph);
   const bad = (msg: string): Bound => ({ refusal: single("run_context_binding", msg, "run_context") });
 
   if (told.kind === "seed") {
@@ -463,6 +463,7 @@ function bindRunContext(graph: MutableJsonObject, told: RunContextTold, { everyT
     if (isJsonObject(spelled)) {
       return bad("run_context is a JSON-encoded map passed as a string: pass the map itself (a string is a seed and cannot replace {run.KEY} literals)");
     }
+    const nodes = nodesOf(bakeDefaults(graph));
     for (const node of nodes) {
       const ref = firstRef(node, "render");
       if (ref !== null) {
@@ -496,6 +497,7 @@ function bindRunContext(graph: MutableJsonObject, told: RunContextTold, { everyT
     binding[key] = value;
   }
 
+  const known = Object.fromEntries(Object.entries(binding).filter(([key]) => !guessedKeys.includes(key)));
   const open = new Set<string>();
   const render = (text: string, fanout: boolean, place: string): string => {
     const used = new Set<string>();
@@ -524,7 +526,7 @@ function bindRunContext(graph: MutableJsonObject, told: RunContextTold, { everyT
   };
 
   try {
-    const next = nodes.map((raw): JsonValue => {
+    const next = nodesOf(bakeDefaults(graph, known)).map((raw): JsonValue => {
       const step = String(raw["id"]);
       return renderOperative(raw, (text, fanout, field) => render(text, fanout, placeOf(step, field)), fillsAll(step, every));
     });

@@ -15,7 +15,7 @@ import { amending, diskHere, envOf, judged, startable, refusedBy, refuseFolded, 
 import { cardOf, everySaved, inEntry, keep, nameOf, savedGraph, tagsOf, turnLimitWarning, whole, type Source } from "./library.ts";
 import { hasRead, unheard } from "./news.ts";
 import { textFates } from "./notes.ts";
-import { graphOf, patched } from "./patch.ts";
+import { graphToSave, patched } from "./patch.ts";
 import { Refused } from "./refused.ts";
 import type { Request } from "./request.ts";
 import { brief, detailed, dirOf, lineOf, newestRuns, runOf, wordOf, type Kept, type Status } from "./runs.ts";
@@ -279,7 +279,7 @@ const saved = (request: Request): Effect.Effect<Reply, Refused> => Effect.gen(fu
   if (from !== undefined && from.status.about.includes !== undefined) {
     return yield* no(`the graph of this run has the steps of ${from.status.about.includes.join(", ")} in it, and saved like that it would not follow them: save the graph file that includes them`);
   }
-  const entry = inEntry(from === undefined ? given : graphOf(from.document));
+  const entry = inEntry(from === undefined ? given : graphToSave(from.document, from.status.about.values));
   if ("broken" in entry) return yield* no(`that is no graph: ${entry.broken}`);
   const { graph: all, names, notes, inner, saved } = yield* whole(entry.graph, name);
   const source: Source = { graph: all, meta: entry.meta, from: name, includes: names, notes, inner, saved };

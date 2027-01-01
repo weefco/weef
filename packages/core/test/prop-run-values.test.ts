@@ -16,6 +16,9 @@ const SUFFIXES = ["", " two words", "; semi", " 'one'", ' "two"'] as const;
 /** What a person may ask or say. Where a text goes to an agent, a person or an echo it is data, whatever it looks like. */
 const ANYTHING = [" why does {run.*} fail?", "{run.", " {run.beta_2}", " {x} }{", "\n{run.a b}\n", ' "{run.}" \'{\''] as const;
 
+/** Values and words that begin alike, one in the middle of another too, so that two contexts often do so only with their values. */
+const ALIKE = ["rain", "rainbow", "rain-soaked", "rain falls", "rain.", "1", "12", "1.2", "e", "e\u0301", "e\u0301te", "\u96e8", "\u96e8\u5929", "\u{1d49c}\u{1d49c}"] as const;
+
 type JsonObject = { [key: string]: unknown };
 
 const ref = (key: string): string => `{run.${key}}`;
@@ -47,11 +50,28 @@ function fillNode(node: JsonObject, values: Readonly<Record<string, string>>, sa
   if (isObj(close)) node["bead_close"] = Object.fromEntries(Object.entries(close).map(([key, text]) => [key, fill(String(text), values)]));
 }
 
+/** What an agent reads: the shared context once, in front of its own unless that begins with it as the two come out. Up to the next space
+ *  there may only be punctuation behind it then, but for a shared context without a value in it. */
+function told(shared: string, own: string, values: Readonly<Record<string, string>>): string {
+  const all = fill(shared, values);
+  const mine = fill(own, values);
+  const [rest = ""] = mine.slice(all.length).split(/\s/u);
+  const isWhole = mine.startsWith(all) && (all.trimEnd() !== all || [...rest].every((letter) => /\p{P}/u.test(letter)));
+  return (all === shared && own.startsWith(shared)) || isWhole ? mine : `${all}\n\n${mine}`;
+}
+
+/** The same graph with the choice made and the values written in. An agent with a context of its own has all in it that it is told. */
 function twinOf(graph: JsonObject, given: Readonly<Record<string, string>>, saved: (id: unknown) => boolean): JsonObject {
   const values = Object.fromEntries(Object.entries(given).map(([key, value]) => [key, spelled(value)]));
   const { params: _choice, ...out } = structuredClone(graph);
   out["nodes"] = (out["nodes"] as JsonObject[]).filter((node) => node["where"] === undefined).map(({ by, ...node }) => ({ ...node, ...(isObj(by) ? (by as { size: { s: JsonObject } }).size.s : {}) }));
-  for (const node of out["nodes"] as JsonObject[]) fillNode(node, values, saved(node["id"]));
+  const shared = (out["defaults"] as { readonly context: string }).context;
+  for (const node of out["nodes"] as JsonObject[]) {
+    const own = node["context"];
+    fillNode(node, values, saved(node["id"]));
+    if (node["type"] === "agent" && typeof own === "string") node["context"] = told(shared, own, values);
+  }
+  out["defaults"] = { context: fill(shared, values) };
   return out as JsonObject;
 }
 
@@ -97,8 +117,21 @@ function makeCase(seed: number, at: number): { readonly graph: JsonObject; reado
       if (node["wait"] === undefined) node["default_option"] = r.pick([first, options[1], ...(value.includes("{run.") ? [] : [`pick ${value}`])]);
     }
   }
-  // Only a saved graph has these filled.
   const nodes = graph["nodes"] as JsonObject[];
+  const alike: Rng = rng((seed ^ 0x1b87_3593) >>> 0);
+  const [one, two] = [take(), take()];
+  const same = alike.pick(ALIKE);
+  const both: Readonly<Record<string, string>> = { [one]: same, [two]: alike.chance(0.5) ? same : alike.pick(ALIKE) };
+  const word = (): string => alike.pick([ref(one), ref(two), alike.pick(ALIKE)]);
+  const text = (): string => `${word()}${alike.pick(["", "", " ", ". ", "\n\n"])}${alike.pick(["", word()])}`;
+  const shared = text();
+  graph["defaults"] = { context: shared };
+  for (const node of nodes) if (node["type"] === "agent" && node["context"] === undefined) {
+    const own = alike.pick([undefined, text(), shared, `${shared}${text()}`, `${fill(shared, both)}${alike.pick(["", " ", "s", "\u0301"])}${text()}`]);
+    if (own !== undefined) node["context"] = own;
+  }
+  for (const [key, value] of Object.entries(both)) if (JSON.stringify(graph).includes(ref(key))) put(key, value, "context");
+  // Only a saved graph has these filled.
   if (at % 2 === 1) return { graph, values, placed, missingKey: r.pick(placed).key };
   const spot = String(nodes[0]?.["id"]);
   const wait = { every_s: 1, timeout_s: 9, until_argv: [put(take(), "test", "until_argv[0]"), "-f", put(take(), free("argv"), "until_argv[2]")] };
@@ -110,10 +143,11 @@ function makeCase(seed: number, at: number): { readonly graph: JsonObject; reado
 /** The same case behind a choice: a step that `where` takes away, whose value nobody gives, and the texts, the shape and the
  *  default that `by` brings in. */
 function chosen(made: ReturnType<typeof makeCase>, r: Rng): ReturnType<typeof makeCase> {
+  const { context: shared } = made.graph["defaults"] as { readonly context: string };
   const nodes = [...made.graph["nodes"] as JsonObject[],
     { id: "gone", type: "gate", wait: { every_s: 1, timeout_s: 9, until_argv: ["/bin/test", "{run.nobody}"] }, where: { param: "size", in: ["l"] } },
     { id: "patched", type: "echo", output: "plain", by: { size: { s: { output: "colour {run.colour}" } } } },
-    { id: "shaped", type: "agent", goal: "go", shape: r.pick(SHAPES), by: { size: { s: { shape: r.pick(SHAPES), ...(r.chance(0.5) ? { context: "in {run.colour}" } : {}) }, l: { shape: "build" } } } },
+    { id: "shaped", type: "agent", goal: "go", shape: r.pick(SHAPES), by: { size: { s: { shape: r.pick(SHAPES), ...(r.chance(0.5) ? { context: `${r.pick(["in", shared])} {run.colour}` } : {}) }, l: { shape: "build" } } } },
     { id: "asks", type: "gate", question: "which?", options: ["none"], by: { size: { s: { options: ["take {run.colour}", "no"], default_option: "take {run.colour}" } } } }];
   const values = { ...made.values, colour: `blue${r.pick(ANYTHING)}` };
   const params = { size: { kind: "tune", domain: ["s", "l"], default: "s" }, nobody: { kind: "pin" }, ...Object.fromEntries(Object.keys(values).map((key) => [key, { kind: "pin" }])) };
@@ -128,8 +162,13 @@ const opening = (args: Record<string, unknown>) => ({ env, model, runDir: "/tmp/
 function launched(graph: unknown, args: Record<string, unknown>): string {
   const done = open(graph, opening(args), host);
   if ("refused" in done) return `refused ${done.refused.errorType}: ${done.refused.error}`;
-  return JSON.stringify({ launch: done.run.launch, warnings: done.warnings, prompts: want(done.run).prompts.length });
+  // A run keeps the shared context as it was written.
+  const { launch } = done.run;
+  return JSON.stringify({ launch: { ...launch, graph: { ...launch.graph, defaults: undefined } }, warnings: done.warnings, prompts: want(done.run).prompts.length });
 }
+
+const contextsIn = ({ nodes, defaults }: JsonObject): readonly string[] =>
+  (nodes as readonly JsonObject[]).flatMap(({ type, context = (defaults as JsonObject | undefined)?.["context"] }) => type === "agent" ? [spelled(String(context))] : []);
 
 test("a saved graph with its values and the same graph written out by hand are accepted, refused, warned of and launched alike", () => {
   let accepted = 0;
@@ -147,7 +186,28 @@ test("a saved graph with its values and the same graph written out by hand are a
     const fromSaved = launched(made.graph, { runContext: made.values, everyText: true });
     assert.equal(fromSaved, asSaid(launched(twinOf(made.graph, made.values, () => true), { everyText: true })),
       `${where}: a saved graph differs from its hand-filled twin`);
-    if (!fromSaved.startsWith("refused")) accepted += 1;
+    if (!fromSaved.startsWith("refused")) {
+      accepted += 1;
+      const toldBy = (said: string): readonly string[] => contextsIn((JSON.parse(said) as { readonly launch: { readonly graph: JsonObject } }).launch.graph);
+      const byHand = (values: Readonly<Record<string, string>>): readonly string[] => contextsIn(twinOf(made.graph, values, () => true));
+      assert.deepEqual(toldBy(fromSaved), byHand(made.values), `${where}: what each agent is told`);
+
+      // The same where the graph brings some of the values, and a check that makes up the others: those decide nothing.
+      const half = rng(seed ^ 0x2545_f491);
+      const own = Object.fromEntries(Object.entries(made.values).filter(() => half.chance(0.5)));
+      const others = Object.fromEntries(Object.entries(made.values).filter(([key]) => !Object.hasOwn(own, key)));
+      const { params } = made.graph;
+      const contract = isObj(params) ? { params: { ...params, ...Object.fromEntries(Object.entries(own).map(([key, value]) => [key, { kind: "tune", domain: [value], default: value }])) } }
+        : { run_context: { defaults: { ...Object.fromEntries(Object.keys(others).map((key) => [key, "overruled"])), ...own } } };
+      const args = { runContext: others, everyText: true };
+      assert.equal(launched({ ...made.graph, ...contract }, args), fromSaved, `${where}: with values of its own, the graph starts otherwise`);
+      const checked = launched({ ...made.graph, ...contract }, { ...args, guessedKeys: Object.keys(others) });
+      if (!checked.startsWith("refused")) assert.deepEqual(toldBy(checked), byHand(own), `${where}: what each agent is told in a check`);
+
+      // A text for the first agents comes behind it.
+      const seeded = launched(twinOf(made.graph, made.values, () => true), { runContext: "Hurry.", everyText: true });
+      if (!seeded.startsWith("refused")) assert.deepEqual(toldBy(seeded).map((one) => one.replace(/\n\nHurry\.$/u, "")), byHand(made.values), `${where}: what each agent is told with a text for the first`);
+    }
 
     // A graph file around a saved one: a gate of its own keeps what it offers as it is written, and says so.
     const own = { id: "own", type: "gate", question: "ship {run.own}?", options: ["ship {run.own}", "no"], default_option: "ship {run.own}" };
@@ -310,4 +370,19 @@ test("a graph that includes a saved graph fills the saved steps only, and leaves
   const nodes = opened.run.launch.graph["nodes"] as JsonObject[];
   assert.equal(nodes.find((node) => node["id"] === "own")?.["output"], "own {run.x}");
   assert.equal(nodes.find((node) => node["id"] === "sub__e")?.["output"], "said v");
+});
+
+test("a context that only seems to begin with the shared one, once the values are in, has that in front", () => {
+  for (const [shared, own, value, isBoth] of [
+    ["Be brief", "{run.it}", "Be briefer than that.", true],
+    ["Ask {run.it}", "Ask Ann-Marie first.", "Ann", true],
+    ["Use node {run.it}.", "Use node 1.2 only.", "1", true],
+    ["All on {run.it}", "All on rain. Be loud.", "rain", false],
+  ] as const) {
+    const graph = { name: "alike", defaults: { context: shared }, nodes: [{ id: "a", type: "agent", goal: "go", context: own }] };
+    const opened = open(graph, opening({ runContext: { it: value } }), host);
+    assert.ok("run" in opened, "refused" in opened ? opened.refused.error : "");
+    const [all, mine] = [shared, own].map((text) => fill(text, { it: value }));
+    assert.deepEqual(contextsIn(opened.run.launch.graph as JsonObject), [isBoth ? `${String(all)}\n\n${String(mine)}` : mine]);
+  }
 });
