@@ -61,8 +61,31 @@ never commit it.
 ## Pull requests
 
 A pull request does one thing, and anything else you find goes in an issue or a pull request of its own. The title says what is so, in
-the form of a commit title. The body says why, what changed and what you ran. A maintainer reviews and merges it, and a merge
-needs a green suite. A contribution comes under the MIT licence of the project (`LICENSE`).
+the form of a commit title. The body answers the first three questions of the next section, and then says what changed and what you
+ran. A maintainer reviews and merges it, and a merge needs a green suite. A contribution comes under the MIT licence of the project
+(`LICENSE`).
+
+## How a pull request is judged
+
+Whether weef should have the change is decided before anybody reads the code. The reviewer takes the first three questions in this
+order, from the title, the body and the list of changed files. At the first no the review stops. The answer then gives the reason, and
+says what would fit instead if something would. This holds for every pull request, a fix and a maintainer's own included. For a small
+fix one sentence for each question is enough.
+
+1. **Does it make sense for weef?** weef lets agents write the workflow for a long job themselves, runs it, reports on it while it runs,
+   and keeps it for another time. All harnesses on a machine share the same workflows and the same engine. The change has to serve that,
+   and somebody has to need it now. Say who that is and what goes wrong for them today. A graph or a run that works today and would
+   break is a strong reason, for a change or against one. That another tool does it in some way is no reason by itself.
+2. **Is it in the right layer?** A change goes into the outermost place that can hold it: a graph or a harness's own plugin before the
+   adapter, the adapter before the host, and the host before core. Everything else rests on core, so core should change least, and a
+   change there needs the best reason. Often core only has to hand out a fact, and the decision can stay outside.
+3. **Does its design follow `docs/DESIGN.md`?** Look at what grows: exports, parameters, keys of a graph, fields of a reply or of a stored
+   run, cases that a caller has to handle. Ask which module owns the decision, and whether a smaller form would do. Names, replies, exit
+   codes, stored runs and what a graph means are hard to take back after a release, so a change to them needs the strongest case.
+
+Then comes the code: whether it is right, whether its tests fail without it, and whether CI is green. Code that works is no reason to
+merge a change that fails one of the first three questions. If you think that an answer is wrong, show a case that it misses: a graph, a
+command or a run.
 
 ## Releases
 
